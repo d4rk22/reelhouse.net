@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reelhouse Privacy</title>
+<meta name="description" content="What Reelhouse sends, where, and why.">
+<meta name="theme-color" content="#0B141B">
+<meta property="og:title" content="Reelhouse Privacy">
+<meta property="og:description" content="What Reelhouse sends, where, and why.">
+<meta property="og:image" content="https://reelhouse.net/assets/img/appicon-tv.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Reelhouse home">
+      <picture>
+        <source srcset="/assets/img/reelhouse-horizontal-on-light.svg" media="(prefers-color-scheme: light)">
+        <img src="/assets/img/reelhouse-horizontal-on-dark.svg" alt="Reelhouse" width="176" height="37">
+      </picture>
+    </a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/support">Support</a><a href="/privacy" aria-current="page">Privacy</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <h1>Privacy</h1>
+    <p class="updated">Last updated September 30, 2026</p>
+    <p class="lead">Reelhouse plays your own Plex library. It has no ads, no analytics, no tracking and no third-party SDKs, and you don’t create an account with us. This page lists every place the app sends information, what goes there, and how long it’s kept.</p>
+    <p>Reelhouse is made by Ember Studios, LLC (“we”). Questions about this policy go to <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20privacy">support@emberstudios.dev</a>.</p>
+
+    <h2>Plex</h2>
+    <p>Reelhouse talks to Plex to sign you in and play your library.</p>
+    <ul>
+      <li><strong>Sign-in</strong> happens on Plex’s own link page (plex.tv/link). Reelhouse never sees your Plex password. The access token Plex returns is stored in your device’s Keychain and removed when you sign out.</li>
+      <li><strong>Your server:</strong> browsing, playback, watch progress, subtitles and connection tests go to your Plex Media Server, directly or through Plex’s relay when you’re away from home. Searches you type in Reelhouse go to your server.</li>
+      <li><strong>Plex’s services:</strong> your server list, Home users and Watchlist come from plex.tv and Plex’s discover service. Trailers are found by searching Plex’s catalogue for upcoming movie titles, then streamed from Plex’s video servers.</li>
+      <li>Plex identifies the app by a random ID created when you install Reelhouse, plus the app name, version and device type. We never receive your Plex token.</li>
+    </ul>
+    <p>Plex’s handling of your account is covered by the <a href="https://www.plex.tv/about/privacy-legal/">Plex privacy policy</a>. Reelhouse is not affiliated with Plex, Inc.</p>
+
+    <h2>Air dates, cast and movie details</h2>
+    <p>Air dates, upcoming episodes, cast pages and upcoming movies come from <a href="https://thetvdb.com">TheTVDB</a>, through a small service we run on Cloudflare so the app doesn’t carry TheTVDB’s key.</p>
+    <ul>
+      <li>The app sends TheTVDB or IMDb IDs of shows and movies in your library. For a show that has no such ID, it sends the show’s title and year as a search. It also sends cast members’ names to find their pages, and your device’s country and language to list upcoming movies.</li>
+      <li>No account, token, device ID or Plex information is sent with these requests.</li>
+      <li>Our service keeps TheTVDB’s answers, including the search text that produced them, in a shared cache so repeat lookups are fast. Cache entries are not linked to you or your device, and expire about 30 days after they were last used.</li>
+      <li>Your IP address is used briefly to rate-limit requests and is not stored with the cache. Cloudflare keeps request logs, which include the requested address, for a limited time under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s policy</a>.</li>
+      <li>Posters and logos from TheTVDB load directly from TheTVDB’s image servers.</li>
+    </ul>
+
+    <h2 id="feedback">Send Feedback</h2>
+    <p>Nothing is sent until you choose <strong>Settings › About › Send Feedback</strong> and press <strong>Send</strong>. A report contains:</p>
+    <ul>
+      <li>your message, if you write one;</li>
+      <li>your Plex username and profile name, and your Plex server’s name and whether you’re connected locally or remotely;</li>
+      <li>your device model and system version, and the Reelhouse version;</li>
+      <li>your playback settings and your last measured connection speed;</li>
+      <li>recent playback logs, which include the titles of recently played episodes and movies, Plex item IDs, and playback errors. Plex tokens are removed from the logs before they’re sent.</li>
+    </ul>
+    <p>Reports are stored in our private Cloudflare storage and deleted automatically after 30 days. The app shows a six-character code when a report is sent. If you wrote a message, a summary goes into our private issue tracker on GitHub so we can work on it: your message, your Plex username and profile name, device, app version, settings, and the titles of your last few plays. Those summaries are kept until we delete them. To have a report or summary deleted, email us with its code.</p>
+
+    <h2>Volume Levelling</h2>
+    <p>Volume Levelling is off until you turn it on. When it’s on, Reelhouse measures loudness on your device, reading audio from your own server.</p>
+    <p>If you also turn on <strong>Share Loudness Measurements</strong> (off by default), Reelhouse looks up and shares measurements with other Reelhouse users through our Cloudflare service. It sends only a fingerprint of the media file (a one-way hash of small pieces of the file) and eight loudness numbers, such as the measured level and the audio format. No title, file name, server or account is sent. Shared measurements aren’t linked to you and are kept so that other people don’t have to measure the same file again.</p>
+
+    <h2>iCloud</h2>
+    <p>If you’re signed in to iCloud, some preferences sync between your devices through Apple’s iCloud: intro and credits skipping, per-show skip settings (stored against Plex’s show IDs, not titles), subtitle, audio and trailer languages, and your Continue Watching choice. This data is stored by Apple in your iCloud account; we can’t see it.</p>
+
+    <h2>Links that leave the app</h2>
+    <ul>
+      <li><strong>YouTube:</strong> when a trailer is only on YouTube, Reelhouse opens it in the YouTube app, which follows YouTube’s own policies.</li>
+      <li><strong>Find Tickets</strong> shows a QR code for a Google search of the movie’s showtimes. Your Apple TV sends nothing; the search happens only if you scan the code with your phone.</li>
+    </ul>
+
+    <h2>On your device</h2>
+    <p>Caches of artwork, schedules and your library, your settings, and size-limited playback logs stay on your device. The logs are sent only as part of a Send Feedback report. Deleting Reelhouse removes all of it.</p>
+
+    <h2>This website</h2>
+    <p>reelhouse.net has no cookies, analytics or trackers, and its fonts are served from this site. It’s hosted on GitHub Pages, which, like any web host, receives your IP address to deliver the page; see <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+
+    <h2>Children</h2>
+    <p>Reelhouse is not directed at children under 13, and we don’t knowingly collect information from them.</p>
+
+    <h2>Your choices</h2>
+    <ul>
+      <li>Don’t send feedback, or leave the message empty, to keep your plays out of our issue tracker.</li>
+      <li>Leave Share Loudness Measurements off to keep everything about loudness on your device.</li>
+      <li>Sign out in Settings › Account to remove your Plex token from the device.</li>
+      <li>Email <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20privacy">support@emberstudios.dev</a> to ask about, or delete, anything we hold.</li>
+    </ul>
+
+    <h2>Changes</h2>
+    <p>If the app starts sending something new, we’ll update this page before that version ships and change the date at the top.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brandline"><img src="/assets/img/reelhouse-symbol.svg" alt="" width="40" height="40"><small>Reelhouse is made by <a href="https://emberstudios.dev">Ember Studios</a>. Not affiliated with Plex, Inc.</small></div>
+    <nav aria-label="Footer"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="https://x.com/EmberStudiosHQ">Follow on X</a></nav>
+    <small>&copy; 2026 Ember Studios, LLC</small>
+  </div>
+</footer>
+</body>
+</html>
