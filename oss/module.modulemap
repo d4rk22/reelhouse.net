@@ -1,0 +1,4 @@
+framework module Libav {
+    umbrella header "LibavShim.h"
+    export *
+}

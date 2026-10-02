@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reelhouse Open Source Licenses</title>
+<meta name="description" content="Open source software in Reelhouse, its licences, and its source code.">
+<meta name="theme-color" content="#0B141B">
+<meta property="og:title" content="Reelhouse Open Source Licenses">
+<meta property="og:description" content="Open source software in Reelhouse, its licences, and its source code.">
+<meta property="og:image" content="https://reelhouse.net/assets/img/appicon-tv.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Reelhouse home">
+      <picture>
+        <source srcset="/assets/img/reelhouse-horizontal-on-light.svg" media="(prefers-color-scheme: light)">
+        <img src="/assets/img/reelhouse-horizontal-on-dark.svg" alt="Reelhouse" width="176" height="37">
+      </picture>
+    </a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/support">Support</a><a href="/privacy">Privacy</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <h1>Open source licenses</h1>
+    <p class="updated">Last updated October 2, 2026</p>
+    <p class="lead">Reelhouse plays Dolby TrueHD and DTS soundtracks by decoding them on your Apple TV with FFmpeg, which is free software licensed under the GNU Lesser General Public License. This page gives you that licence, the exact source code we ship, and what you need to rebuild it.</p>
+
+    <h2>FFmpeg (libavcodec)</h2>
+    <ul>
+      <li><strong>What it does in Reelhouse:</strong> decodes Dolby TrueHD, DTS, DTS-HD Master Audio and DTS-HD High Resolution Audio. Nothing else from FFmpeg is included.</li>
+      <li><strong>Version:</strong> FFmpeg 7.1.2, unmodified, from <a href="https://ffmpeg.org">ffmpeg.org</a>.</li>
+      <li><strong>Licence:</strong> <a href="/oss/LICENSE.LGPL-2.1.txt">GNU Lesser General Public License, version 2.1 or later</a>. It is built with <code>--disable-gpl --disable-nonfree</code>, so no GPL or non-free code is included.</li>
+      <li><strong>Copyright:</strong> the FFmpeg developers. See the <code>CREDITS</code> and <code>LICENSE.md</code> files in the source tarball.</li>
+    </ul>
+
+    <h2>Source code</h2>
+    <p>These are the exact files used to build the copy of FFmpeg inside Reelhouse:</p>
+    <ul>
+      <li><a href="/oss/ffmpeg-7.1.2.tar.xz">ffmpeg-7.1.2.tar.xz</a> (10.5 MB), the FFmpeg source as released. SHA-256 <code>089bc60fb59d6aecc5d994ff530fd0dcb3ee39aa55867849a2bbc4e555f9c304</code>.</li>
+      <li><a href="/oss/ffmpeg-7.1.2.tar.xz.asc">ffmpeg-7.1.2.tar.xz.asc</a>, FFmpeg’s signature for that file (release signing key <code>FCF986EA15E6E293A5644F10B4322F04D67658D8</code>).</li>
+      <li><a href="/oss/build-libav.sh">build-libav.sh</a>, the script that configures and builds it. It enables only the <code>truehd</code>, <code>mlp</code> and <code>dca</code> decoders.</li>
+      <li><a href="/oss/LibavShim.c">LibavShim.c</a>, <a href="/oss/LibavShim.h">LibavShim.h</a> and <a href="/oss/module.modulemap">module.modulemap</a>, a small adapter compiled into the same library, licensed under the LGPL 2.1 or later like FFmpeg itself.</li>
+      <li><a href="/oss/BUILD.md.txt">BUILD.md</a>, with the full configure flags and build notes.</li>
+    </ul>
+
+    <h2>Replacing the library</h2>
+    <p>FFmpeg and the adapter are built as a separate dynamic library, <code>Libav.framework</code>, inside the app bundle (<code>Frameworks/Libav.framework</code>). The rest of Reelhouse talks to it only through the five functions declared in <code>LibavShim.h</code>. To use a modified version, change the source, run <code>build-libav.sh</code> on a Mac with Xcode, and replace <code>Libav.framework</code> in a copy of the app that you sign yourself. A replacement that keeps the same five functions works with Reelhouse unchanged.</p>
+    <p>If you’d like these files sent to you another way, write to <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20source%20code">support@emberstudios.dev</a>.</p>
+
+    <h2>Other material</h2>
+    <ul>
+      <li>TV schedules, movie release dates, artwork and cast come from <a href="https://thetvdb.com">TheTVDB</a>.</li>
+      <li>This website uses the Fraunces and Figtree fonts (SIL Open Font License) and Phosphor icons (MIT).</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brandline"><img src="/assets/img/reelhouse-symbol.svg" alt="" width="40" height="40"><small>Reelhouse is made by <a href="https://emberstudios.dev">Ember Studios</a>. Not affiliated with Plex, Inc.</small></div>
+    <nav aria-label="Footer"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/oss">Licenses</a><a href="https://x.com/EmberStudiosHQ">Follow on X</a></nav>
+    <small>&copy; 2026 Ember Studios, LLC</small>
+  </div>
+</footer>
+</body>
+</html>
