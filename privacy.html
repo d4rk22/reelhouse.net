@@ -33,7 +33,7 @@
 <section class="page">
   <div class="wrap">
     <h1>Privacy</h1>
-    <p class="updated">Last updated September 30, 2026</p>
+    <p class="updated">Last updated October 5, 2026</p>
     <p class="lead">Reelhouse plays your own Plex library. It has no ads, no analytics, no tracking and no third-party SDKs, and you don’t create an account with us. This page lists every place the app sends information, what goes there, and how long it’s kept.</p>
     <p>Reelhouse is made by Ember Studios, LLC (“we”). Questions about this policy go to <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20privacy">support@emberstudios.dev</a>.</p>
 
@@ -43,7 +43,7 @@
       <li><strong>Sign-in</strong> happens on Plex’s own link page (plex.tv/link). Reelhouse never sees your Plex password. The access token Plex returns is stored in your device’s Keychain and removed when you sign out.</li>
       <li><strong>Your server:</strong> browsing, playback, watch progress, subtitles and connection tests go to your Plex Media Server, directly or through Plex’s relay when you’re away from home. Searches you type in Reelhouse go to your server.</li>
       <li><strong>Plex’s services:</strong> your server list, Home users and Watchlist come from plex.tv and Plex’s discover service. Trailers are found by searching Plex’s catalogue for upcoming movie titles, then streamed from Plex’s video servers.</li>
-      <li>Plex identifies the app by a random ID created when you install Reelhouse, plus the app name, version and device type. We never receive your Plex token.</li>
+      <li>Plex identifies the app by a random ID created when you install Reelhouse, plus the app name, version and device type. We never store your Plex token; the only time it reaches us is when a device connects to Trakt (see <a href="#trakt">Trakt</a>).</li>
     </ul>
     <p>Plex’s handling of your account is covered by the <a href="https://www.plex.tv/about/privacy-legal/">Plex privacy policy</a>. Reelhouse is not affiliated with Plex, Inc.</p>
 
@@ -72,6 +72,16 @@
     <p>Volume Levelling is off until you turn it on. When it’s on, Reelhouse measures loudness on your device, reading audio from your own server.</p>
     <p>If you also turn on <strong>Share Loudness Measurements</strong> (off by default), Reelhouse looks up and shares measurements with other Reelhouse users through our Cloudflare service. It sends only a fingerprint of the media file (a one-way hash of small pieces of the file) and eight loudness numbers, such as the measured level and the audio format. No title, file name, server or account is sent. Shared measurements aren’t linked to you and are kept so that other people don’t have to measure the same file again.</p>
 
+    <h2 id="trakt">Trakt</h2>
+    <p>Trakt is off until you connect it in <strong>Settings › Trakt</strong>. You sign in on Trakt’s own site with a code Reelhouse shows you; Reelhouse never sees your Trakt password.</p>
+    <ul>
+      <li><strong>What you watch</strong> goes from your device directly to Trakt while you play, pause and finish something: the movie’s or episode’s TheTVDB, TMDB or IMDb ID from Plex (for an episode without its own ID, the show’s ID with the season and episode number), how far through you are, and the Reelhouse version. Titles are never sent. Trakt’s handling of it is covered by the <a href="https://trakt.tv/privacy">Trakt privacy policy</a>.</li>
+      <li><strong>Staying connected on every device:</strong> so that connecting once works on every device signed in to the same Plex user, our Cloudflare service keeps that Plex user’s Trakt connection. For each Plex user who connects, it stores the Trakt access and refresh tokens and Trakt username, encrypted; your Plex user ID, which names the record; for each device, a session stored only as a one-way hash, the device type (Apple TV, or iPhone and iPad) and when it was created and last used; and when the connection was last used. Each device keeps its session and a short-lived Trakt access token in its own Keychain.</li>
+      <li><strong>Your Plex token:</strong> when a device first connects to our service (when you connect Trakt, the first time a new version starts, or after its session expires), it sends your Plex token once so our service can ask plex.tv which Plex user you are. The token is used for that one check and is never stored or logged.</li>
+      <li><strong>How long:</strong> choosing <strong>Disconnect</strong> deletes the connection for that Plex user on every device and revokes Reelhouse’s access at Trakt; access Trakt had already issued stops working within a day at most. A connection no device has used for 90 days is deleted and revoked, and device sessions unused for 90 days are deleted.</li>
+      <li>Your IP address is used briefly to rate-limit requests and is not stored. We never log tokens, codes or usernames. Cloudflare keeps request logs for a limited time under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s policy</a>.</li>
+    </ul>
+
     <h2>iCloud</h2>
     <p>If you’re signed in to iCloud, some preferences sync between your devices through Apple’s iCloud: intro and credits skipping, per-show skip settings (stored against Plex’s show IDs, not titles), subtitle, audio and trailer languages, and your Continue Watching choice. This data is stored by Apple in your iCloud account; we can’t see it.</p>
 
@@ -95,6 +105,7 @@
       <li>Don’t send feedback, or leave the message empty, to keep your plays out of our issue tracker.</li>
       <li>Leave Share Loudness Measurements off to keep everything about loudness on your device.</li>
       <li>Sign out in Settings › Account to remove your Plex token from the device.</li>
+      <li>Disconnect Trakt in Settings › Trakt to delete the Trakt connection we keep and revoke Reelhouse’s access. You can also remove Reelhouse under Connected Apps in your Trakt settings.</li>
       <li>Email <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20privacy">support@emberstudios.dev</a> to ask about, or delete, anything we hold.</li>
     </ul>
 
