@@ -53,7 +53,8 @@
       <li>The app sends TheTVDB or IMDb IDs of shows and movies in your library. For a show that has no such ID, it sends the show’s title and year as a search. It also sends cast members’ names to find their pages, and your device’s country and language to list upcoming movies.</li>
       <li>No account, token, device ID or Plex information is sent with these requests.</li>
       <li>Our service keeps TheTVDB’s answers, including the search text that produced them, in a shared cache so repeat lookups are fast. Cache entries are not linked to you or your device, and expire about 30 days after they were last used.</li>
-      <li>Your IP address is used briefly to rate-limit requests and is not stored with the cache. Cloudflare keeps request logs, which include the requested address, for a limited time under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s policy</a>.</li>
+      <li>Your IP address is used to rate-limit requests and is not stored with the cache.</li>
+      <li id="request-logs">Every request to our Cloudflare service (air dates and cast, Send Feedback, shared loudness and Trakt) is logged for up to 7 days so we can troubleshoot. A log entry holds the requested address, your IP address and the approximate location Cloudflare derives from it, your device’s connection details, and the response. Sign-in headers are removed: Plex tokens and Trakt sessions never appear in these logs. Cloudflare’s own handling is covered by <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s policy</a>.</li>
       <li>Posters and logos from TheTVDB load directly from TheTVDB’s image servers.</li>
     </ul>
 
@@ -79,7 +80,7 @@
       <li><strong>Staying connected on every device:</strong> so that connecting once works on every device signed in to the same Plex user, our Cloudflare service keeps that Plex user’s Trakt connection. For each Plex user who connects, it stores the Trakt access and refresh tokens and Trakt username, encrypted; your Plex user ID, which names the record; for each device, a session stored only as a one-way hash, the device type (Apple TV, or iPhone and iPad) and when it was created and last used; and when the connection was last used. Each device keeps its session and a short-lived Trakt access token in its own Keychain.</li>
       <li><strong>Your Plex token:</strong> when a device first connects to our service (when you connect Trakt, the first time a new version starts, or after its session expires), it sends your Plex token once so our service can ask plex.tv which Plex user you are. The token is used for that one check and is never stored or logged.</li>
       <li><strong>How long:</strong> choosing <strong>Disconnect</strong> deletes the connection for that Plex user on every device and revokes Reelhouse’s access at Trakt; access Trakt had already issued stops working within a day at most. A connection no device has used for 90 days is deleted and revoked, and device sessions unused for 90 days are deleted.</li>
-      <li>Your IP address is used briefly to rate-limit requests and is not stored. We never log tokens, codes or usernames. Cloudflare keeps request logs for a limited time under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s policy</a>.</li>
+      <li>Your IP address is used to rate-limit requests. Requests are logged like the rest of our service (see <a href="#request-logs">request logs</a>); tokens, codes and usernames are never logged.</li>
     </ul>
 
     <h2>iCloud</h2>
