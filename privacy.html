@@ -26,15 +26,15 @@
         <img src="/assets/img/reelhouse-horizontal-on-dark.svg" alt="Reelhouse" width="176" height="37">
       </picture>
     </a>
-    <nav aria-label="Main"><a href="/">Home</a><a href="/support">Support</a><a href="/privacy" aria-current="page">Privacy</a></nav>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/guide">Guide</a><a href="/support">Support</a><a href="/privacy" aria-current="page">Privacy</a></nav>
   </div>
 </header>
 <main id="main">
 <section class="page">
   <div class="wrap">
     <h1>Privacy</h1>
-    <p class="updated">Last updated October 5, 2026</p>
-    <p class="lead">Reelhouse plays your own Plex library. It has no ads, no analytics, no tracking and no third-party SDKs, and you don’t create an account with us. This page lists every place the app sends information, what goes there, and how long it’s kept.</p>
+    <p class="updated">Last updated November 29, 2026</p>
+    <p class="lead">Reelhouse plays your own Plex library. It has no ads, no advertising or cross-app tracking and no third-party SDKs, and you don’t create an account with us. This page lists every place the app sends information, what goes there, and how long it’s kept.</p>
     <p>Reelhouse is made by Ember Studios, LLC (“we”). Questions about this policy go to <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20privacy">support@emberstudios.dev</a>.</p>
 
     <h2>Plex</h2>
@@ -54,12 +54,12 @@
       <li>No account, token, device ID or Plex information is sent with these requests.</li>
       <li>Our service keeps TheTVDB’s answers, including the search text that produced them, in a shared cache so repeat lookups are fast. Cache entries are not linked to you or your device, and expire about 30 days after they were last used.</li>
       <li>Your IP address is used to rate-limit requests and is not stored with the cache.</li>
-      <li id="request-logs">Every request to our Cloudflare service (air dates and cast, Send Feedback, shared loudness and Trakt) is logged for up to 7 days so we can troubleshoot. A log entry holds the requested address, your IP address and the approximate location Cloudflare derives from it, your device’s connection details, and the response. Sign-in headers are removed: Plex tokens and Trakt sessions never appear in these logs. Cloudflare’s own handling is covered by <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s policy</a>.</li>
+      <li id="request-logs">Every request to our Cloudflare service (air dates and cast, Send Feedback, playback diagnostics, shared loudness and Trakt) is logged for up to 7 days so we can troubleshoot. A log entry holds the requested address, your IP address and the approximate location Cloudflare derives from it, your device’s connection details, and the response. Sign-in headers are removed: Plex tokens and Trakt sessions never appear in these logs. Cloudflare’s own handling is covered by <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s policy</a>.</li>
       <li>Posters and logos from TheTVDB load directly from TheTVDB’s image servers.</li>
     </ul>
 
     <h2 id="feedback">Send Feedback</h2>
-    <p>Nothing is sent until you choose <strong>Settings › About › Send Feedback</strong> and press <strong>Send</strong>. A report contains:</p>
+    <p>Nothing is sent until you choose <strong>Settings › About &amp; Feedback › Send Feedback</strong> and press <strong>Send</strong>. A report contains:</p>
     <ul>
       <li>your message, if you write one;</li>
       <li>your Plex username and profile name, and your Plex server’s name and whether you’re connected locally or remotely;</li>
@@ -69,12 +69,23 @@
     </ul>
     <p>Reports are stored in our private Cloudflare storage and deleted automatically after 30 days. The app shows a six-character code when a report is sent. If you wrote a message, a summary goes into our private issue tracker on GitHub so we can work on it: your message, your Plex username and profile name, device, app version, settings, and the titles of your last few plays. Those summaries are kept until we delete them. To have a report or summary deleted, email us with its code.</p>
 
+    <h2 id="diagnostics">Playback diagnostics</h2>
+    <p>So that buffering and failed plays can be fixed without anyone having to report them, Reelhouse sends technical details about playback to our Cloudflare service. This is on by default; turn it off any time with <strong>Settings › About &amp; Feedback › Share Playback Diagnostics</strong>. The choice syncs to your other devices through iCloud.</p>
+    <ul>
+      <li><strong>After every play</strong>, a short summary: when it started and ended, how long it took to start, any stalls, dropped frames and player error codes, how it was played (directly or converted), your measured connection speed and whether you were at home or away, the playback settings that affect this, your device model, system version and Reelhouse version, and the file’s technical profile (container, codecs, resolution, HDR type, bitrate, size, duration, and the audio and subtitle formats chosen).</li>
+      <li><strong>After a play that went wrong</strong> (it never started, stalled badly or failed), the playback log for that play as well, with titles and file names removed.</li>
+      <li><strong>Never sent:</strong> titles, file names, your Plex username or profile name, your server’s name or address, or your Plex token.</li>
+      <li><strong>How reports are tied together:</strong> each carries a random ID created when you install Reelhouse, your Plex account’s numeric ID, your server’s ID, and Plex’s internal ID for the item. Our service replaces the account and server IDs with one-way keyed hashes before anything is stored, so a stored report doesn’t name you or your server. We use the hashes to tell that reports come from the same person or server, and to find a tester’s reports when they ask us for help.</li>
+      <li><strong>How long:</strong> summaries are deleted after 90 days and full reports after 30 days.</li>
+    </ul>
+    <p><strong>Settings › About &amp; Feedback</strong> shows a short Diagnostics ID. Quote it if you’d like us to look at, or delete, your reports.</p>
+
     <h2>Volume Levelling</h2>
     <p>Volume Levelling is off until you turn it on. When it’s on, Reelhouse measures loudness on your device, reading audio from your own server.</p>
     <p>If you also turn on <strong>Share Loudness Measurements</strong> (off by default), Reelhouse looks up and shares measurements with other Reelhouse users through our Cloudflare service. It sends only a fingerprint of the media file (a one-way hash of small pieces of the file) and eight loudness numbers, such as the measured level and the audio format. No title, file name, server or account is sent. Shared measurements aren’t linked to you and are kept so that other people don’t have to measure the same file again.</p>
 
     <h2 id="trakt">Trakt</h2>
-    <p>Trakt is off until you connect it in <strong>Settings › Trakt</strong>. You sign in on Trakt’s own site with a code Reelhouse shows you; Reelhouse never sees your Trakt password.</p>
+    <p>Trakt is off until you connect it in <strong>Settings › Accounts</strong>. You sign in on Trakt’s own site with a code Reelhouse shows you; Reelhouse never sees your Trakt password.</p>
     <ul>
       <li><strong>What you watch</strong> goes from your device directly to Trakt while you play, pause and finish something: the movie’s or episode’s TheTVDB, TMDB or IMDb ID from Plex (for an episode without its own ID, the show’s ID with the season and episode number), how far through you are, and the Reelhouse version. Titles are never sent. Trakt’s handling of it is covered by the <a href="https://trakt.tv/privacy">Trakt privacy policy</a>.</li>
       <li><strong>Staying connected on every device:</strong> so that connecting once works on every device signed in to the same Plex user, our Cloudflare service keeps that Plex user’s Trakt connection. For each Plex user who connects, it stores the Trakt access and refresh tokens and Trakt username, encrypted; your Plex user ID, which names the record; for each device, a session stored only as a one-way hash, the device type (Apple TV, or iPhone and iPad) and when it was created and last used; and when the connection was last used. Each device keeps its session and a short-lived Trakt access token in its own Keychain.</li>
@@ -93,7 +104,7 @@
     </ul>
 
     <h2>On your device</h2>
-    <p>Caches of artwork, schedules and your library, your settings, and size-limited playback logs stay on your device. The logs are sent only as part of a Send Feedback report. Deleting Reelhouse removes all of it.</p>
+    <p>Caches of artwork, schedules and your library, your settings, and size-limited playback logs stay on your device. The logs leave your device only in a Send Feedback report or, with titles removed, in a playback diagnostics report (see <a href="#diagnostics">Playback diagnostics</a>). Deleting Reelhouse removes all of it.</p>
 
     <h2>This website</h2>
     <p>reelhouse.net has no cookies, analytics or trackers, and its fonts are served from this site. It’s hosted on GitHub Pages, which, like any web host, receives your IP address to deliver the page; see <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
@@ -104,9 +115,10 @@
     <h2>Your choices</h2>
     <ul>
       <li>Don’t send feedback, or leave the message empty, to keep your plays out of our issue tracker.</li>
+      <li>Turn off Share Playback Diagnostics in Settings › About &amp; Feedback to stop automatic playback reports.</li>
       <li>Leave Share Loudness Measurements off to keep everything about loudness on your device.</li>
-      <li>Sign out in Settings › Account to remove your Plex token from the device.</li>
-      <li>Disconnect Trakt in Settings › Trakt to delete the Trakt connection we keep and revoke Reelhouse’s access. You can also remove Reelhouse under Connected Apps in your Trakt settings.</li>
+      <li>Sign out in Settings › Accounts to remove your Plex token from the device.</li>
+      <li>Disconnect Trakt in Settings › Accounts to delete the Trakt connection we keep and revoke Reelhouse’s access. You can also remove Reelhouse under Connected Apps in your Trakt settings.</li>
       <li>Email <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20privacy">support@emberstudios.dev</a> to ask about, or delete, anything we hold.</li>
     </ul>
 
@@ -119,7 +131,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="brandline"><img src="/assets/img/reelhouse-symbol.svg" alt="" width="40" height="40"><small>Reelhouse is made by <a href="https://emberstudios.dev">Ember Studios</a>. Not affiliated with Plex, Inc.</small></div>
-    <nav aria-label="Footer"><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/oss">Licenses</a><a href="https://x.com/EmberStudiosHQ">Follow on X</a></nav>
+    <nav aria-label="Footer"><a href="/guide">Guide</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/oss">Licenses</a><a href="https://x.com/EmberStudiosHQ">Follow on X</a></nav>
     <small>&copy; 2026 Ember Studios, LLC</small>
   </div>
 </footer>

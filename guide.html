@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reelhouse Guide</title>
+<meta name="description" content="How everything in Reelhouse works: Home, the player, remote shortcuts and every setting.">
+<meta name="theme-color" content="#0B141B">
+<meta property="og:title" content="Reelhouse Guide">
+<meta property="og:description" content="How everything in Reelhouse works: Home, the player, remote shortcuts and every setting.">
+<meta property="og:image" content="https://reelhouse.net/assets/img/appicon-tv.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Reelhouse home">
+      <picture>
+        <source srcset="/assets/img/reelhouse-horizontal-on-light.svg" media="(prefers-color-scheme: light)">
+        <img src="/assets/img/reelhouse-horizontal-on-dark.svg" alt="Reelhouse" width="176" height="37">
+      </picture>
+    </a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/guide" aria-current="page">Guide</a><a href="/support">Support</a><a href="/privacy">Privacy</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="page guide">
+  <div class="wrap">
+    <h1>Guide</h1>
+    <p class="lead">Where things are and what every setting does. New here? <a href="/support">Support</a> covers getting the beta.</p>
+    <nav class="toc" aria-label="Contents"><ul><li><a href="#home">Home</a></li><li><a href="#library">Library</a></li><li><a href="#pages">Movie and show pages</a></li><li><a href="#playing">Playing something</a></li><li><a href="#player">Player controls</a></li><li><a href="#shortcuts">Remote shortcuts</a></li><li><a href="#discover">Search, Watchlist and Trailers</a></li><li><a href="#settings">Settings</a></li><li><a href="#accounts">Accounts, Trakt and iCloud</a></li><li><a href="#top-shelf">Apple TV Home Screen</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></nav>
+    <div class="guide-body">
+    <section class="guide-section" id="home">
+      <h2>Home</h2>
+<p>Home is the first tab. You can change its style, use the carousel on top of it, and read the rows below.</p>
+<h3>Change how Home looks</h3>
+<p>The tab bar reads <strong>Home</strong>, <strong>Watchlist</strong>, <strong>TV Shows</strong>, <strong>Movies</strong>, <strong>Trailers</strong>, then a magnifying-glass icon for Search and a gear icon for Settings.</p>
+<p>Home has three styles. <strong>Rows</strong> shows rows of posters. <strong>Artwork</strong> shows a large picture, logo and summary for the selected title above the rows. <strong>Carousel</strong> opens Home on a slideshow of new, unwatched shows and movies above the rows. Carousel is the default.</p>
+<p>Choose the style in <strong>Settings › Home &amp; Library › Home Style</strong>. It applies to this Apple TV only.</p>
+<figure class="guide-shot"><img src="/assets/img/screen-home.jpg" width="1600" height="900" loading="lazy" alt="The Home carousel: a full-screen slide with the title logo, ratings, summary and a Play button, above a Continue Watching row."></figure>
+<h3>Use the carousel</h3>
+<p>Each slide has four buttons: <strong>Play</strong>, a <strong>+</strong> (Watch list), an <strong>i</strong> (Details) and a thumbs-down (Not Interested). The slide's metadata line reads like “TV Show · Crime · Thriller” or “Movie · Action”, with two genres at most. New slides carry a “New” badge.</p>
+<p>The <strong>+</strong> button adds the title to your Watch list and changes to a tick once it is on the list. <strong>Not Interested</strong> shows the next title and stops showing this one on the slides. To bring those titles back, use <strong>Settings › Home &amp; Library › Carousel Settings › Clear Not Interested</strong>.</p>
+<p>To change slide, click the left or right edge of the Siri Remote clickpad while any carousel button is highlighted. An edge click changes the slide once and leaves the highlight on the button you clicked from. Swiping left or right still moves between the buttons without changing the slide. A plain Right press on <strong>Not Interested</strong>, or Left on <strong>Play</strong>, also changes the slide, unless that same press just moved the highlight onto the button.</p>
+<p>Edge clicks need a real Siri Remote. A TV remote over HDMI-CEC, an infrared remote or a keyboard moves along the buttons. The carousel waits while you press around its buttons, so a slide never changes under you.</p>
+<p>Press Down from the carousel buttons to reach the rows below. Press Up from the top row to go back to the carousel.</p>
+<h3>Choose what the carousel shows</h3>
+<p>Open <strong>Settings › Home &amp; Library › Carousel Settings</strong>. It appears only while Home Style is Carousel. It holds the slide duration, the Shows and Movies mix, minimum score, release window, libraries, genres, refresh and <strong>Clear Not Interested</strong>. <a href="#settings-home-library">Each row is described under Settings</a>.</p>
+<figure class="guide-shot"><img src="/assets/img/guide-carousel-settings.jpg" alt="Carousel Settings: the Shows and Movies mix slider focused, with rows for Minimum Score, Released Within, Libraries, Genres, Slide Duration and Refresh." width="1600" height="900" loading="lazy"></figure>
+<p>Stricter choices can mean fewer slides. If nothing matches, Home appears without slides.</p>
+<h3>Read the Home rows</h3>
+<p>Home rows appear in this order: <strong>Continue Watching</strong>, <strong>Recently Aired</strong>, <strong>Airing Soon</strong>, <strong>Recently Released Movies</strong>, <strong>Recently Added</strong>, then rows your server has promoted, then <strong>Playlists</strong>.</p>
+<ul>
+<li><strong>Continue Watching</strong>: selecting a tile plays it or opens its page, depending on <strong>Settings › Playback › Continue Watching</strong>. Press and hold a tile for a menu that includes <strong>Remove from Continue Watching</strong>.</li>
+<li><strong>Airing Soon</strong> and <strong>Recently Aired</strong> are driven by TV schedules from TheTVDB. Either row is hidden when it has nothing to show. Their tiles carry an airing badge line on the poster.</li>
+<li><strong>Recently Released Movies</strong> shows the 12 newest films in your movie libraries by release date. A film in both the regular and 4K libraries appears once. The row ends in a <strong>See All</strong> tile that opens your Movies library sorted newest first, without changing your usual Movies sort.</li>
+<li><strong>Recently Added</strong>: with <strong>Combine Recently Added</strong> on (the default) there is one row for all libraries. Off, there is one row per movie and TV library, with each row titled “Recently Added in” followed by the library name.</li>
+<li>Promoted rows are the ones your Plex server owner has pinned, for example Popular Movies, collections or time-of-year picks. They sit below Recently Added and each ends in a <strong>See All</strong> tile.</li>
+<li><strong>Playlists</strong> appears at the bottom of Home when your server has playlists.</li>
+</ul>
+<p>Episode tiles can wear a bottom badge: “S2 Premiere”, a season finale badge, “Midseason Finale” or “Series Finale”. A premiere badge wins over a finale badge on the same episode. Finale badges show on Airing Soon, Recently Aired and Continue Watching tiles.</p>
+<p>In a show's episode list, an episode airing later today reads “Tonight · 9 PM” (or “Today · 1 PM” for daytime shows). After it airs it reads “Aired Tonight · Not in library yet” until it reaches your library. Tomorrow's episode reads “Airs Tomorrow”.</p>
+<p>Highlighting a Home poster outlines it in white instead of growing it.</p>
+<h3>Hide or keep the menu bar</h3>
+<p>With <strong>Auto-Hide Menu Bar</strong> on (the default), the menu bar at the top of Home slides away while you browse. Press Up from the top row, or press Menu (Back), to bring it back. Turn it off to keep the menu bar on screen. The setting is in <strong>Settings › Home &amp; Library</strong>.</p>
+<h3>Go back</h3>
+<ul>
+<li>Back from a tile in any row below the carousel first returns to that row's first tile.</li>
+<li>Back on the Home rows goes up to the carousel when it has slides. Otherwise, Back first brings back a hidden menu bar.</li>
+<li>Back with the tab bar focused leaves the app. From any tab other than Home, or from a page pushed over Home, that press goes to Home first, so leaving the app always starts from Home.</li>
+</ul>
+    </section>
+    <section class="guide-section" id="library">
+      <h2>Library</h2>
+<p>The <strong>TV Shows</strong> and <strong>Movies</strong> tabs open library grids, which you can sort, filter and group.</p>
+<h3>Sort and filter a library</h3>
+<p>A pill row above the grid holds <strong>Collections</strong> (only if the library has any), <strong>Recommended</strong> (when one library is selected), <strong>Sort</strong>, <strong>Unwatched</strong>, <strong>Genre</strong> (where supported), <strong>Decade</strong>, <strong>4K</strong> (where offered), <strong>HDR</strong> (movies only) and <strong>Clear</strong> (when a filter is on).</p>
+<ul>
+<li><strong>Sort</strong> options are Title, Date Added, Release Date, Rating and Last Watched. Each runs either direction: Title A–Z or Z–A, Date Added and Release Date Newest or Oldest First, Rating Highest or Lowest First, Last Watched Most or Least Recent. The pill reads like “Sort: Title A–Z” or “Sort: Rating ↓”.</li>
+<li><strong>Unwatched</strong>, <strong>4K</strong> and <strong>HDR</strong> are toggles that flip in place, so you can stack several filters. <strong>Clear</strong> appears when any filter is on.</li>
+<li><strong>Genre</strong> and <strong>Decade</strong> open menus with an “Any” choice.</li>
+<li><strong>Recommended</strong> opens that library's Plex recommendations. One Back returns to the library.</li>
+<li>Sort and the filters hide while the Collections view is on.</li>
+</ul>
+<p>Each library's chosen sort and direction is remembered and syncs between your Apple TVs.</p>
+<figure class="guide-shot"><img src="/assets/img/guide-sort-filter.jpg" alt="The Movies library with the Sort menu open: Title, Date Added, Release Date, Rating and Last Watched, above A–Z and Z–A, with filter pills for Unwatched, Genre, Decade, 4K and HDR." width="1600" height="900" loading="lazy"></figure>
+<h3>Browse collections</h3>
+<p>The <strong>Collections</strong> pill toggles the grid between titles and the library's Plex collections. Collections from a merged 4K library are added when their titles differ. The view is per library and is not remembered after you leave the app.</p>
+<h3>Open a playlist</h3>
+<p>Playlists appear as a Home row. A playlist page shows a square picture, title, count and runtime, summary and a <strong>Play</strong> button, then its entries in order. Selecting an entry plays from that entry through the rest.</p>
+<h3>Combine 4K libraries</h3>
+<p>With <strong>Combine 4K Libraries</strong> on (the default), each 4K movie and TV library appears inside its regular library, one tile per title, and the <strong>4K</strong> pill filters to 4K titles only. Off, 4K libraries appear as their own sections in Movies and TV Shows. Toggling it makes the 4K sections appear or disappear straight away.</p>
+<p>An episode row wears the 4K badge only when you will actually play it in 4K: its copy is 4K and your plan allows 4K.</p>
+<h3>Poster scores</h3>
+<p>With <strong>Show Ratings on Posters</strong> on (the default), a score shows on posters. In library grids only movie and show posters get a score; playlists, collections and episodes never do. In Home rows, season and episode tiles show their show's score, except in Continue Watching, Recently Aired and Airing Soon, which show none. A grid sorted by Rating always shows poster scores, even with the setting off.</p>
+<h3>Use the tile menu</h3>
+<p>Press and hold a movie or episode tile for a menu. It offers:</p>
+<ul>
+<li><strong>Play</strong> or <strong>Resume</strong></li>
+<li><strong>Go to Show</strong> (episodes) or <strong>Go to Movie Details</strong> (movies)</li>
+<li><strong>Mark as Watched</strong> or <strong>Unwatched</strong></li>
+<li><strong>Add to Watch List</strong> or <strong>Remove from Watch List</strong> (episodes: <strong>Add Show to Watch List</strong>)</li>
+<li><strong>Remove from Continue Watching</strong>, on that row</li>
+<li><strong>Find Subtitles…</strong></li>
+</ul>
+<p>A show or season tile's menu offers <strong>Shuffle</strong> (shows with two or more episodes) and a watch-list entry (<strong>Add to Watch List</strong> on a show, <strong>Add Show to Watch List</strong> on a season). Shuffle plays the show's episodes in random order. Specials are used only when a show has nothing else.</p>
+    </section>
+    <section class="guide-section" id="pages">
+      <h2>Movie and show pages</h2>
+<p>Opening a movie or show brings up its page, with action buttons, badges, scores and cast.</p>
+<figure class="guide-shot"><img src="/assets/img/screen-show.jpg" width="1600" height="900" loading="lazy" alt="A show page with the title logo, ratings, badges and a Play button."></figure>
+<h3>Use the action buttons</h3>
+<p>Each action is a round icon, and the one you are on opens up to show its name.</p>
+<p>Movie pages offer these buttons in order: <strong>Play</strong> or <strong>Resume</strong>, <strong>Start Over</strong> (only when resumable), <strong>Play Trailer</strong>, <strong>Add to Watch List</strong>, <strong>Mark as Watched</strong> and a <strong>… More</strong> button.</p>
+<p>Show pages offer <strong>Play</strong> or <strong>Resume</strong> for the next episode, <strong>Start Over</strong> (only when resumable), <strong>More Episodes</strong>, <strong>Play Trailer</strong>, <strong>Add Show to Watch List</strong>, <strong>Mark Watched</strong> for the next episode, <strong>Shuffle</strong> (the last button before More) and <strong>More</strong>.</p>
+<p>The <strong>Resume</strong> button reads like “Resume · 22m left” and draws a progress ring for how far in you are. The <strong>… More</strong> button holds <strong>Find Subtitles…</strong> and, for something you are partway through, <strong>Remove from Continue Watching</strong>.</p>
+<p>Show pages show the next episode's title in large type above the buttons, headed “UP NEXT” or “CONTINUE WATCHING” with the season and episode.</p>
+<h3>Read the badges and scores</h3>
+<p>Movie pages show badges for resolution (4K, HD, SD), HDR format (Dolby Vision, HDR10+, HDR10, HLG, HDR), audio format (Dolby Atmos, Dolby Digital Plus, Dolby Digital, Dolby TrueHD, DTS, DTS-HD MA, DTS:X, AAC, FLAC and others) and channel layout, for example 5.1. A <strong>Volume levelled</strong> badge appears when the title has a loudness result and Volume Levelling (a beta feature) is on.</p>
+<p>Movie and show pages show up to two scores next to Rated, Released and Runtime: Rotten Tomatoes critics and audience first, then IMDb or TMDB. The Home hero shows the same scores after the age rating, in the Artwork and Carousel styles.</p>
+<h3>Read a long description</h3>
+<p>A description that is cut off shows a MORE hint. Select it to read the whole text on a full-screen page. A description that already fits is plain text.</p>
+<h3>Use the season page</h3>
+<p><strong>More Episodes</strong> opens the season page. It has a season timeline down the side, the selected season's episodes, and a preview panel for the focused episode. Press and hold a season marker to get <strong>Mark Season Watched</strong> or <strong>Mark Season Unwatched</strong>.</p>
+<p>The page has <strong>Trailer</strong>, <strong>Watched</strong> (or <strong>Unwatch</strong>) and <strong>Auto-Skip</strong> buttons. <strong>Auto-Skip</strong> sets per-show <strong>Skip intros</strong> and <strong>Skip outros</strong> switches and offers <strong>Reset to Global Settings</strong>.</p>
+<h3>Find more to watch</h3>
+<p>Show pages have a <strong>More Like This</strong> row between the top of the page and Cast. Movie pages have a rail titled <strong>Related</strong> instead.</p>
+<h3>Use the cast</h3>
+<p>Show and movie pages have a Cast row. Press and hold an actor's headshot to choose <strong>Add to Favorite Actors</strong> or <strong>Remove from Favorite Actors</strong>. Favourite actors sync between your Apple TVs through iCloud.</p>
+<p>An actor's page has a <strong>Favorite</strong> button (it reads <strong>Favorited</strong> when on), an <strong>In your library</strong> rail and a Filmography. Movies you own in the Filmography still open their library page. Movies you do not own open a trailer page with <strong>Play Trailer</strong> (in the app when Plex has it, otherwise the YouTube app), a plot summary, the top-billed cast and <strong>Add to watch list</strong>.</p>
+    </section>
+    <section class="guide-section" id="playing">
+      <h2>Playing something</h2>
+<p>What happens when you start a title, skip an intro or finish an episode.</p>
+<h3>Start or resume</h3>
+<p>The <strong>Play</strong> button reads <strong>Resume</strong> once you are more than one second in. Press and hold <strong>Resume</strong> for a menu with “Resume from 12:34” and “Start from Beginning”. <strong>Start Over</strong> starts the title from the beginning.</p>
+<h3>Choose 4K or HD</h3>
+<p>On a show you have in both HD and 4K libraries, with <strong>Combine 4K Libraries</strong> on, press and hold the show's <strong>Play</strong> button, or any episode in <strong>More Episodes</strong>. Pick “Play in 4K” or “Play in HD” (“Resume in 4K / HD” if you have started). On a movie page, press and hold <strong>Resume</strong> for Resume from and Start from Beginning. There is no 4K or HD choice.</p>
+<p><strong>Prefer 4K When Available</strong> plays the 4K copy of a title that comes in both. On a show, press and hold <strong>Play</strong> to choose the other copy just once.</p>
+<h3>Skip intros and credits</h3>
+<p>Set these in <strong>Settings › Playback</strong>. Per-show overrides (Auto-Skip on the season page) beat the global settings and sync between Apple TVs.</p>
+<ul>
+<li><strong>Intros</strong> set to <strong>Skip Automatically</strong> shows a 5-second “Skipping in” countdown with <strong>Skip Now</strong> and <strong>Watch Intro</strong> buttons.</li>
+<li><strong>Intros</strong> set to <strong>Show Button</strong> shows a <strong>Skip Intro</strong> button, and you decide each time.</li>
+<li><strong>Intros</strong> set to <strong>Off</strong> plays intros in full.</li>
+<li><strong>Credits</strong> set to <strong>Play Next Automatically</strong> starts the next episode on its own when the credits roll.</li>
+<li><strong>Credits</strong> set to <strong>Show Button</strong> shows the Up Next card without a countdown, so you choose each time. Set to <strong>Off</strong>, the credits play in full and the next episode starts when they end.</li>
+</ul>
+<h3>Use the Up Next card</h3>
+<p>The Up Next card appears near the end of an episode with <strong>Play Now</strong> and <strong>Watch Credits</strong> buttons. With Credits set to Play Next Automatically it also shows a 9-second countdown ring. It reads “UP NEXT”, or “UP NEXT IN” followed by the playlist or show name (with Shuffle when you are shuffling) when you are playing a playlist or a shuffle.</p>
+<ul>
+<li><strong>Play Now</strong> is selected, so pressing Select (the clickpad) plays the next episode right away.</li>
+<li>Swipe right to <strong>Watch Credits</strong> and press Select to close the card and keep watching the credits.</li>
+<li>The first Back hides the card and keeps watching. A second Back leaves playback.</li>
+</ul>
+<p>A queued movie with no credits marker shows no Up Next card. It plays to the end of the file before the queue advances.</p>
+<h3>Answer Still Watching</h3>
+<p>After several episodes in a row with nobody pressing anything, a “STILL WATCHING?” card asks with <strong>Continue Watching</strong> and <strong>Exit</strong> buttons. <strong>Still Watching Check</strong> chooses After 2, 3 or 5 Episodes (default 3).</p>
+<p>With <strong>Credits</strong> set to <strong>Play Next Automatically</strong> or <strong>Off</strong>, the card appears once the unattended-episode count reaches that number. With <strong>Credits</strong> set to <strong>Show Button</strong>, playback instead waits at the Up Next card. If no Up Next card was offered, for example on a queued movie with no credits marker, the check runs as usual.</p>
+    </section>
+    <section class="guide-section" id="player">
+      <h2>Player controls</h2>
+<p>Reelhouse has two players: the Apple system player and its own New Player Controls. Both are described here.</p>
+<h3>Choose a player</h3>
+<p><strong>New Player Controls</strong> is a beta feature. Turn it on in <strong>Settings › Beta Features</strong>. It takes effect the next time something starts playing. It is off by default and applies to this Apple TV only.</p>
+<p>With New Player Controls off, playback uses the Apple system player. Its swipe-down panel carries the Info, Cast and Sync tabs, and you pick audio from its <strong>Audio Tracks</strong> menu. A pick is kept for the rest of that playback.</p>
+<p>The Info, Cast and Sync tabs exist in both players.</p>
+<h3>Find your way around the new controls</h3>
+<p>With New Player Controls on, the bar shows the logo or title and episode line top-left, an “Ends at” time top-right, the scrub bar with elapsed and remaining time, and the <strong>Info</strong>, <strong>Cast</strong> and <strong>Sync</strong> tabs underneath it. <strong>Skip Intro</strong> and one <strong>Audio &amp; Subtitles</strong> button sit just above the scrub bar.</p>
+<figure class="guide-shot"><img src="/assets/img/screen-player.jpg" width="1600" height="900" loading="lazy" alt="The player: the scrub bar with the Audio & Subtitles button above it and the Info, Cast and Sync tabs below, with the Info panel open."></figure>
+<p>The controls hide after 5 seconds without input while playing. They never hide while paused, while a tab is open or while the pop-up is open. Any Up or Down click or vertical swipe during playback shows the bar.</p>
+<p>Press Up from the scrub bar to reach <strong>Audio &amp; Subtitles</strong>. You never land on the <strong>Skip Intro</strong> button beside it, which is one Left away. Press Down from the scrub bar to land on the tab you used last (Info the first time). Focus on a tab opens that tab. Moving to the scrub bar, <strong>Skip Intro</strong> or <strong>Audio &amp; Subtitles</strong> folds it.</p>
+<h3>Pick audio and subtitles</h3>
+<p>With New Player Controls on, <strong>Audio &amp; Subtitles</strong> opens a pop-up. It lists every audio track under AUDIO, then SUBTITLES with <strong>Off</strong> first and one row per subtitle track. A tick marks the current pick. Focus starts on the checked audio row. Picking a row applies it and closes the pop-up. Back closes it too.</p>
+<p>Subtitle tracks Plex does not list, for example a text track stored inside the video file, still appear as rows. The scrub bar and the elapsed and remaining times stay visible while the pop-up is open, but the scrub bar is not focusable then. Only the pop-up's rows take focus.</p>
+<figure class="guide-shot"><img src="/assets/img/screen-audio.jpg" width="1600" height="900" loading="lazy" alt="The Audio & Subtitles menu open above the scrub bar."></figure>
+<h3>Read the Info tab</h3>
+<p>The Info tab shows a still or poster, title, summary, metadata line, badges, the playback route and bitrate, plus <strong>From Beginning</strong> and <strong>Go to Show</strong> (or <strong>Go to Movie</strong>) buttons. <strong>From Beginning</strong> restarts the title.</p>
+<h3>Open an actor from the Cast tab</h3>
+<p>The Cast tab shows a strip of headshots with name and character. Selecting one pauses playback and opens the actor's page over the player.</p>
+<figure class="guide-shot"><img src="/assets/img/screen-cast.jpg" width="1600" height="900" loading="lazy" alt="The Cast tab with a strip of headshots and character names."></figure>
+<h3>Fix subtitle timing</h3>
+<p>The Sync tab's <strong>Subtitles</strong> row has <strong>−1 s</strong>, <strong>−0.1 s</strong>, the current value, <strong>+0.1 s</strong>, <strong>+1 s</strong> and <strong>Reset</strong> buttons. The tab stays open while you press them. A timing change is saved per file and syncs between Apple TVs.</p>
+<p>Timing only works for files that Reelhouse or your server converts for playback, and only with a subtitle on. Otherwise the tab says “Turn on subtitles to adjust timing” or “Not available on this route”.</p>
+<h3>Press Back</h3>
+<p>With New Player Controls on, Back works in layers. An open pop-up closes first. Then an Up Next or intro card hides, then an open tab folds, then the bar hides, then playback exits. Back while scrubbing drops the scrub preview and stays where playback is.</p>
+<h3>Level the volume</h3>
+<p><strong>Volume Levelling</strong> is also a beta feature, in <strong>Settings › Beta Features</strong>. It evens out loud and quiet episodes by turning louder ones down, measuring upcoming episodes in the background.</p>
+    </section>
+    <section class="guide-section" id="shortcuts">
+      <h2>Remote shortcuts</h2>
+<p>Press, click, swipe and hold: what each remote gesture does. Rows marked beta need <strong>New Player Controls</strong>, which you turn on in <strong>Settings › Beta Features</strong>.</p>
+<table class="keys">
+<thead><tr><th scope="col">On the remote</th><th scope="col">What happens</th></tr></thead>
+<tbody>
+<tr><td>Short-press the Siri (microphone) button, anywhere in Reelhouse</td><td>Opens Search so you can say a title, show or actor. Holding the button still starts Siri. If something is playing, it stops first, the same as pressing Menu. If the short press does nothing, Siri and Dictation need to be turned on in the Apple TV's own Settings.</td></tr>
+<tr><td>Press and hold a tile or poster</td><td>Opens its menu.</td></tr>
+<tr><td>Press and hold <strong>Resume</strong></td><td>Offers Resume and Start from Beginning.</td></tr>
+<tr><td>Press and hold <strong>Play</strong> on a show you have in HD and 4K (Combine 4K Libraries on)</td><td>Offers Play in 4K or Play in HD.</td></tr>
+<tr><td>Click the left or right edge of the clickpad on the Home carousel</td><td>Changes slide.</td></tr>
+<tr><td>Swipe left or right on the clickpad on the carousel</td><td>Moves between its buttons without changing the slide.</td></tr>
+<tr><td>Back along a Home row</td><td>Returns to the row's first tile first.</td></tr>
+<tr><td>Back while the tab bar is focused</td><td>Goes Home from anywhere else. Leaves the app only from Home.</td></tr>
+<tr><td>Select on the Up Next card</td><td>Plays the next episode. Back once hides the card.</td></tr>
+<tr><td>Select on a cut-off movie or show description</td><td>Opens it full screen.</td></tr>
+<tr><td>Play/Pause during playback (beta)</td><td>Pauses or resumes, and raises the bar.</td></tr>
+<tr><td>Click Left or Right with the scrub bar focused (beta)</td><td>Skips back or forward 10 seconds.</td></tr>
+<tr><td>Swipe on the touch surface with the scrub bar focused (beta)</td><td>Scrubs. A full-width swipe moves 10 percent of the title. The jump happens when you press Select or stop for about a second and a half.</td></tr>
+<tr><td>Select on the scrub bar (beta)</td><td>Pauses or resumes, or commits a scrub in progress.</td></tr>
+<tr><td>Up or Down click, or vertical swipe, during playback (beta)</td><td>Shows the bar.</td></tr>
+<tr><td>Up from the scrub bar (beta)</td><td>Goes to Audio &amp; Subtitles.</td></tr>
+<tr><td>Down from the scrub bar (beta)</td><td>Goes to the Info, Cast and Sync tabs.</td></tr>
+</tbody>
+</table>
+<p>The first time you open Search, a hint explains the Siri button. <strong>Got it</strong> (or Back) closes it. It returns once after two weeks if you have not tried voice search, and never once you have.</p>
+    </section>
+    <section class="guide-section" id="discover">
+      <h2>Search, Watchlist and Trailers</h2>
+<p>Three places to find something to watch.</p>
+<h3>Search your library</h3>
+<p>Search looks through your Plex server for movies, shows, seasons, episodes and people. It starts after two characters. You can also open it by short-pressing the Siri button; see <a href="#shortcuts">Remote shortcuts</a>.</p>
+<h3>Use the Watchlist</h3>
+<p>The Watchlist tab has an <strong>All</strong>, <strong>Movies</strong>, <strong>Shows</strong> and <strong>Actors</strong> filter and a <strong>Sort</strong> menu with Recently Added, Title and Release Year. Watchlist titles that are not in your library show as unowned tiles that you can remove from the watchlist. On an actor's Filmography, press and hold any poster to add it to your watch list.</p>
+<p><strong>Actors</strong> shows the actors you favourite and then every title they are in, under “In your library” and “More from your actors”, newest first. With no favourites, it tells you to open an actor's page and choose <strong>Favorite</strong>.</p>
+<h3>Browse trailers</h3>
+<p>The Trailers tab has an <strong>In Theaters</strong> row and a <strong>Coming Soon</strong> grid of upcoming films. In Theaters covers films released in the last 28 days. Coming Soon covers films releasing in the next 120 days.</p>
+<p>A trailer page has <strong>Play Trailer</strong>, add to or remove from watch list, and, when relevant, <strong>Find Tickets</strong>. Find Tickets appears from 30 days before release through the In Theaters window. It shows a QR code and says “Scan with your phone to see showtimes near you.”</p>
+<p>If no trailer plays, the page says “Couldn't find a playable trailer.” or that the YouTube app is required.</p>
+<p><strong>Trailer Language</strong> (<strong>Settings › Home &amp; Library</strong>) puts upcoming films made in that language first. If none match, every upcoming film is shown, with a note that there are no upcoming films in that language and all are shown.</p>
+    </section>
+    <section class="guide-section" id="settings">
+      <h2>Settings</h2>
+<p>Settings opens on seven category tiles, and each category is its own page. On Apple TV the left side of each page explains the highlighted setting and says whether it applies to this Apple TV only or syncs to all your devices. The <strong>Beta Features</strong> tile shows how many beta features are on.</p>
+<figure class="guide-shot"><img src="/assets/img/guide-settings.jpg" alt="The Video &amp; Audio settings page: Video Quality focused with its help text on the left, and rows for Connection Speed, Buffer, Dolby Vision, Audio Language and Audio Sync." width="1600" height="900" loading="lazy"></figure>
+      <h3 id="settings-pro">Reelhouse Pro</h3>
+<p>Your plan, and restoring a purchase. Pro adds 4K, HDR, Dolby Vision and lossless audio.</p>
+<dl class="setting">
+<div><dt>Plan</dt><dd>Shows your current plan: Free, Free trial, Yearly or Lifetime. Free plays up to 1080p SDR, and Pro unlocks 4K, HDR and lossless audio. While you use the TestFlight beta, every feature is unlocked.</dd></div>
+<div><dt>Upgrade to Pro</dt><dd>Unlocks 4K, HDR, Dolby Vision and lossless audio. Shown only when you are not already Pro, or are on a trial.</dd></div>
+<div><dt>Restore Purchases</dt><dd>Brings Pro back if you bought it on another device or after reinstalling.</dd></div>
+</dl>
+      <h3 id="settings-home-library">Home &amp; Library</h3>
+<p>How Home looks, what its rows show, and how libraries and posters appear.</p>
+<dl class="setting">
+<div><dt>Home Style</dt><dd>Sets Home to Rows, Artwork or Carousel. See <a href="#home">Home</a>. <span class="fine">Default: Carousel. This Apple TV only.</span></dd></div>
+<div><dt>Carousel Settings</dt><dd>Opens the carousel's settings. It shows only while Home Style is Carousel. See <a href="#home">Home</a>. <span class="fine">This Apple TV only.</span></dd></div>
+<div><dt>Auto-Hide Menu Bar</dt><dd>Hides the menu bar while you browse Home. See <a href="#home">Home</a>. <span class="fine">Default: on. This Apple TV only.</span></dd></div>
+<div><dt>Combine Recently Added</dt><dd>Merges the Recently Added rows into one. See <a href="#home">Home</a>. <span class="fine">Default: on. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Combine 4K Libraries</dt><dd>Shows each 4K library inside its regular library. See <a href="#library">Library</a>. <span class="fine">Default: on. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Show Ratings on Posters</dt><dd>Shows a score on movie and show posters. Grids sorted by Rating always show scores. See <a href="#library">Library</a>. <span class="fine">Default: on. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Trailer Language</dt><dd>Puts upcoming films in this language first. Choose from ten languages, from English to Hindi. See <a href="#discover">Search, Watchlist and Trailers</a>. <span class="fine">Default: English. Syncs to your other Apple TVs.</span></dd></div>
+</dl>
+<h4>Carousel Settings page</h4>
+<dl class="setting">
+<div><dt>Shows and Movies</dt><dd>Sets the mix of shows and movies on the slides, from Movies Only to Shows Only. If one type runs short, the other fills in. <span class="fine">Default: Even Mix. This Apple TV only.</span></dd></div>
+<div><dt>Minimum Score</dt><dd>Keeps slides to titles whose scores are at least this high. Choose Any, 60%, 70% or 80%. <span class="fine">Default: 60%.</span></dd></div>
+<div><dt>Released Within</dt><dd>Limits slides to titles that came out within 3 Months, 6 Months or 1 Year. <span class="fine">Default: 6 Months.</span></dd></div>
+<div><dt>Libraries</dt><dd>Chooses which libraries the slides draw from, with a switch per library.</dd></div>
+<div><dt>Genres</dt><dd>Has a switch per genre. Switched-off genres never appear on the slides. <span class="fine">Default: all shown.</span></dd></div>
+<div><dt>Slide Duration</dt><dd>Sets how long each slide stays up: 5, 7, 10, 15 or 20 seconds, or Off. With Off, slides change only when you move left or right. <span class="fine">Default: 7 Seconds.</span></dd></div>
+<div><dt>Refresh</dt><dd>Picks new slides when you return to Home after this long, and each time you come back to the app. Choose every hour, 6 hours, day or week. <span class="fine">Default: Every 6 Hours.</span></dd></div>
+<div><dt>Clear Not Interested</dt><dd>Lets titles you marked Not Interested appear again. It shows how many titles are hidden.</dd></div>
+</dl>
+      <h3 id="settings-playback">Playback</h3>
+<p>What happens when you pick a title, and how intros, credits and long binges are handled.</p>
+<dl class="setting">
+<div><dt>Continue Watching</dt><dd>Chooses what selecting a Continue Watching title does: Play or Resume right away, or Open Details to see its page first. <span class="fine">Default: Play or Resume. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Prefer 4K When Available</dt><dd>Plays the 4K copy of a title that has both. See <a href="#playing">Playing something</a>. <span class="fine">Default: off. This Apple TV only.</span></dd></div>
+<div><dt>Intros</dt><dd>Chooses what happens at an intro: Skip Automatically, Show Button or Off. See <a href="#playing">Playing something</a>. <span class="fine">Default: Skip Automatically. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Credits</dt><dd>Chooses what happens when credits start: Play Next Automatically, Show Button or Off. See <a href="#playing">Playing something</a>. <span class="fine">Default: Play Next Automatically. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Still Watching Check</dt><dd>Pauses between episodes to check you are still there, after 2, 3 or 5 episodes. See <a href="#playing">Playing something</a>. <span class="fine">Default: After 3 Episodes. Syncs to your other Apple TVs.</span></dd></div>
+</dl>
+      <h3 id="settings-video-audio">Video &amp; Audio</h3>
+<p>Streaming quality, your connection to the server, Dolby Vision, audio language and lip sync.</p>
+<dl class="setting">
+<div><dt>Video Quality</dt><dd>Auto picks the best quality your connection can stream without buffering. Maximum always plays the original file. You can also choose a fixed cap, from 20 Mbps 1080p down to 2 Mbps 720p. <span class="fine">Default: Auto on a new install; older installs keep Maximum. This Apple TV only.</span></dd></div>
+<div><dt>Connection Speed</dt><dd>Shows your measured connection speed. Select it to test again. Auto quality uses this measurement.</dd></div>
+<div><dt>Buffer</dt><dd>Chooses Automatic or Large buffering. Automatic buffers further ahead on its own when your connection is slow. Large always buffers about a minute ahead. <span class="fine">Default: Automatic. This Apple TV only.</span></dd></div>
+<div><dt>Dolby Vision</dt><dd>Turn it off to play the HDR10 version of Dolby Vision titles. <span class="fine">Default: on. This Apple TV only.</span></dd></div>
+<div><dt>Audio Language</dt><dd>Plays this language automatically when a title has several audio tracks. Commentary tracks are never picked for you. Choose from the same ten languages as Trailer Language. <span class="fine">Default: English. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Audio Sync</dt><dd>Corrects lip sync. It shows the current offset and opens the Audio Sync page. See <a href="#troubleshooting">Troubleshooting</a>. <span class="fine">Default: 0 ms. This Apple TV only.</span></dd></div>
+</dl>
+<h4>Audio Sync page</h4>
+<p>Audio Sync moves in 25 ms steps within plus or minus 500 ms.</p>
+<dl class="setting">
+<div><dt>Calibrate…</dt><dd>Plays a bouncing ball with a click on each bounce. Move the sound earlier or later until they line up, then Save.</dd></div>
+<div><dt>Earlier 25 ms</dt><dd>Plays the audio sooner, for when voices arrive after the lips move.</dd></div>
+<div><dt>Later 25 ms</dt><dd>Plays the audio later, for when voices arrive before the lips move.</dd></div>
+<div><dt>Reset</dt><dd>Puts the offset back to 0 ms.</dd></div>
+</dl>
+      <h3 id="settings-beta">Beta Features</h3>
+<p>Features that are still being finished. Try them early, because they may change before they become part of Reelhouse.</p>
+<dl class="setting">
+<div><dt>New Player Controls (beta)</dt><dd>Turns on Reelhouse's own playback controls. They take effect the next time something starts playing. See <a href="#player">Player controls</a>. <span class="fine">Default: off. This Apple TV only.</span></dd></div>
+<div><dt>Volume Levelling (beta)</dt><dd>Evens out loud and quiet episodes. See <a href="#player">Player controls</a>. <span class="fine">Default: off. This Apple TV only.</span></dd></div>
+<div><dt>Share Loudness Measurements (beta)</dt><dd>Appears once Volume Levelling is on. Shares anonymous loudness numbers so other Reelhouse users skip the measuring step. No titles or account details are shared. <span class="fine">Default: off. This Apple TV only.</span></dd></div>
+</dl>
+      <h3 id="settings-accounts">Accounts</h3>
+<p>Your Plex user and server, and your Trakt connection.</p>
+<dl class="setting">
+<div><dt>Switch User…</dt><dd>Switches to another person in your Plex Home. It shows only when you are signed in to a Plex Home.</dd></div>
+<div><dt>Switch Server…</dt><dd>Switches to another Plex server your account can reach. It shows only when more than one server is available.</dd></div>
+<div><dt>Sign Out</dt><dd>Signs this Apple TV out of Plex. Your settings stay on this device. It asks you to confirm first.</dd></div>
+<div><dt>Trakt</dt><dd>Shows the status: Not connected, Connecting, Connected as your Trakt username, or sign-in expired.</dd></div>
+<div><dt>Connect Trakt… / Reconnect…</dt><dd>Shows a code and QR code to enter at trakt.tv. The row reads Reconnect… when your Trakt sign-in has expired. See <a href="#accounts">Accounts, Trakt and iCloud</a>.</dd></div>
+<div><dt>Disconnect Trakt</dt><dd>Asks you to confirm, then disconnects Trakt on every device signed in to this Plex account.</dd></div>
+</dl>
+      <h3 id="settings-about">About &amp; Feedback</h3>
+<p>Send feedback, read the release notes and choose what Reelhouse shares to help fix problems.</p>
+<dl class="setting">
+<div><dt>Send Feedback…</dt><dd>Sends a note straight to the developer, along with playback logs. The logs include the titles you played recently and your Plex username.</dd></div>
+<div><dt>Release Notes</dt><dd>Lists everything that has changed in Reelhouse, newest first.</dd></div>
+<div><dt>Show What's New After Updates</dt><dd>After an update, shows what has changed the first time you open Reelhouse. <span class="fine">Default: on. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Share Playback Diagnostics</dt><dd>Sends technical details about buffering and playback problems so they can be fixed. It never sends titles or account names, and deletes the details within 90 days. See <a href="/privacy#diagnostics">Privacy</a>. <span class="fine">Default: on. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Diagnostics ID</dt><dd>A code to give when you report a playback problem.</dd></div>
+</dl>
+    </section>
+    <section class="guide-section" id="accounts">
+      <h2>Accounts, Trakt and iCloud</h2>
+<p>Who is signed in, what Trakt does, and which settings follow you between Apple TVs.</p>
+<h3>Switch user or server</h3>
+<p><strong>Settings › Accounts › Switch User…</strong> opens “Who's watching?” so you can pick another person in your Plex Home. <strong>Switch Server…</strong> opens “Choose a Server” and marks the current one.</p>
+<h3>Connect Trakt</h3>
+<p><strong>Connect Trakt…</strong> shows a code and a trakt.tv address to enter it at. The screen then says “Connected as @name”. Trakt records what you watch in Reelhouse in your Trakt history. Leave it off if your Plex server already syncs to Trakt, to avoid double plays.</p>
+<p>The Trakt link follows your Plex account. It is linked on every device signed in to that Plex account, and disconnecting disconnects them all. You can revoke access fully under Connected Apps in your Trakt settings. See also <a href="/privacy#trakt">Privacy</a>.</p>
+<h3>See what syncs</h3>
+<p>These sync between Apple TVs on one iCloud account: <strong>Intros</strong>, <strong>Credits</strong>, <strong>Still Watching Check</strong>, <strong>Continue Watching</strong>, <strong>Trailer Language</strong>, <strong>Audio Language</strong>, <strong>Combine Recently Added</strong>, <strong>Combine 4K Libraries</strong>, <strong>Show Ratings on Posters</strong>, <strong>Show What's New After Updates</strong> and <strong>Share Playback Diagnostics</strong>. Also synced are per-show Auto-Skip overrides, per-file subtitle timing offsets, each library's sort and your favourite actors.</p>
+<p>The <strong>Share Playback Diagnostics</strong> switch follows your iCloud account, so turning it off on one Apple TV turns it off on the others. See <a href="/privacy#diagnostics">Privacy</a>.</p>
+    </section>
+    <section class="guide-section" id="top-shelf">
+      <h2>Apple TV Home Screen</h2>
+<p>Reelhouse adds a Top Shelf to the Apple TV Home Screen. It shows a <strong>Continue Watching</strong> section of your recent Continue Watching titles. The titles use portrait posters with a playback-progress bar. The list updates when Continue Watching changes. With no recent snapshot, the Top Shelf falls back to the static Reelhouse brand image.</p>
+    </section>
+    <section class="guide-section" id="troubleshooting">
+      <h2>Troubleshooting</h2>
+<div class="faq">
+<details><summary>Playback stutters or won't start.</summary><p>Open <strong>Settings › Video &amp; Audio › Connection Speed</strong> to test again, and use <strong>Video Quality</strong> Auto. If the server cannot be reached, Connection Speed says “Can't reach your Plex server. Check its remote access and try again.”</p><p>Change them under <a href="#settings-video-audio">Video &amp; Audio</a>.</p></details>
+<details><summary>My connection is unreliable.</summary><p>Set <strong>Buffer</strong> to Large. It buffers about a minute ahead.</p><p>Change it under <a href="#settings-video-audio">Video &amp; Audio</a>.</p></details>
+<details><summary>It says “Playback failed”.</summary><p>A failed play shows “Playback failed” with <strong>Retry</strong> and <strong>Close</strong>. If it keeps happening, send a report: see <a href="#settings-about">About &amp; Feedback</a>.</p></details>
+<details><summary>Voices don't match lips.</summary><p>Use <strong>Settings › Video &amp; Audio › Audio Sync</strong>: <strong>Calibrate…</strong>, or nudge <strong>Earlier</strong> or <strong>Later</strong>. Audio Sync does not apply to MP4, MOV and M4V files that play directly.</p><p>Change it under <a href="#settings-video-audio">Video &amp; Audio</a>.</p></details>
+<details><summary>It says the video's file is missing.</summary><p>A missing file shows “This video's file is missing — Plex still lists it, but the file is no longer on the server.” with a <strong>Close</strong> button. If every copy of a title's file is missing, you get this message right away instead of a long spinner. Old deleted copies left in Plex after a Sonarr or Radarr upgrade are skipped, because Reelhouse checks which copies still exist.</p></details>
+<details><summary>I want the other copy, 4K or HD.</summary><p>On a show, press and hold <strong>Play</strong> and choose Play in 4K or Play in HD. For a movie, turn <strong>Prefer 4K When Available</strong> on or off.</p><p>Change it under <a href="#settings-playback">Playback</a>.</p></details>
+<details><summary>Subtitles are missing.</summary><p>Open the <strong>… More</strong> menu on the title's page and choose <strong>Find Subtitles…</strong>. With New Player Controls on (a beta feature, turned on in <strong>Settings › Beta Features</strong>), open <strong>Audio &amp; Subtitles</strong> and check the list.</p><p>New Player Controls is under <a href="#settings-beta">Beta Features</a>.</p></details>
+<details><summary>Subtitles are out of step.</summary><p>Use the Sync tab's <strong>Subtitles</strong> row. See <a href="#player">Player controls</a>.</p></details>
+<details><summary>Volume jumps between episodes.</summary><p>Turn on <strong>Volume Levelling</strong>, a beta feature, in <strong>Settings › Beta Features</strong>.</p><p>Change it under <a href="#settings-beta">Beta Features</a>.</p></details>
+<details><summary>I need to report a problem.</summary><p><strong>Send Feedback…</strong> in <strong>Settings › About &amp; Feedback</strong> sends your note and playback logs, which include recently played titles and your Plex username. With <strong>Share Playback Diagnostics</strong> on (the default), Reelhouse also sends technical details automatically when buffering or playback goes wrong. These automatic reports never include titles or account names and are deleted within 90 days. Quote your <strong>Diagnostics ID</strong> when you report a playback problem.</p><p>See <a href="#settings-about">About &amp; Feedback</a>, <a href="/privacy#feedback">Privacy: feedback</a> and <a href="/privacy#diagnostics">Privacy: diagnostics</a>.</p></details>
+</div>
+    </section>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brandline"><img src="/assets/img/reelhouse-symbol.svg" alt="" width="40" height="40"><small>Reelhouse is made by <a href="https://emberstudios.dev">Ember Studios</a>. Not affiliated with Plex, Inc.</small></div>
+    <nav aria-label="Footer"><a href="/guide">Guide</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/oss">Licenses</a><a href="https://x.com/EmberStudiosHQ">Follow on X</a></nav>
+    <small>&copy; 2026 Ember Studios, LLC</small>
+  </div>
+</footer>
+</body>
+</html>
