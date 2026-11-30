@@ -122,7 +122,7 @@
 <p>The <strong>Resume</strong> button reads like “Resume · 22m left” and draws a progress ring for how far in you are. The <strong>… More</strong> button holds <strong>Find Subtitles…</strong> and, for something you are partway through, <strong>Remove from Continue Watching</strong>.</p>
 <p>Show pages show the next episode's title in large type above the buttons, headed “UP NEXT” or “CONTINUE WATCHING” with the season and episode.</p>
 <h3>Read the badges and scores</h3>
-<p>Movie pages show badges for resolution (4K, HD, SD), HDR format (Dolby Vision, HDR10+, HDR10, HLG, HDR), audio format (Dolby Atmos, Dolby Digital Plus, Dolby Digital, Dolby TrueHD, DTS, DTS-HD MA, DTS:X, AAC, FLAC and others) and channel layout, for example 5.1. A <strong>Volume levelled</strong> badge appears when the title has a loudness result and Volume Levelling (a beta feature) is on.</p>
+<p>Movie pages show badges for resolution (4K, HD, SD), HDR format (Dolby Vision, HDR10+, HDR10, HLG, HDR), audio format (Dolby Atmos, Dolby Digital Plus, Dolby Digital, Dolby TrueHD, DTS, DTS-HD MA, DTS:X, AAC, FLAC and others) and channel layout, for example 5.1. A <strong>Volume levelled</strong> badge appears when the title has a loudness result and Volume Levelling is on.</p>
 <p>Movie and show pages show up to two scores next to Rated, Released and Runtime: Rotten Tomatoes critics and audience first, then IMDb or TMDB. The Home hero shows the same scores after the age rating, in the Artwork and Carousel styles.</p>
 <h3>Read a long description</h3>
 <p>A description that is cut off shows a MORE hint. Select it to read the whole text on a full-screen page. A description that already fits is plain text.</p>
@@ -168,7 +168,7 @@
       <h2>Player controls</h2>
 <p>Reelhouse has two players: the Apple system player and its own New Player Controls. Both are described here.</p>
 <h3>Choose a player</h3>
-<p><strong>New Player Controls</strong> is a beta feature. Turn it on in <strong>Settings › Beta Features</strong>. It takes effect the next time something starts playing. It is off by default and applies to this Apple TV only.</p>
+<p><strong>New Player Controls</strong> is on by default. To use the Apple system player instead, turn it off in <strong>Settings › Beta Features</strong>. A change takes effect the next time something starts playing, and applies to this Apple TV only.</p>
 <p>With New Player Controls off, playback uses the Apple system player. Its swipe-down panel carries the Info, Cast and Sync tabs, and you pick audio from its <strong>Audio Tracks</strong> menu. A pick is kept for the rest of that playback.</p>
 <p>The Info, Cast and Sync tabs exist in both players.</p>
 <h3>Find your way around the new controls</h3>
@@ -188,14 +188,16 @@
 <h3>Fix subtitle timing</h3>
 <p>The Sync tab's <strong>Subtitles</strong> row has <strong>−1 s</strong>, <strong>−0.1 s</strong>, the current value, <strong>+0.1 s</strong>, <strong>+1 s</strong> and <strong>Reset</strong> buttons. The tab stays open while you press them. A timing change is saved per file and syncs between Apple TVs.</p>
 <p>Timing only works for files that Reelhouse or your server converts for playback, and only with a subtitle on. Otherwise the tab says “Turn on subtitles to adjust timing” or “Not available on this route”.</p>
+<h3>Skip back and forward</h3>
+<p>With the scrub bar focused, click Left or Right to skip 10 seconds. A badge appears on the side you skipped towards. Click again quickly in the same direction and the badge adds the skips up, for example +10s, then +20s.</p>
 <h3>Press Back</h3>
 <p>With New Player Controls on, Back works in layers. An open pop-up closes first. Then an Up Next or intro card hides, then an open tab folds, then the bar hides, then playback exits. Back while scrubbing drops the scrub preview and stays where playback is.</p>
 <h3>Level the volume</h3>
-<p><strong>Volume Levelling</strong> is also a beta feature, in <strong>Settings › Beta Features</strong>. It evens out loud and quiet episodes by turning louder ones down, measuring upcoming episodes in the background.</p>
+<p><strong>Volume Levelling</strong> is in <strong>Settings › Video &amp; Audio</strong>, under Sound. It evens out loud and quiet episodes by turning louder ones down, measuring upcoming episodes in the background.</p>
     </section>
     <section class="guide-section" id="shortcuts">
       <h2>Remote shortcuts</h2>
-<p>Press, click, swipe and hold: what each remote gesture does. Rows marked beta need <strong>New Player Controls</strong>, which you turn on in <strong>Settings › Beta Features</strong>.</p>
+<p>Press, click, swipe and hold: what each remote gesture does. Rows marked beta need <strong>New Player Controls</strong>, which is on unless you turned it off in <strong>Settings › Beta Features</strong>.</p>
 <table class="keys">
 <thead><tr><th scope="col">On the remote</th><th scope="col">What happens</th></tr></thead>
 <tbody>
@@ -210,7 +212,7 @@
 <tr><td>Select on the Up Next card</td><td>Plays the next episode. Back once hides the card.</td></tr>
 <tr><td>Select on a cut-off movie or show description</td><td>Opens it full screen.</td></tr>
 <tr><td>Play/Pause during playback (beta)</td><td>Pauses or resumes, and raises the bar.</td></tr>
-<tr><td>Click Left or Right with the scrub bar focused (beta)</td><td>Skips back or forward 10 seconds.</td></tr>
+<tr><td>Click Left or Right with the scrub bar focused (beta)</td><td>Skips back or forward 10 seconds. A badge shows which way, and adds up quick repeated clicks.</td></tr>
 <tr><td>Swipe on the touch surface with the scrub bar focused (beta)</td><td>Scrubs. A full-width swipe moves 10 percent of the title. The jump happens when you press Select or stop for about a second and a half.</td></tr>
 <tr><td>Select on the scrub bar (beta)</td><td>Pauses or resumes, or commits a scrub in progress.</td></tr>
 <tr><td>Up or Down click, or vertical swipe, during playback (beta)</td><td>Shows the bar.</td></tr>
@@ -275,9 +277,10 @@
 <div><dt>Intros</dt><dd>Chooses what happens at an intro: Skip Automatically, Show Button or Off. See <a href="#playing">Playing something</a>. <span class="fine">Default: Skip Automatically. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Credits</dt><dd>Chooses what happens when credits start: Play Next Automatically, Show Button or Off. See <a href="#playing">Playing something</a>. <span class="fine">Default: Play Next Automatically. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Still Watching Check</dt><dd>Pauses between episodes to check you are still there, after 2, 3 or 5 episodes. See <a href="#playing">Playing something</a>. <span class="fine">Default: After 3 Episodes. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Subtitles When Skipping Back</dt><dd>With New Player Controls, a skip back turns subtitles on until playback reaches the point you skipped from, then turns them off again. Your subtitle setting is not changed. <span class="fine">Default: on. Syncs to your other Apple TVs.</span></dd></div>
 </dl>
       <h3 id="settings-video-audio">Video &amp; Audio</h3>
-<p>Streaming quality, your connection to the server, Dolby Vision, audio language and lip sync.</p>
+<p>Streaming quality, your connection to the server, Dolby Vision, audio language, lip sync and volume levelling.</p>
 <dl class="setting">
 <div><dt>Video Quality</dt><dd>Auto picks the best quality your connection can stream without buffering. Maximum always plays the original file. You can also choose a fixed cap, from 20 Mbps 1080p down to 2 Mbps 720p. <span class="fine">Default: Auto on a new install; older installs keep Maximum. This Apple TV only.</span></dd></div>
 <div><dt>Connection Speed</dt><dd>Shows your measured connection speed. Select it to test again. Auto quality uses this measurement.</dd></div>
@@ -285,6 +288,8 @@
 <div><dt>Dolby Vision</dt><dd>Turn it off to play the HDR10 version of Dolby Vision titles. <span class="fine">Default: on. This Apple TV only.</span></dd></div>
 <div><dt>Audio Language</dt><dd>Plays this language automatically when a title has several audio tracks. Commentary tracks are never picked for you. Choose from the same ten languages as Trailer Language. <span class="fine">Default: English. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Audio Sync</dt><dd>Corrects lip sync. It shows the current offset and opens the Audio Sync page. See <a href="#troubleshooting">Troubleshooting</a>. <span class="fine">Default: 0 ms. This Apple TV only.</span></dd></div>
+<div><dt>Volume Levelling</dt><dd>Evens out loud and quiet episodes by turning louder ones down. See <a href="#player">Player controls</a>. <span class="fine">Default: off. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Share Loudness Measurements</dt><dd>Appears once Volume Levelling is on. Shares anonymous loudness numbers so other Reelhouse users skip the measuring step. No titles or account details are shared. <span class="fine">Default: off. Syncs to your other Apple TVs.</span></dd></div>
 </dl>
 <h4>Audio Sync page</h4>
 <p>Audio Sync moves in 25 ms steps within plus or minus 500 ms.</p>
@@ -297,9 +302,7 @@
       <h3 id="settings-beta">Beta Features</h3>
 <p>Features that are still being finished. Try them early, because they may change before they become part of Reelhouse.</p>
 <dl class="setting">
-<div><dt>New Player Controls (beta)</dt><dd>Turns on Reelhouse's own playback controls. They take effect the next time something starts playing. See <a href="#player">Player controls</a>. <span class="fine">Default: off. This Apple TV only.</span></dd></div>
-<div><dt>Volume Levelling (beta)</dt><dd>Evens out loud and quiet episodes. See <a href="#player">Player controls</a>. <span class="fine">Default: off. This Apple TV only.</span></dd></div>
-<div><dt>Share Loudness Measurements (beta)</dt><dd>Appears once Volume Levelling is on. Shares anonymous loudness numbers so other Reelhouse users skip the measuring step. No titles or account details are shared. <span class="fine">Default: off. This Apple TV only.</span></dd></div>
+<div><dt>New Player Controls (beta)</dt><dd>Reelhouse's own playback controls. Turn it off to use the Apple system player. A change takes effect the next time something starts playing. See <a href="#player">Player controls</a>. <span class="fine">Default: on. This Apple TV only.</span></dd></div>
 </dl>
       <h3 id="settings-accounts">Accounts</h3>
 <p>Your Plex user and server, and your Trakt connection.</p>
@@ -346,9 +349,9 @@
 <details><summary>Voices don't match lips.</summary><p>Use <strong>Settings › Video &amp; Audio › Audio Sync</strong>: <strong>Calibrate…</strong>, or nudge <strong>Earlier</strong> or <strong>Later</strong>. Audio Sync does not apply to MP4, MOV and M4V files that play directly.</p><p>Change it under <a href="#settings-video-audio">Video &amp; Audio</a>.</p></details>
 <details><summary>It says the video's file is missing.</summary><p>A missing file shows “This video's file is missing — Plex still lists it, but the file is no longer on the server.” with a <strong>Close</strong> button. If every copy of a title's file is missing, you get this message right away instead of a long spinner. Old deleted copies left in Plex after a Sonarr or Radarr upgrade are skipped, because Reelhouse checks which copies still exist.</p></details>
 <details><summary>I want the other copy, 4K or HD.</summary><p>On a show, press and hold <strong>Play</strong> and choose Play in 4K or Play in HD. For a movie, turn <strong>Prefer 4K When Available</strong> on or off.</p><p>Change it under <a href="#settings-playback">Playback</a>.</p></details>
-<details><summary>Subtitles are missing.</summary><p>Open the <strong>… More</strong> menu on the title's page and choose <strong>Find Subtitles…</strong>. With New Player Controls on (a beta feature, turned on in <strong>Settings › Beta Features</strong>), open <strong>Audio &amp; Subtitles</strong> and check the list.</p><p>New Player Controls is under <a href="#settings-beta">Beta Features</a>.</p></details>
+<details><summary>Subtitles are missing.</summary><p>Open the <strong>… More</strong> menu on the title's page and choose <strong>Find Subtitles…</strong>. With New Player Controls on (the default), open <strong>Audio &amp; Subtitles</strong> and check the list.</p><p>New Player Controls is under <a href="#settings-beta">Beta Features</a>.</p></details>
 <details><summary>Subtitles are out of step.</summary><p>Use the Sync tab's <strong>Subtitles</strong> row. See <a href="#player">Player controls</a>.</p></details>
-<details><summary>Volume jumps between episodes.</summary><p>Turn on <strong>Volume Levelling</strong>, a beta feature, in <strong>Settings › Beta Features</strong>.</p><p>Change it under <a href="#settings-beta">Beta Features</a>.</p></details>
+<details><summary>Volume jumps between episodes.</summary><p>Turn on <strong>Volume Levelling</strong> in <strong>Settings › Video &amp; Audio</strong>, under Sound.</p><p>Change it under <a href="#settings-video-audio">Video &amp; Audio</a>.</p></details>
 <details><summary>I need to report a problem.</summary><p><strong>Send Feedback…</strong> in <strong>Settings › About &amp; Feedback</strong> sends your note and playback logs, which include recently played titles and your Plex username. With <strong>Share Playback Diagnostics</strong> on (the default), Reelhouse also sends technical details automatically when buffering or playback goes wrong. These automatic reports never include titles or account names and are deleted within 90 days. Quote your <strong>Diagnostics ID</strong> when you report a playback problem.</p><p>See <a href="#settings-about">About &amp; Feedback</a>, <a href="/privacy#feedback">Privacy: feedback</a> and <a href="/privacy#diagnostics">Privacy: diagnostics</a>.</p></details>
 </div>
     </section>
