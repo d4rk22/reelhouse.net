@@ -34,7 +34,7 @@
   <div class="wrap">
     <h1>Guide</h1>
     <p class="lead">Where things are and what every setting does. New here? <a href="/support">Support</a> covers getting the beta.</p>
-    <nav class="toc" aria-label="Contents"><ul><li><a href="#home">Home</a></li><li><a href="#library">Library</a></li><li><a href="#pages">Movie and show pages</a></li><li><a href="#playing">Playing something</a></li><li><a href="#player">Player controls</a></li><li><a href="#shortcuts">Remote shortcuts</a></li><li><a href="#discover">Search, Watchlist and Trailers</a></li><li><a href="#settings">Settings</a></li><li><a href="#accounts">Accounts, Trakt and iCloud</a></li><li><a href="#top-shelf">Apple TV Home Screen</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></nav>
+    <nav class="toc" aria-label="Contents"><ul><li><a href="#home">Home</a></li><li><a href="#library">Library</a></li><li><a href="#pages">Movie and show pages</a></li><li><a href="#playing">Playing something</a></li><li><a href="#formats">Supported formats</a></li><li><a href="#player">Player controls</a></li><li><a href="#shortcuts">Remote shortcuts</a></li><li><a href="#discover">Search, Watchlist and Trailers</a></li><li><a href="#settings">Settings</a></li><li><a href="#accounts">Accounts, Trakt and iCloud</a></li><li><a href="#top-shelf">Apple TV Home Screen</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></nav>
     <div class="guide-body">
     <section class="guide-section" id="home">
       <h2>Home</h2>
@@ -163,6 +163,73 @@
 <h3>Answer Still Watching</h3>
 <p>After several episodes in a row with nobody pressing anything, a “STILL WATCHING?” card asks with <strong>Continue Watching</strong> and <strong>Exit</strong> buttons. <strong>Still Watching Check</strong> chooses After 2, 3 or 5 Episodes (default 3).</p>
 <p>With <strong>Credits</strong> set to <strong>Play Next Automatically</strong> or <strong>Off</strong>, the card appears once the unattended-episode count reaches that number. With <strong>Credits</strong> set to <strong>Show Button</strong>, playback instead waits at the Up Next card. If no Up Next card was offered, for example on a queued movie with no credits marker, the check runs as usual.</p>
+    </section>
+    <section class="guide-section" id="formats">
+      <h2>Supported formats</h2>
+<p>Reelhouse plays most files on your Apple TV exactly as they are stored, so your Plex server has no converting to do. When your Apple TV cannot play part of a file, your server converts that part and the title still plays.</p>
+<h3>File types</h3>
+<table class="keys">
+<thead><tr><th scope="col">File type</th><th scope="col">How it plays</th></tr></thead>
+<tbody>
+<tr><td>MKV</td><td>On your Apple TV. This covers the video, audio and subtitle formats in the tables below.</td></tr>
+<tr><td>MP4, MOV, M4V</td><td>On your Apple TV, straight from the file, with H.264 or HEVC video and AAC, Dolby Digital, Dolby Digital Plus or Apple Lossless audio. Turning subtitles on hands the title to your server.</td></tr>
+<tr><td>TS, M2TS</td><td>On your Apple TV when the file has HEVC video and one Dolby Digital or Dolby Digital Plus audio track, with subtitles off. Other TS files are converted by your server.</td></tr>
+<tr><td>AVI, WMV and other types</td><td>Converted by your server.</td></tr>
+</tbody>
+</table>
+<h3>Video</h3>
+<table class="keys">
+<thead><tr><th scope="col">Video format</th><th scope="col">How it plays</th></tr></thead>
+<tbody>
+<tr><td>HEVC (H.265)</td><td>On your Apple TV, including 10-bit and 4K.</td></tr>
+<tr><td>H.264</td><td>On your Apple TV. 10-bit H.264 is converted by your server.</td></tr>
+<tr><td>AV1</td><td>On your Apple TV, in MKV files. This needs the Apple TV 4K (4th generation). On earlier models your server converts it.</td></tr>
+<tr><td>VP9</td><td>On your Apple TV, in MKV files, on tvOS 26.2 or later.</td></tr>
+<tr><td>VC-1, MPEG-2, MPEG-4 (Xvid, DivX)</td><td>Converted by your server.</td></tr>
+</tbody>
+</table>
+<h3>HDR and Dolby Vision</h3>
+<p>HDR plays as HDR when your TV supports it. On a TV without HDR, your server converts HDR titles.</p>
+<table class="keys">
+<thead><tr><th scope="col">HDR format</th><th scope="col">How it plays</th></tr></thead>
+<tbody>
+<tr><td>HDR10, HLG</td><td>Played as stored.</td></tr>
+<tr><td>Dolby Vision Profile 5</td><td>Played as Dolby Vision. It needs an HDR TV, because this profile has no HDR10 version to fall back to.</td></tr>
+<tr><td>Dolby Vision Profile 8.1</td><td>Played as Dolby Vision. With <strong>Dolby Vision</strong> turned off in <a href="#settings-video-audio">Settings › Video &amp; Audio</a>, it plays as HDR10.</td></tr>
+<tr><td>Dolby Vision Profile 7 (UHD Blu-ray)</td><td>Plays as HDR10.</td></tr>
+<tr><td>Dolby Vision Profile 8.4</td><td>Plays as HLG.</td></tr>
+<tr><td>Dolby Vision in AV1</td><td>Plays as HDR10.</td></tr>
+</tbody>
+</table>
+<h3>Audio</h3>
+<table class="keys">
+<thead><tr><th scope="col">Audio format</th><th scope="col">How it plays</th></tr></thead>
+<tbody>
+<tr><td>Dolby Digital, Dolby Digital Plus, AAC</td><td>Sent to your speakers untouched. Dolby Atmos in Dolby Digital Plus keeps its height channels.</td></tr>
+<tr><td>FLAC, Apple Lossless</td><td>Played lossless.</td></tr>
+<tr><td>Dolby TrueHD, DTS, DTS-HD MA, PCM</td><td>Decoded on your Apple TV and played lossless, up to 7.1.</td></tr>
+<tr><td>Dolby TrueHD Atmos, DTS:X</td><td>Plays as lossless 7.1. The height channels are not kept. When the title also has a Dolby Digital Plus Atmos track in the same language, Reelhouse plays that one for you. You can still pick the TrueHD or DTS track in <strong>Audio &amp; Subtitles</strong>.</td></tr>
+<tr><td>MP3, stereo Opus</td><td>Decoded on your Apple TV.</td></tr>
+<tr><td>TrueHD at 96 kHz, DTS above 48 kHz, surround Opus</td><td>With HEVC video, your server converts only the audio to Dolby Digital and the picture stays untouched. With other video, your server converts the title.</td></tr>
+<tr><td>Vorbis, MP2, WMA</td><td>Converted by your server.</td></tr>
+</tbody>
+</table>
+<h3>Subtitles</h3>
+<table class="keys">
+<thead><tr><th scope="col">Subtitle format</th><th scope="col">How it plays</th></tr></thead>
+<tbody>
+<tr><td>SRT, inside the file or beside it</td><td>Shown by your Apple TV.</td></tr>
+<tr><td>WebVTT beside the file</td><td>Shown by your Apple TV.</td></tr>
+<tr><td>ASS, SSA</td><td>Shown by your Apple TV as plain text. Italics, bold, underline and position are kept. Fonts, colours and animated effects are not.</td></tr>
+<tr><td>PGS, VobSub (picture subtitles from Blu-ray and DVD)</td><td>Your server draws them into the picture, so it converts the video while they are on.</td></tr>
+</tbody>
+</table>
+<h3>Other reasons your server converts a title</h3>
+<ul>
+<li><strong>Video Quality</strong> is set to a fixed cap, or <strong>Auto</strong> picked one for a slow connection. See <a href="#settings-video-audio">Settings › Video &amp; Audio</a>.</li>
+<li>You are on the free plan and the title only comes in 4K or HDR. It plays in 1080p. Lossless audio plays as Dolby Digital. See <a href="#settings-pro">Reelhouse Pro</a>.</li>
+<li>Your Apple TV could not play the file as stored. Reelhouse then asks your server instead of stopping.</li>
+</ul>
     </section>
     <section class="guide-section" id="player">
       <h2>Player controls</h2>
