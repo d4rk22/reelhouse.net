@@ -35,7 +35,28 @@
   <div class="wrap">
     <h1>Changelog</h1>
     <p class="lead">What changed in each public TestFlight build of Reelhouse, newest first.</p>
-    <p class="updated">135 public builds since August 23, 2026. Recent notes are also in the app, under <strong>Settings › About &amp; Feedback › Release Notes</strong>.</p>
+    <p class="updated">136 public builds since August 23, 2026. Recent notes are also in the app, under <strong>Settings › About &amp; Feedback › Release Notes</strong>.</p>
+    <section class="release" id="build-144">
+      <h2>Build 144 <time datetime="2026-12-01">December 1, 2026</time></h2>
+      <h3>Playback</h3>
+      <ul>
+        <li>When your Plex server can't convert a video right now (for example, it has reached its limit for simultaneous conversions), Reelhouse says so with the server's own reason, instead of a plain "Playback failed". Retry is still there for when the server frees up.</li>
+        <li>Auto quality is harder to fool. One low connection reading, taken while the app was busy loading, could lower the quality and send a file through a server conversion it didn't need. Reelhouse now measures once more when you press Play before it lowers anything.</li>
+      </ul>
+      <h3>TV shows and actors</h3>
+      <ul>
+        <li>Finale badges and episode air dates land on the right episode in libraries that number episodes differently from TheTVDB.</li>
+        <li>Actor pages mark more of the titles you already own.</li>
+      </ul>
+      <h3>Settings</h3>
+      <ul>
+        <li>Video Quality: the help text for a capped quality now says plainly that the server converts every title.</li>
+      </ul>
+      <h3>Playback reports</h3>
+      <ul>
+        <li>The automatic, anonymous playback reports carry more detail when a server-converted stream keeps pausing or a title arrives without its file details, so we can tell a slow server from a slow connection. They still never include titles.</li>
+      </ul>
+    </section>
     <section class="release" id="build-143">
       <h2>Build 143 <time datetime="2026-11-30">November 30, 2026</time></h2>
       <h3>Search</h3>
