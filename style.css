@@ -138,6 +138,10 @@ a:hover { text-decoration-thickness: 2px; }
 .page p, .page li { max-width: 65ch; }
 .page ul { padding-left: 1.2em; display: grid; gap: var(--space-2); }
 .page .updated { color: var(--text-muted); font-size: 14px; }
+.release { display: grid; gap: var(--space-3); }
+.release + .release { border-top: 1px solid var(--hairline); padding-top: var(--space-8); }
+.page .release h2 { margin-top: 0; }
+.release h2 time { margin-left: var(--space-2); font-size: 15px; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
 .contact-card { background: var(--surface-raised); border-radius: var(--radius-md); padding: var(--space-6); display: grid; gap: var(--space-3); }
 .contact-card .email { font-size: 20px; font-weight: 700; }
 .faq { display: grid; gap: var(--space-3); }
@@ -196,6 +200,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 @media (max-width: 560px) {
   .site-header .wrap { flex-wrap: wrap; }
+  .site-header nav { gap: var(--space-4); }
   .site-header .logo img { width: 150px; }
 }
 @media (prefers-reduced-motion: no-preference) {
