@@ -109,6 +109,7 @@ a:hover { text-decoration-thickness: 2px; }
 .feature-copy li { display: flex; gap: var(--space-3); align-items: flex-start; color: var(--text-muted); }
 .feature-copy li .icon { color: var(--accent-text); margin-top: 2px; }
 .shot { border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; background: var(--night-ink); }
+.shot-rotate img + img { border-top: 1px solid var(--hairline); }
 @media (min-width: 900px) {
   .feature { grid-template-columns: 5fr 7fr; }
   .feature.flip { grid-template-columns: 7fr 5fr; }
@@ -200,4 +201,10 @@ a:hover { text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-shot, .shot { animation: rise .6s ease-out both; }
   @keyframes rise { from { opacity: .001; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  /* Two screenshots in one frame: the second fades in over the first every 7 s. Hover pauses it.
+     Without this block (reduced motion) the two simply stack, so neither is hidden. */
+  .shot-rotate { position: relative; }
+  .shot-rotate img + img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-top: 0; opacity: 0; animation: shot-swap 14s ease-in-out infinite; }
+  .shot-rotate:hover img + img { animation-play-state: paused; }
+  @keyframes shot-swap { 0%, 47% { opacity: 0; } 50%, 97% { opacity: 1; } 100% { opacity: 0; } }
 }
