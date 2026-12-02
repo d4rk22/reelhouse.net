@@ -33,7 +33,7 @@
 <section class="page">
   <div class="wrap">
     <h1>Privacy</h1>
-    <p class="updated">Last updated November 29, 2026</p>
+    <p class="updated">Last updated December 1, 2026</p>
     <p class="lead">Reelhouse plays your own Plex library. It has no ads, no advertising or cross-app tracking and no third-party SDKs, and you don’t create an account with us. This page lists every place the app sends information, what goes there, and how long it’s kept.</p>
     <p>Reelhouse is made by Ember Studios, LLC (“we”). Questions about this policy go to <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20privacy">support@emberstudios.dev</a>.</p>
 
@@ -72,7 +72,7 @@
     <h2 id="diagnostics">Playback diagnostics</h2>
     <p>So that buffering and failed plays can be fixed without anyone having to report them, Reelhouse sends technical details about playback to our Cloudflare service. This is on by default; turn it off any time with <strong>Settings › About &amp; Feedback › Share Playback Diagnostics</strong>. The choice syncs to your other devices through iCloud.</p>
     <ul>
-      <li><strong>After every play</strong>, a short summary: when it started and ended, how long it took to start, any stalls, dropped frames and player error codes, how it was played (directly or converted), your measured connection speed and whether you were at home or away, the playback settings that affect this, your device model, system version and Reelhouse version, and the file’s technical profile (container, codecs, resolution, HDR type, bitrate, size, duration, and the audio and subtitle formats chosen).</li>
+      <li><strong>After every play</strong>, a short summary: when it started and ended, how long it took to start, any stalls, dropped frames and player error codes, how it was played (directly or converted, and whether a conversion re-encoded the video), whether Reelhouse Pro was active, your measured connection speed and whether you were at home or away, the playback settings that affect this, your device model, system version and Reelhouse version, and the file’s technical profile (container, codecs, resolution, HDR type, bitrate, size, duration, and the audio and subtitle formats chosen).</li>
       <li><strong>After a play that went wrong</strong> (it never started, stalled badly or failed), the playback log for that play as well, with titles and file names removed.</li>
       <li><strong>Never sent:</strong> titles, file names, your Plex username or profile name, your server’s name or address, or your Plex token.</li>
       <li><strong>How reports are tied together:</strong> each carries a random ID created when you install Reelhouse, your Plex account’s numeric ID, your server’s ID, and Plex’s internal ID for the item. Our service replaces the account and server IDs with one-way keyed hashes before anything is stored, so a stored report doesn’t name you or your server. We use the hashes to tell that reports come from the same person or server, and to find a tester’s reports when they ask us for help.</li>
