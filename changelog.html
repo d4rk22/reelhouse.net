@@ -35,7 +35,25 @@
   <div class="wrap">
     <h1>Changelog</h1>
     <p class="lead">What changed in each public TestFlight build of Reelhouse, newest first.</p>
-    <p class="updated">137 public builds since August 23, 2026. Recent notes are also in the app, under <strong>Settings › About &amp; Feedback › Release Notes</strong>.</p>
+    <p class="updated">138 public builds since August 23, 2026. Recent notes are also in the app, under <strong>Settings › About &amp; Feedback › Release Notes</strong>.</p>
+    <section class="release" id="build-147">
+      <h2>Build 147 <time datetime="2026-12-05">December 5, 2026</time></h2>
+      <h3>When your Plex server drops out mid-play</h3>
+      <ul>
+        <li>If your Plex server stops answering in the middle of a play (for example, your network or Wi-Fi drops for a moment), Reelhouse now waits for it and carries on from the same spot once it's back. Before, the picture could stay frozen until you quit.</li>
+        <li>While it waits, the frozen picture stays on screen with a spinner and "Waiting for your Plex server…". When the server answers again, playback picks up without a black screen in between.</li>
+        <li>If the server is still away after about two minutes, you get the "Playback failed" screen with Retry, which picks up where you left off once the server is back. That screen now fills the screen instead of showing as a strip over Home.</li>
+        <li>Pressing Play/Pause on a frozen picture pauses it, and it stays paused until you press Play, even after the server comes back.</li>
+      </ul>
+      <h3>Player controls on Apple TV</h3>
+      <ul>
+        <li>A large play or pause symbol shows in the middle of the screen each time you press Play/Pause, and a small pause symbol sits next to the time while paused, so a paused picture no longer looks the same as a frozen one.</li>
+      </ul>
+      <h3>Subtitles</h3>
+      <ul>
+        <li>Subtitles stay off when you have them off. On some files the Plex server could burn in a subtitle you had switched off, which also forced it to re-encode the whole picture; on a 4K file that could stop the play from starting.</li>
+      </ul>
+    </section>
     <section class="release" id="build-145">
       <h2>Build 145 <time datetime="2026-12-01">December 1, 2026</time></h2>
       <h3>Playback reports</h3>
