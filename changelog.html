@@ -35,7 +35,29 @@
   <div class="wrap">
     <h1>Changelog</h1>
     <p class="lead">What changed in each public TestFlight build of Reelhouse, newest first.</p>
-    <p class="updated">138 public builds since August 23, 2026. Recent notes are also in the app, under <strong>Settings › About &amp; Feedback › Release Notes</strong>.</p>
+    <p class="updated">139 public builds since August 23, 2026. Recent notes are also in the app, under <strong>Settings › About &amp; Feedback › Release Notes</strong>.</p>
+    <section class="release" id="build-150">
+      <h2>Build 150 <time datetime="2026-12-10">December 10, 2026</time></h2>
+      <h3>Reelhouse Engine (beta, off unless you turn it on)</h3>
+      <ul>
+        <li>Reelhouse now has its own video player for Apple TV. Turn it on in Settings › Beta Features › Reelhouse Engine (it needs New Player Controls). It's off by default, and with it off everything plays exactly as before.</li>
+        <li>With it on, Reelhouse plays these on your Apple TV itself: older formats your Plex server would otherwise convert (MPEG-2, MPEG-4, DivX), AV1 and VP9, and H.264 and HEVC in MKV files, including 4K, HDR10 and HLG. Dolby Vision titles keep playing the standard way.</li>
+        <li>Lossless TrueHD and DTS soundtracks reach your receiver as full multichannel sound (7.1 shows as 7.1, not stereo).</li>
+        <li>Skipping forward or back keeps the last picture on screen until the new spot is ready, instead of a black flash.</li>
+        <li>Text subtitles (SRT and similar) are drawn in your Apple TV caption style, with subtitle timing and skip-back subtitles.</li>
+        <li>If a file doesn't play smoothly with the engine on your Apple TV, Reelhouse switches it to standard playback. Settings › Playback › Reset Engine Memory lets the engine try those files again.</li>
+      </ul>
+      <h3>Playback</h3>
+      <ul>
+        <li>If your Plex server or network drops out mid-play, Reelhouse waits and carries on from the same spot on more kinds of plays than before.</li>
+        <li>Coming back to Reelhouse after it was in the background no longer drops a play that was starting, and Play waits for a fresh connection check before it lowers the quality.</li>
+      </ul>
+      <h3>Movies and shows</h3>
+      <ul>
+        <li>The detail page shows a frame-rate badge when a title isn't at film rate (for example 30 or 60 fps).</li>
+        <li>The player's Cast tab shows each actor's age when the film or episode came out.</li>
+      </ul>
+    </section>
     <section class="release" id="build-147">
       <h2>Build 147 <time datetime="2026-12-05">December 5, 2026</time></h2>
       <h3>When your Plex server drops out mid-play</h3>
