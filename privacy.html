@@ -33,7 +33,7 @@
 <section class="page">
   <div class="wrap">
     <h1>Privacy</h1>
-    <p class="updated">Last updated December 1, 2026</p>
+    <p class="updated">Last updated December 14, 2026</p>
     <p class="lead">Reelhouse plays your own Plex library. It has no ads, no advertising or cross-app tracking and no third-party SDKs, and you don’t create an account with us. This page lists every place the app sends information, what goes there, and how long it’s kept.</p>
     <p>Reelhouse is made by Ember Studios, LLC (“we”). Questions about this policy go to <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20privacy">support@emberstudios.dev</a>.</p>
 
@@ -43,7 +43,7 @@
       <li><strong>Sign-in</strong> happens on Plex’s own link page (plex.tv/link). Reelhouse never sees your Plex password. The access token Plex returns is stored in your device’s Keychain and removed when you sign out.</li>
       <li><strong>Your server:</strong> browsing, playback, watch progress, subtitles and connection tests go to your Plex Media Server, directly or through Plex’s relay when you’re away from home. Searches you type in Reelhouse go to your server.</li>
       <li><strong>Plex’s services:</strong> your server list, Home users and Watchlist come from plex.tv and Plex’s discover service. Trailers are found by searching Plex’s catalogue for upcoming movie titles, then streamed from Plex’s video servers.</li>
-      <li>Plex identifies the app by a random ID created when you install Reelhouse, plus the app name, version and device type. We never store your Plex token; the only time it reaches us is when a device connects to Trakt (see <a href="#trakt">Trakt</a>).</li>
+      <li>Plex identifies the app by a random ID created when you install Reelhouse, plus the app name, version and device type. We never store your Plex token; the only time it reaches us is when a device connects to Trakt or to Multi Room Playback (see <a href="#trakt">Trakt</a> and <a href="#multi-room">Multi Room Playback</a>).</li>
     </ul>
     <p>Plex’s handling of your account is covered by the <a href="https://www.plex.tv/about/privacy-legal/">Plex privacy policy</a>. Reelhouse is not affiliated with Plex, Inc.</p>
 
@@ -54,7 +54,7 @@
       <li>No account, token, device ID or Plex information is sent with these requests.</li>
       <li>Our service keeps TheTVDB’s answers, including the search text that produced them, in a shared cache so repeat lookups are fast. Cache entries are not linked to you or your device, and expire about 30 days after they were last used.</li>
       <li>Your IP address is used to rate-limit requests and is not stored with the cache.</li>
-      <li id="request-logs">Every request to our Cloudflare service (air dates and cast, Send Feedback, playback diagnostics, shared loudness and Trakt) is logged for up to 7 days so we can troubleshoot. A log entry holds the requested address, your IP address and the approximate location Cloudflare derives from it, your device’s connection details, and the response. Sign-in headers are removed: Plex tokens and Trakt sessions never appear in these logs. Cloudflare’s own handling is covered by <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s policy</a>.</li>
+      <li id="request-logs">Every request to our Cloudflare service (air dates and cast, Send Feedback, playback diagnostics, shared loudness, Trakt and Multi Room Playback) is logged for up to 7 days so we can troubleshoot. A log entry holds the requested address, your IP address and the approximate location Cloudflare derives from it, your device’s connection details, and the response. Sign-in headers are removed: Plex tokens and Trakt and Multi Room sessions never appear in these logs, and neither do the room names and device IDs Multi Room Playback sends. Cloudflare’s own handling is covered by <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s policy</a>.</li>
       <li>Posters and logos from TheTVDB load directly from TheTVDB’s image servers.</li>
     </ul>
 
@@ -94,6 +94,16 @@
       <li>Your IP address is used to rate-limit requests. Requests are logged like the rest of our service (see <a href="#request-logs">request logs</a>); tokens, codes and usernames are never logged.</li>
     </ul>
 
+    <h2 id="multi-room">Multi Room Playback</h2>
+    <p>Multi Room Playback is a beta feature on Apple TV, off until you turn it on in <strong>Settings › Beta › Multi Room Playback</strong>. It lets your other Apple TVs, signed in to the same Plex user, join what one Apple TV is playing and stay in step with it. They keep in step through our Cloudflare service.</p>
+    <ul>
+      <li><strong>While an Apple TV plays</strong> with the feature on, it sends our service which item is playing, as your Plex server’s ID and Plex’s internal ID for the item; the position, the length and whether it’s playing; the room name you gave the device; and the random ID created when you installed Reelhouse. Titles, artwork and file names are never sent. Your other Apple TVs on the same Plex user receive these details so they can show what’s playing in other rooms and follow along.</li>
+      <li><strong>What our service keeps,</strong> for each Plex user who turns it on: your Plex user ID, which names the record; for each device, a session stored only as a one-way hash, with when it was created and last used; and, while a device is playing, the details above. Each device keeps its own session in its Keychain.</li>
+      <li><strong>Your Plex token:</strong> when a device first connects (or after its session expires), it sends your Plex token once so our service can ask plex.tv which Plex user you are. The token is used for that one check and is never stored or logged.</li>
+      <li><strong>How long:</strong> what a device is playing is deleted when it stops playing, or, if it drops off without stopping, the next time one of your devices looks for rooms. A device session stops working after 90 days unused. Email us to have the rest deleted.</li>
+      <li>Your IP address is used to rate-limit requests. Requests are logged like the rest of our service (see <a href="#request-logs">request logs</a>); room names, device IDs and sessions are removed from those logs.</li>
+    </ul>
+
     <h2>iCloud</h2>
     <p>If you’re signed in to iCloud, your preferences and favourite actors sync between your devices through Apple’s iCloud. That covers intro and credits skipping and per-show skip settings (stored against Plex’s show IDs, not titles); subtitle, audio and trailer languages; your Continue Watching choice; library and display options such as Combine 4K Libraries and ratings on posters; and the Volume Levelling, Share Loudness Measurements and Share Playback Diagnostics switches. Favourite actors are stored by name, with their TheTVDB and Plex IDs so they can be matched in your library. This data is stored by Apple in your iCloud account; we can’t see it.</p>
 
@@ -117,6 +127,7 @@
       <li>Don’t send feedback, or leave the message empty, to keep your plays out of our issue tracker.</li>
       <li>Turn off Share Playback Diagnostics in Settings › About &amp; Feedback to stop automatic playback reports.</li>
       <li>Leave Share Loudness Measurements off to keep everything about loudness on your device.</li>
+      <li>Leave Multi Room Playback off, or turn it off in Settings › Beta, so nothing about what this Apple TV plays is shared with your other rooms.</li>
       <li>Sign out in Settings › Accounts to remove your Plex token from the device.</li>
       <li>Disconnect Trakt in Settings › Accounts to delete the Trakt connection we keep and revoke Reelhouse’s access. You can also remove Reelhouse under Connected Apps in your Trakt settings.</li>
       <li>Email <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20privacy">support@emberstudios.dev</a> to ask about, or delete, anything we hold.</li>
