@@ -166,64 +166,74 @@
     </section>
     <section class="guide-section" id="formats">
       <h2>Supported formats</h2>
-<p>Reelhouse plays most files on your Apple TV exactly as they are stored, so your Plex server has no converting to do. When your Apple TV cannot play part of a file, your server converts that part and the title still plays.</p>
+<p>Reelhouse plays most files on your Apple TV, so your Plex server has no converting to do. When your Apple TV cannot play part of a file, your server converts that part and the title still plays.</p>
+<p><strong>Reelhouse Engine</strong> is Reelhouse's own video player, and it plays more kinds of file without your server's help. It is in beta and off by default. Turn it on in <a href="#settings-beta">Settings › Beta Features</a>. It needs <strong>New Player Controls</strong> and an Apple TV 4K. The engine takes a title when it can play the video, the audio track and the subtitles you have on. Any other title uses standard playback, and so does a file that did not play smoothly on the engine before.</p>
 <h3>File types</h3>
-<table class="keys">
-<thead><tr><th scope="col">File type</th><th scope="col">How it plays</th></tr></thead>
+<table class="keys keys-engine">
+<thead><tr><th scope="col">File type</th><th scope="col">Standard playback</th><th scope="col">With Reelhouse Engine on</th></tr></thead>
 <tbody>
-<tr><td>MKV</td><td>On your Apple TV. This covers the video, audio and subtitle formats in the tables below.</td></tr>
-<tr><td>MP4, MOV, M4V</td><td>On your Apple TV, straight from the file, with H.264 or HEVC video and AAC, Dolby Digital, Dolby Digital Plus or Apple Lossless audio. Turning subtitles on hands the title to your server.</td></tr>
-<tr><td>TS, M2TS</td><td>On your Apple TV when the file has HEVC video and one Dolby Digital or Dolby Digital Plus audio track, with subtitles off. Other TS files are converted by your server.</td></tr>
-<tr><td>AVI, WMV and other types</td><td>Converted by your server.</td></tr>
+<tr><td>MKV</td><td>On your Apple TV. This covers the video, audio and subtitle formats in the tables below.</td><td>The same.</td></tr>
+<tr><td>MP4, MOV, M4V</td><td>On your Apple TV, with H.264 or HEVC video and AAC, Dolby Digital, Dolby Digital Plus or Apple Lossless audio. Turning subtitles on hands the title to your server.</td><td>On your Apple TV with subtitles on too, and with more of the video and audio formats below.</td></tr>
+<tr><td>TS, M2TS</td><td>On your Apple TV when the file has HEVC video and one Dolby Digital or Dolby Digital Plus audio track, with subtitles off. Other TS files are converted by your server.</td><td>On your Apple TV with H.264, HEVC or MPEG-2 video, including 1080i TV recordings. Interlaced HEVC is converted by your server.</td></tr>
+<tr><td>MPG, VOB</td><td>Converted by your server.</td><td>On your Apple TV.</td></tr>
+<tr><td>AVI</td><td>Converted by your server.</td><td>On your Apple TV with MPEG-4 (Xvid, DivX) or MPEG-2 video. AVI files with H.264 or HEVC video are converted by your server.</td></tr>
+<tr><td>WMV and other types</td><td>Converted by your server.</td><td>The same.</td></tr>
 </tbody>
 </table>
 <h3>Video</h3>
-<table class="keys">
-<thead><tr><th scope="col">Video format</th><th scope="col">How it plays</th></tr></thead>
+<table class="keys keys-engine">
+<thead><tr><th scope="col">Video format</th><th scope="col">Standard playback</th><th scope="col">With Reelhouse Engine on</th></tr></thead>
 <tbody>
-<tr><td>HEVC (H.265)</td><td>On your Apple TV, including 10-bit and 4K.</td></tr>
-<tr><td>H.264</td><td>On your Apple TV. 10-bit H.264 is converted by your server.</td></tr>
-<tr><td>AV1</td><td>On your Apple TV, in MKV files. This needs the Apple TV 4K (4th generation). On earlier models your server converts it.</td></tr>
-<tr><td>VP9</td><td>On your Apple TV, in MKV files, on tvOS 26.2 or later.</td></tr>
-<tr><td>VC-1, MPEG-2, MPEG-4 (Xvid, DivX)</td><td>Converted by your server.</td></tr>
+<tr><td>HEVC (H.265)</td><td>On your Apple TV, including 10-bit and 4K.</td><td>The same.</td></tr>
+<tr><td>H.264</td><td>On your Apple TV.</td><td>The same.</td></tr>
+<tr><td>Interlaced H.264 (1080i recordings)</td><td>Converted by your server.</td><td>On your Apple TV, deinterlaced.</td></tr>
+<tr><td>10-bit H.264 (Hi10P)</td><td>Converted by your server.</td><td>On your Apple TV, up to 1080p at 30 frames per second.</td></tr>
+<tr><td>AV1</td><td>On your Apple TV, in MKV files. This needs the Apple TV 4K (4th generation). On earlier models your server converts it.</td><td>Also on earlier Apple TV 4K models, in MKV and MP4 files, up to 4K at 30 frames per second. HDR AV1 is still converted there.</td></tr>
+<tr><td>VP9</td><td>On your Apple TV, in MKV files, on tvOS 26.2 or later.</td><td>Also on earlier versions of tvOS, in MKV and MP4 files, for SDR video up to 30 frames per second.</td></tr>
+<tr><td>MPEG-2, MPEG-4 (Xvid, DivX)</td><td>Converted by your server.</td><td>On your Apple TV, up to 1080p. Interlaced video is deinterlaced.</td></tr>
+<tr><td>VC-1</td><td>Converted by your server.</td><td>The same.</td></tr>
 </tbody>
 </table>
 <h3>HDR and Dolby Vision</h3>
-<p>HDR plays as HDR when your TV supports it. On a TV without HDR, your server converts HDR titles.</p>
-<table class="keys">
-<thead><tr><th scope="col">HDR format</th><th scope="col">How it plays</th></tr></thead>
+<p>HDR plays as HDR when your TV supports it. On a TV without HDR, your server converts HDR titles. With Reelhouse Engine on, your Apple TV converts the ones the engine plays.</p>
+<table class="keys keys-engine">
+<thead><tr><th scope="col">HDR format</th><th scope="col">Standard playback</th><th scope="col">With Reelhouse Engine on</th></tr></thead>
 <tbody>
-<tr><td>HDR10, HLG</td><td>Played as stored.</td></tr>
-<tr><td>Dolby Vision Profile 5</td><td>Played as Dolby Vision. It needs an HDR TV, because this profile has no HDR10 version to fall back to.</td></tr>
-<tr><td>Dolby Vision Profile 8.1</td><td>Played as Dolby Vision. With <strong>Dolby Vision</strong> turned off in <a href="#settings-video-audio">Settings › Video &amp; Audio</a>, it plays as HDR10.</td></tr>
-<tr><td>Dolby Vision Profile 7 (UHD Blu-ray)</td><td>Plays as HDR10.</td></tr>
-<tr><td>Dolby Vision Profile 8.4</td><td>Plays as HLG.</td></tr>
-<tr><td>Dolby Vision in AV1</td><td>Plays as HDR10.</td></tr>
+<tr><td>HDR10, HLG</td><td>Played as stored.</td><td>The same.</td></tr>
+<tr><td>Dolby Vision Profile 5</td><td>Played as Dolby Vision. It needs an HDR TV, because this profile has no HDR10 version to fall back to.</td><td>Played as Dolby Vision. On a TV without HDR it still plays, in standard range.</td></tr>
+<tr><td>Dolby Vision Profile 8.1</td><td>Played as Dolby Vision. With <strong>Dolby Vision</strong> turned off in <a href="#settings-video-audio">Settings › Video &amp; Audio</a>, it plays as HDR10.</td><td>The same.</td></tr>
+<tr><td>Dolby Vision Profile 7 (UHD Blu-ray)</td><td>Played as Dolby Vision in MKV files. Your Apple TV converts it to Profile 8.1 as it plays, and does not use the disc's enhancement layer. With <strong>Dolby Vision</strong> turned off in <a href="#settings-video-audio">Settings › Video &amp; Audio</a>, it plays as HDR10.</td><td>The same, and in MP4 files too.</td></tr>
+<tr><td>Dolby Vision Profile 8.4</td><td>Plays as HLG.</td><td>The same.</td></tr>
+<tr><td>Dolby Vision Profile 8.6</td><td>Plays as HDR10.</td><td>The same.</td></tr>
+<tr><td>Dolby Vision in AV1</td><td>Plays as HDR10.</td><td>The same.</td></tr>
 </tbody>
 </table>
 <h3>Audio</h3>
-<table class="keys">
-<thead><tr><th scope="col">Audio format</th><th scope="col">How it plays</th></tr></thead>
+<table class="keys keys-engine">
+<thead><tr><th scope="col">Audio format</th><th scope="col">Standard playback</th><th scope="col">With Reelhouse Engine on</th></tr></thead>
 <tbody>
-<tr><td>Dolby Digital, Dolby Digital Plus, AAC</td><td>Sent to your speakers untouched. Dolby Atmos in Dolby Digital Plus keeps its height channels.</td></tr>
-<tr><td>FLAC, Apple Lossless</td><td>Played lossless.</td></tr>
-<tr><td>Dolby TrueHD, DTS, DTS-HD MA, PCM</td><td>Decoded on your Apple TV and played lossless, up to 7.1.</td></tr>
-<tr><td>Dolby TrueHD Atmos, DTS:X</td><td>Plays as lossless 7.1. The height channels are not kept. When the title also has a Dolby Digital Plus Atmos track in the same language, Reelhouse plays that one for you. You can still pick the TrueHD or DTS track in <strong>Audio &amp; Subtitles</strong>.</td></tr>
-<tr><td>MP3, stereo Opus</td><td>Decoded on your Apple TV.</td></tr>
-<tr><td>TrueHD at 96 kHz, DTS above 48 kHz, surround Opus</td><td>With HEVC video, your server converts only the audio to Dolby Digital and the picture stays untouched. With other video, your server converts the title.</td></tr>
-<tr><td>Vorbis, MP2, WMA</td><td>Converted by your server.</td></tr>
+<tr><td>Dolby Digital, Dolby Digital Plus, AAC</td><td>Sent to your speakers untouched. Dolby Atmos in Dolby Digital Plus keeps its height channels.</td><td>The same.</td></tr>
+<tr><td>FLAC, Apple Lossless</td><td>Played lossless.</td><td>The same.</td></tr>
+<tr><td>Dolby TrueHD, DTS, DTS-HD MA, PCM</td><td>Decoded on your Apple TV and played lossless, up to 7.1.</td><td>The same.</td></tr>
+<tr><td>Dolby TrueHD Atmos, DTS:X</td><td>Plays as lossless 7.1. The height channels are not kept. When the title also has a Dolby Digital Plus Atmos track in the same language, Reelhouse plays that one for you. You can still pick the TrueHD or DTS track in <strong>Audio &amp; Subtitles</strong>.</td><td>The same.</td></tr>
+<tr><td>MP3, stereo Opus</td><td>Decoded on your Apple TV.</td><td>The same.</td></tr>
+<tr><td>MP2, Vorbis, ADPCM</td><td>Converted by your server.</td><td>Decoded on your Apple TV.</td></tr>
+<tr><td>WMA</td><td>Converted by your server.</td><td>Decoded on your Apple TV in AVI files. WMA Pro is converted by your server.</td></tr>
+<tr><td>TrueHD at 96 kHz, DTS above 48 kHz, surround Opus</td><td>With HEVC video, your server converts only the audio to Dolby Digital and the picture stays untouched. With other video, your server converts the title.</td><td>The same.</td></tr>
 </tbody>
 </table>
 <h3>Subtitles</h3>
-<table class="keys">
-<thead><tr><th scope="col">Subtitle format</th><th scope="col">How it plays</th></tr></thead>
+<table class="keys keys-engine">
+<thead><tr><th scope="col">Subtitle format</th><th scope="col">Standard playback</th><th scope="col">With Reelhouse Engine on</th></tr></thead>
 <tbody>
-<tr><td>SRT, inside the file or beside it</td><td>Shown by your Apple TV.</td></tr>
-<tr><td>WebVTT beside the file</td><td>Shown by your Apple TV.</td></tr>
-<tr><td>ASS, SSA</td><td>Shown by your Apple TV as plain text. Italics, bold, underline and position are kept. Fonts, colours and animated effects are not.</td></tr>
-<tr><td>PGS, VobSub (picture subtitles from Blu-ray and DVD)</td><td>Your server draws them into the picture, so it converts the video while they are on.</td></tr>
+<tr><td>SRT, inside the file or beside it</td><td>Shown by your Apple TV.</td><td>The same.</td></tr>
+<tr><td>WebVTT beside the file</td><td>Shown by your Apple TV.</td><td>The same.</td></tr>
+<tr><td>Text subtitles inside MP4 files</td><td>Your server adds them, so it converts the title while they are on.</td><td>Shown by your Apple TV.</td></tr>
+<tr><td>ASS, SSA</td><td>Shown by your Apple TV as plain text. Italics, bold, underline and position are kept. Fonts, colours and animated effects are not.</td><td>The same, except that lines sit at the top or bottom of the picture instead of an exact position.</td></tr>
+<tr><td>PGS, VobSub (picture subtitles from Blu-ray and DVD)</td><td>Your server draws them into the picture, so it converts the video while they are on.</td><td>Shown by your Apple TV when they are inside the file. Your server still draws ones stored beside it.</td></tr>
 </tbody>
 </table>
+<p>With Reelhouse Engine on, lines a film marks as forced, such as translations of foreign dialogue, show even with subtitles off. Turn this off with <strong>Forced Subtitles</strong> in <strong>Settings › Playback</strong>.</p>
 <h3>Other reasons your server converts a title</h3>
 <ul>
 <li><strong>Video Quality</strong> is set to a fixed cap, or <strong>Auto</strong> picked one for a slow connection. See <a href="#settings-video-audio">Settings › Video &amp; Audio</a>.</li>

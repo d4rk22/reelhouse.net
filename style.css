@@ -182,6 +182,8 @@ a:hover { text-decoration-thickness: 2px; }
 .keys tr:last-child > * { border-bottom: 0; }
 .keys th { font-size: 12px; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 .keys td:first-child, .keys tbody th { font-weight: 700; width: 38%; }
+.keys-engine td:first-child { width: 24%; }
+.keys-engine td + td { width: 38%; }
 .setting { margin: 0; display: grid; gap: var(--space-4); }
 .setting > div { display: grid; gap: var(--space-1); }
 .setting dt { font-weight: 700; }
@@ -200,6 +202,10 @@ a:hover { text-decoration-thickness: 2px; }
   .keys th, .keys td { padding: 0; border: 0; }
   .keys td:first-child, .keys tbody th { width: 100%; }
   .keys td + td { color: var(--text-muted); }
+  .keys-engine td:first-child, .keys-engine td + td { width: 100%; }
+  .keys-engine td + td { margin-top: var(--space-2); }
+  .keys-engine td:nth-child(2)::before { content: "Standard playback: "; font-weight: 700; }
+  .keys-engine td:nth-child(3)::before { content: "With Reelhouse Engine on: "; font-weight: 700; }
 }
 
 /* footer */
