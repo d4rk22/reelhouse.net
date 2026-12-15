@@ -259,6 +259,14 @@
 <p>With the scrub bar focused, click Left or Right to skip 10 seconds. A badge appears on the side you skipped towards. Click again quickly in the same direction and the badge adds the skips up, for example +10s, then +20s.</p>
 <h3>Press Back</h3>
 <p>With New Player Controls on, Back works in layers. An open pop-up closes first. Then an Up Next or intro card hides, then an open tab folds, then the bar hides, then playback exits. Back while scrubbing drops the scrub preview and stays where playback is.</p>
+<h3 id="display-wait">Wait for your projector or TV</h3>
+<p>When a movie starts in HDR or at a different frame rate, many projectors and TVs go black for a few seconds while they change modes. With <strong>Reelhouse Engine</strong> on, Reelhouse holds the picture and sound until the Apple TV reports that the change has finished, for up to about six seconds, so the opening doesn't play to a dark screen.</p>
+<ul>
+<li>Turn on <strong>Reelhouse Engine</strong> in <strong>Settings › Beta Features</strong>. It is off by default, needs <strong>New Player Controls</strong>, and is not available on the Apple TV HD.</li>
+<li>The change of mode comes from the Apple TV's own <strong>Match Content</strong> setting, under <strong>Settings › Video and Audio</strong> on the Apple TV. With <strong>Match Dynamic Range</strong> and <strong>Match Frame Rate</strong> both off, the display stays in one mode and there is nothing to wait for.</li>
+<li>The wait covers titles the engine plays. Anything it hands to standard playback starts as it did before.</li>
+<li>A receiver or soundbar that takes its own moment to find the sound can still miss the very start.</li>
+</ul>
 <h3>Level the volume</h3>
 <p><strong>Volume Levelling</strong> is in <strong>Settings › Video &amp; Audio</strong>, under Sound. It evens out loud and quiet episodes by turning louder ones down, measuring upcoming episodes in the background.</p>
     </section>
@@ -370,6 +378,7 @@
 <p>Features that are still being finished. Try them early, because they may change before they become part of Reelhouse.</p>
 <dl class="setting">
 <div><dt>New Player Controls (beta)</dt><dd>Reelhouse's own playback controls. Turn it off to use the Apple system player. A change takes effect the next time something starts playing. See <a href="#player">Player controls</a>. <span class="fine">Default: on. This Apple TV only.</span></dd></div>
+<div><dt>Reelhouse Engine (beta)</dt><dd>Plays video with Reelhouse's own player, including some formats your server would otherwise convert, and waits for your projector or TV to finish changing modes. Needs New Player Controls. A change takes effect the next time something starts playing. See <a href="#display-wait">Wait for your projector or TV</a>. <span class="fine">Default: off. This Apple TV only. Not on the Apple TV HD.</span></dd></div>
 </dl>
       <h3 id="settings-accounts">Accounts</h3>
 <p>Your Plex user and server, and your Trakt connection.</p>

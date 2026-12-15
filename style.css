@@ -114,6 +114,8 @@ a:hover { text-decoration-thickness: 2px; }
   .feature { grid-template-columns: 5fr 7fr; }
   .feature.flip { grid-template-columns: 7fr 5fr; }
   .feature.flip .feature-copy { order: 2; }
+.feature.feature-text { grid-template-columns: 1fr; }
+.feature-text .feature-copy { max-width: 40rem; }
 }
 
 .grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
