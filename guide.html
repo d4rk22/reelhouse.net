@@ -184,7 +184,7 @@
 <table class="keys keys-engine">
 <thead><tr><th scope="col">Video format</th><th scope="col">Standard playback</th><th scope="col">With Reelhouse Engine on</th></tr></thead>
 <tbody>
-<tr><td>HEVC (H.265)</td><td>On your Apple TV, including 10-bit and 4K.</td><td>The same.</td></tr>
+<tr><td>HEVC (H.265)</td><td>On your Apple TV, including 10-bit and 4K.</td><td>The same, plus 12-bit SDR video in MKV and MP4 files, up to 1080p at 30 frames per second.</td></tr>
 <tr><td>H.264</td><td>On your Apple TV.</td><td>The same.</td></tr>
 <tr><td>Interlaced H.264 (1080i recordings)</td><td>Converted by your server.</td><td>On your Apple TV, deinterlaced.</td></tr>
 <tr><td>10-bit H.264 (Hi10P)</td><td>Converted by your server.</td><td>On your Apple TV, up to 1080p at 30 frames per second.</td></tr>
@@ -252,7 +252,7 @@
 <p>With New Player Controls on, the bar shows the logo or title and episode line top-left, an “Ends at” time top-right, the scrub bar with elapsed and remaining time, and the <strong>Info</strong>, <strong>Cast</strong> and <strong>Sync</strong> tabs underneath it. <strong>Skip Intro</strong> and one <strong>Audio &amp; Subtitles</strong> button sit just above the scrub bar.</p>
 <figure class="guide-shot"><img src="/assets/img/screen-player.jpg" width="1600" height="900" loading="lazy" alt="The player: the scrub bar with the Audio & Subtitles button above it and the Info, Cast and Sync tabs below, with the Info panel open."></figure>
 <p>The controls hide after 5 seconds without input while playing. They never hide while paused, while a tab is open or while the pop-up is open. Any Up or Down click or vertical swipe during playback shows the bar.</p>
-<p>Press Up from the scrub bar to reach <strong>Audio &amp; Subtitles</strong>. You never land on the <strong>Skip Intro</strong> button beside it, which is one Left away. Press Down from the scrub bar to land on the tab you used last (Info the first time). Focus on a tab opens that tab. Moving to the scrub bar, <strong>Skip Intro</strong> or <strong>Audio &amp; Subtitles</strong> folds it.</p>
+<p>Press Up from the scrub bar to reach <strong>Audio &amp; Subtitles</strong>. You never land on the <strong>Skip Intro</strong> button beside it, which is one Left away. On a title with chapters, keep going Left for the <a href="#chapters">chapter buttons</a>. Press Down from the scrub bar to land on the tab you used last (Info the first time). Focus on a tab opens that tab. Moving to the scrub bar, <strong>Skip Intro</strong> or <strong>Audio &amp; Subtitles</strong> folds it.</p>
 <h3>Pick audio and subtitles</h3>
 <p>With New Player Controls on, <strong>Audio &amp; Subtitles</strong> opens a pop-up. It lists every audio track under AUDIO, then SUBTITLES with <strong>Off</strong> first and one row per subtitle track. A tick marks the current pick. Focus starts on the checked audio row. Picking a row applies it and closes the pop-up. Back closes it too.</p>
 <p>Subtitle tracks Plex does not list, for example a text track stored inside the video file, still appear as rows. The scrub bar and the elapsed and remaining times stay visible while the pop-up is open, but the scrub bar is not focusable then. Only the pop-up's rows take focus.</p>
@@ -260,13 +260,20 @@
 <h3>Read the Info tab</h3>
 <p>The Info tab shows a still or poster, title, summary, metadata line, badges, the playback route and bitrate, plus <strong>From Beginning</strong> and <strong>Go to Show</strong> (or <strong>Go to Movie</strong>) buttons. <strong>From Beginning</strong> restarts the title.</p>
 <h3>Open an actor from the Cast tab</h3>
-<p>The Cast tab shows a strip of headshots with name and character. Selecting one pauses playback and opens the actor's page over the player.</p>
+<p>The Cast tab shows a strip of headshots with name and character, and each actor's age at the time when it is known. Selecting one pauses playback and opens the actor's page over the player.</p>
 <figure class="guide-shot"><img src="/assets/img/screen-cast.jpg" width="1600" height="900" loading="lazy" alt="The Cast tab with a strip of headshots and character names."></figure>
 <h3>Fix subtitle timing</h3>
 <p>The Sync tab's <strong>Subtitles</strong> row has <strong>−1 s</strong>, <strong>−0.1 s</strong>, the current value, <strong>+0.1 s</strong>, <strong>+1 s</strong> and <strong>Reset</strong> buttons. The tab stays open while you press them. A timing change is saved per file and syncs between Apple TVs.</p>
 <p>Timing only works for files that Reelhouse or your server converts for playback, and only with a subtitle on. Otherwise the tab says “Turn on subtitles to adjust timing” or “Not available on this route”.</p>
 <h3>Skip back and forward</h3>
 <p>With the scrub bar focused, click Left or Right to skip 10 seconds. A badge appears on the side you skipped towards. Click again quickly in the same direction and the badge adds the skips up, for example +10s, then +20s.</p>
+<h3>Rewind and fast-forward</h3>
+<p>With New Player Controls on and the scrub bar focused, press and hold Left or Right. The position moves slowly at first and speeds up the longer you hold, and a badge shows how far you have gone. The picture keeps playing underneath until you let go, and then playback jumps there. Press Back while holding to cancel.</p>
+<h3>See previews while you scrub</h3>
+<p>While you swipe or hold to scrub, a small picture above the scrub bar shows where you will land. The pictures come from your Plex server. If it has not made video preview thumbnails for a title, you see the time only. This needs New Player Controls.</p>
+<h3 id="chapters">Jump between chapters</h3>
+<p>With New Player Controls on, a title with two or more chapters shows them as sections of the scrub bar, with “Chapter 3 of 18” and the chapter's name, if it has one, between the two times.</p>
+<p>Press Up from the scrub bar, then Left, to reach <strong>Chapter ›</strong>, and Left again for <strong>‹ Chapter</strong>. While <strong>Skip Intro</strong> shows, they are one more Left away. <strong>‹ Chapter</strong> goes to the start of the current chapter first, then to the one before.</p>
 <h3>Press Back</h3>
 <p>With New Player Controls on, Back works in layers. An open pop-up closes first. Then an Up Next or intro card hides, then an open tab folds, then the bar hides, then playback exits. Back while scrubbing drops the scrub preview and stays where playback is.</p>
 <h3 id="display-wait">Wait for your projector or TV</h3>
@@ -298,6 +305,7 @@
 <tr><td>Select on a cut-off movie or show description</td><td>Opens it full screen.</td></tr>
 <tr><td>Play/Pause during playback (beta)</td><td>Pauses or resumes, and raises the bar.</td></tr>
 <tr><td>Click Left or Right with the scrub bar focused (beta)</td><td>Skips back or forward 10 seconds. A badge shows which way, and adds up quick repeated clicks.</td></tr>
+<tr><td>Press and hold Left or Right with the scrub bar focused (beta)</td><td>Rewinds or fast-forwards, faster the longer you hold. Let go to jump there. Back cancels.</td></tr>
 <tr><td>Swipe on the touch surface with the scrub bar focused (beta)</td><td>Scrubs. A full-width swipe moves 10 percent of the title. The jump happens when you press Select or stop for about a second and a half.</td></tr>
 <tr><td>Select on the scrub bar (beta)</td><td>Pauses or resumes, or commits a scrub in progress.</td></tr>
 <tr><td>Up or Down click, or vertical swipe, during playback (beta)</td><td>Shows the bar.</td></tr>
@@ -381,9 +389,9 @@
 <h4>Audio Sync page</h4>
 <p>Audio Sync moves in 25 ms steps within plus or minus 500 ms.</p>
 <dl class="setting">
-<div><dt>Calibrate…</dt><dd>Plays a bouncing ball with a click on each bounce. Move the sound earlier or later until they line up, then Save.</dd></div>
-<div><dt>Earlier 25 ms</dt><dd>Plays the audio sooner, for when voices arrive after the lips move.</dd></div>
-<div><dt>Later 25 ms</dt><dd>Plays the audio later, for when voices arrive before the lips move.</dd></div>
+<div><dt>Calibrate…</dt><dd>Plays a bouncing ball with a click on each bounce. Press Left or Right to move the sound earlier or later until they line up, then Save.</dd></div>
+<div><dt>Earlier</dt><dd>Plays the audio 25 ms sooner, for when voices arrive after the lips move.</dd></div>
+<div><dt>Later</dt><dd>Plays the audio 25 ms later, for when voices arrive before the lips move.</dd></div>
 <div><dt>Reset</dt><dd>Puts the offset back to 0 ms.</dd></div>
 </dl>
       <h3 id="settings-beta">Beta Features</h3>
