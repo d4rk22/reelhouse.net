@@ -170,7 +170,7 @@
     <section class="guide-section" id="formats">
       <h2>Supported formats</h2>
 <p>Reelhouse plays most files on your Apple TV, so your Plex server has no converting to do. When your Apple TV cannot play part of a file, your server converts that part and the title still plays.</p>
-<p><strong>Reelhouse Engine</strong> is Reelhouse's own video player, and it plays more kinds of file without your server's help. It is in beta and on by default. If a video plays badly with it, turn it off in <a href="#settings-beta">Settings › Beta Features</a> and start the video again. It needs <strong>New Player Controls</strong> and an Apple TV 4K. The engine takes a title when it can play the video, the audio track and the subtitles you have on. Any other title uses standard playback, and so does a file that did not play smoothly on the engine before.</p>
+<p><strong>Reelhouse Engine</strong> is Reelhouse's own video player, and it plays more kinds of file without your server's help. It is in beta and on by default. If a video plays badly with it, turn it off in <a href="#settings-beta">Settings › Beta Features</a> and start the video again. It needs an Apple TV 4K. The engine takes a title when it can play the video, the audio track and the subtitles you have on. Any other title uses standard playback, and so does a file that did not play smoothly on the engine before.</p>
 <h3>File types</h3>
 <table class="keys keys-engine">
 <thead><tr><th scope="col">File type</th><th scope="col">Standard playback</th><th scope="col">With Reelhouse Engine on</th></tr></thead>
@@ -203,7 +203,7 @@
 <thead><tr><th scope="col">HDR format</th><th scope="col">Standard playback</th><th scope="col">With Reelhouse Engine on</th></tr></thead>
 <tbody>
 <tr><td>HDR10, HLG</td><td>Played as stored.</td><td>The same.</td></tr>
-<tr><td>Dolby Vision Profile 5</td><td>Played as Dolby Vision. This profile has no HDR10 version to fall back to, so on a TV without HDR, Reelhouse Engine plays it in standard range even when the engine is off. That needs New Player Controls and an Apple TV 4K.</td><td>Played as Dolby Vision. On a TV without HDR it still plays, in standard range.</td></tr>
+<tr><td>Dolby Vision Profile 5</td><td>Played as Dolby Vision. This profile has no HDR10 version to fall back to, so on a TV without HDR, Reelhouse Engine plays it in standard range even when the engine is off. That needs an Apple TV 4K.</td><td>Played as Dolby Vision. On a TV without HDR it still plays, in standard range.</td></tr>
 <tr><td>Dolby Vision Profile 8.1</td><td>Played as Dolby Vision. With Dolby Vision turned off in <a href="#settings-video-audio">Settings › Video &amp; Audio</a>, it plays as HDR10.</td><td>The same.</td></tr>
 <tr><td>Dolby Vision Profile 7 (UHD Blu-ray)</td><td>Played as Dolby Vision in MKV files. Your Apple TV converts it to Profile 8.1 as it plays, and does not use the disc's enhancement layer. With Dolby Vision turned off in <a href="#settings-video-audio">Settings › Video &amp; Audio</a>, it plays as HDR10.</td><td>The same, and in MP4 files too.</td></tr>
 <tr><td>Dolby Vision Profile 8.4</td><td>Plays as HLG.</td><td>The same.</td></tr>
@@ -246,18 +246,14 @@
     </section>
     <section class="guide-section" id="player">
       <h2>Player controls</h2>
-<p>Reelhouse has two players: the Apple system player and its own New Player Controls. Both are described here.</p>
-<h3>Choose a player</h3>
-<p><strong>New Player Controls</strong> is on by default. To use the Apple system player instead, turn it off in <strong>Settings › Beta Features</strong>. A change takes effect the next time something starts playing, and applies to this Apple TV only.</p>
-<p>With New Player Controls off, playback uses the Apple system player. Its swipe-down panel carries the Info, Cast and Sync tabs, and you pick audio from its <strong>Audio Tracks</strong> menu. A pick is kept for the rest of that playback.</p>
-<p>The Info, Cast and Sync tabs exist in both players.</p>
-<h3>Find your way around the new controls</h3>
-<p>With New Player Controls on, the bar shows the logo or title and episode line top-left, an “Ends at” time top-right, the scrub bar with elapsed and remaining time, and the <strong>Info</strong>, <strong>Cast</strong> and <strong>Sync</strong> tabs underneath it. <strong>Skip Intro</strong> and one <strong>Audio &amp; Subtitles</strong> button sit just above the scrub bar.</p>
+<p>Reelhouse has its own playback controls on every Apple TV.</p>
+<h3>Find your way around the controls</h3>
+<p>The bar shows the logo or title and episode line top-left, an “Ends at” time top-right, the scrub bar with elapsed and remaining time, and the <strong>Info</strong>, <strong>Cast</strong> and <strong>Sync</strong> tabs underneath it. <strong>Skip Intro</strong> and one <strong>Audio &amp; Subtitles</strong> button sit just above the scrub bar.</p>
 <figure class="guide-shot"><img src="/assets/img/screen-player.jpg" width="1600" height="900" loading="lazy" alt="The player: the scrub bar with the Audio & Subtitles button above it and the Info, Cast and Sync tabs below, with the Info panel open."></figure>
 <p>The controls hide after 5 seconds without input while playing. They never hide while paused, while a tab is open or while the pop-up is open. Any Up or Down click or vertical swipe during playback shows the bar.</p>
 <p>Press Up from the scrub bar to reach <strong>Audio &amp; Subtitles</strong>. You never land on the <strong>Skip Intro</strong> button beside it, which is one Left away. On a title with chapters, keep going Left for the <a href="#chapters">chapter buttons</a>. Press Down from the scrub bar to land on the tab you used last (Info the first time). Focus on a tab opens that tab. Moving to the scrub bar, <strong>Skip Intro</strong> or <strong>Audio &amp; Subtitles</strong> folds it. The <a href="#playback-speed">speed button</a> is one Right from <strong>Audio &amp; Subtitles</strong>.</p>
 <h3>Pick audio and subtitles</h3>
-<p>With New Player Controls on, <strong>Audio &amp; Subtitles</strong> opens a pop-up. It lists every audio track under AUDIO, then SUBTITLES with <strong>Off</strong> first and one row per subtitle track. While Reelhouse Engine is playing, a SOUND section between them holds <a href="#sound-options">Enhance Dialogue and Reduce Loud Sounds</a>. A tick marks the current pick. Focus starts on the checked audio row. Picking a row applies it and closes the pop-up. Back closes it too.</p>
+<p><strong>Audio &amp; Subtitles</strong> opens a pop-up. It lists every audio track under AUDIO, then SUBTITLES with <strong>Off</strong> first and one row per subtitle track. While Reelhouse Engine is playing, a SOUND section between them holds <a href="#sound-options">Enhance Dialogue and Reduce Loud Sounds</a>. A tick marks the current pick. Focus starts on the checked audio row. Picking a row applies it and closes the pop-up. Back closes it too.</p>
 <p>Subtitle tracks Plex does not list, for example a text track stored inside the video file, still appear as rows. The scrub bar and the elapsed and remaining times stay visible while the pop-up is open, but the scrub bar is not focusable then. Only the pop-up's rows take focus.</p>
 <figure class="guide-shot"><img src="/assets/img/screen-audio.jpg" width="1600" height="900" loading="lazy" alt="The Audio & Subtitles menu open above the scrub bar."></figure>
 <p>When your server converts a title, your audio pick is saved in Plex, so your other Plex apps use that track too.</p>
@@ -265,7 +261,7 @@
 <p>While Reelhouse Engine is playing, <strong>Audio &amp; Subtitles</strong> has a SOUND section. <strong>Enhance Dialogue</strong> makes speech easier to hear. <strong>Reduce Loud Sounds</strong> turns loud scenes down and leaves quiet ones alone. You can use both together, and your choice is kept for this Apple TV.</p>
 <p>A Dolby Digital Plus Atmos track plays without its height channels while either is on. It always starts with both off, and turning one on lasts for that title only.</p>
 <h3 id="playback-speed">Change the playback speed</h3>
-<p>With New Player Controls on, the button at the right end of the row above the scrub bar shows the speed. Select it to choose <strong>1x</strong>, <strong>1.25x</strong> or <strong>1.5x</strong>. Voices keep their normal pitch. The speed carries over to the next episode and returns to 1x when you leave the player.</p>
+<p>The button at the right end of the row above the scrub bar shows the speed. Select it to choose <strong>1x</strong>, <strong>1.25x</strong> or <strong>1.5x</strong>. Voices keep their normal pitch. The speed carries over to the next episode and returns to 1x when you leave the player.</p>
 <p>A speed that a video can't keep up with is greyed out. If playback falls behind, Reelhouse slows down one step and says so. In Multi Room Playback everyone watches at 1x.</p>
 <h3>Read the Info tab</h3>
 <p>The Info tab shows a still or poster, title, summary, metadata line, badges, the playback route and bitrate, plus <strong>From Beginning</strong> and <strong>Go to Show</strong> (or <strong>Go to Movie</strong>) buttons. <strong>From Beginning</strong> restarts the title.</p>
@@ -278,18 +274,18 @@
 <h3>Skip back and forward</h3>
 <p>With the scrub bar focused, click Left or Right to skip 10 seconds. A badge appears on the side you skipped towards. Click again quickly in the same direction and the badge adds the skips up, for example +10s, then +20s. If the controls are hidden when you click, they stay hidden and only the badge shows.</p>
 <h3>Rewind and fast-forward</h3>
-<p>With New Player Controls on and the scrub bar focused, press and hold Left or Right. The position moves slowly at first and speeds up the longer you hold, and a badge shows how far you have gone. The picture keeps playing underneath until you let go, and then playback jumps there. Press Back while holding to cancel.</p>
+<p>With the scrub bar focused, press and hold Left or Right. The position moves slowly at first and speeds up the longer you hold, and a badge shows how far you have gone. The picture keeps playing underneath until you let go, and then playback jumps there. Press Back while holding to cancel.</p>
 <h3>See previews while you scrub</h3>
-<p>While you swipe or hold to scrub, a small picture above the scrub bar shows where you will land. The pictures come from your Plex server. If it has not made video preview thumbnails for a title, you see the picture for the start of the chapter you are in, marked with the chapter number. With neither, you see the time only. This needs New Player Controls.</p>
+<p>While you swipe or hold to scrub, a small picture above the scrub bar shows where you will land. The pictures come from your Plex server. If it has not made video preview thumbnails for a title, you see the picture for the start of the chapter you are in, marked with the chapter number. With neither, you see the time only.</p>
 <h3 id="chapters">Jump between chapters</h3>
-<p>With New Player Controls on, a title with two or more chapters shows them as sections of the scrub bar, with “Chapter 3 of 18” and the chapter's name, if it has one, between the two times.</p>
+<p>A title with two or more chapters shows them as sections of the scrub bar, with “Chapter 3 of 18” and the chapter's name, if it has one, between the two times.</p>
 <p>Press Up from the scrub bar, then Left, to reach <strong>Chapter ›</strong>, and Left again for <strong>‹ Chapter</strong>. While <strong>Skip Intro</strong> shows, they are one more Left away. <strong>‹ Chapter</strong> goes to the start of the current chapter first, then to the one before.</p>
 <h3>Press Back</h3>
-<p>With New Player Controls on, Back works in layers. An open pop-up closes first. Then an Up Next or intro card hides, then an open tab folds, then the bar hides, then playback exits. Back while scrubbing drops the scrub preview and stays where playback is.</p>
+<p>Back works in layers. An open pop-up closes first. Then an Up Next or intro card hides, then an open tab folds, then the bar hides, then playback exits. Back while scrubbing drops the scrub preview and stays where playback is.</p>
 <h3 id="display-wait">Wait for your projector or TV</h3>
 <p>When a movie starts in HDR or at a different frame rate, many projectors and TVs go black for a few seconds while they change modes. With <strong>Reelhouse Engine</strong> on, Reelhouse holds the picture and sound until the Apple TV reports that the change has finished, for up to about six seconds, so the opening doesn't play to a dark screen.</p>
 <ul>
-<li><strong>Reelhouse Engine</strong> is on by default, in <strong>Settings › Beta Features</strong>. It needs <strong>New Player Controls</strong>, and is not available on the Apple TV HD.</li>
+<li><strong>Reelhouse Engine</strong> is on by default, in <strong>Settings › Beta Features</strong>. It is not available on the Apple TV HD.</li>
 <li>The change of mode comes from the Apple TV's own <strong>Match Content</strong> setting, under <strong>Settings › Video and Audio</strong> on the Apple TV. With <strong>Match Dynamic Range</strong> and <strong>Match Frame Rate</strong> both off, the display stays in one mode and there is nothing to wait for.</li>
 <li>The wait covers titles the engine plays. Anything it hands to standard playback starts as it did before.</li>
 <li>A receiver or soundbar that takes its own moment to find the sound can still miss the very start.</li>
@@ -299,7 +295,7 @@
     </section>
     <section class="guide-section" id="shortcuts">
       <h2>Remote shortcuts</h2>
-<p>Press, click, swipe and hold: what each remote gesture does. Rows marked beta need <strong>New Player Controls</strong>, which is on unless you turned it off in <strong>Settings › Beta Features</strong>.</p>
+<p>Press, click, swipe and hold: what each remote gesture does.</p>
 <table class="keys">
 <thead><tr><th scope="col">On the remote</th><th scope="col">What happens</th></tr></thead>
 <tbody>
@@ -315,14 +311,14 @@
 <tr><td>Select on a cut-off movie or show description</td><td>Opens it full screen.</td></tr>
 <tr><td>Right on an episode on the season page</td><td>Moves to its description. Select opens it full screen.</td></tr>
 <tr><td>Play/Pause on an episode on the season page</td><td>Plays it.</td></tr>
-<tr><td>Play/Pause during playback (beta)</td><td>Pauses or resumes. Pausing raises the bar. Resuming shows only a play icon.</td></tr>
-<tr><td>Click Left or Right with the scrub bar focused (beta)</td><td>Skips back or forward 10 seconds. A badge shows which way, and adds up quick repeated clicks. Hidden controls stay hidden.</td></tr>
-<tr><td>Press and hold Left or Right with the scrub bar focused (beta)</td><td>Rewinds or fast-forwards, faster the longer you hold. Let go to jump there. Back cancels.</td></tr>
-<tr><td>Swipe on the touch surface with the scrub bar focused (beta)</td><td>Scrubs. A full-width swipe moves 10 percent of the title. The jump happens when you press Select or stop for about a second and a half.</td></tr>
-<tr><td>Select on the scrub bar (beta)</td><td>Pauses or resumes, or commits a scrub in progress.</td></tr>
-<tr><td>Up or Down click, or vertical swipe, during playback (beta)</td><td>Shows the bar.</td></tr>
-<tr><td>Up from the scrub bar (beta)</td><td>Goes to Audio &amp; Subtitles.</td></tr>
-<tr><td>Down from the scrub bar (beta)</td><td>Goes to the Info, Cast and Sync tabs.</td></tr>
+<tr><td>Play/Pause during playback</td><td>Pauses or resumes. Pausing raises the bar. Resuming shows only a play icon.</td></tr>
+<tr><td>Click Left or Right with the scrub bar focused</td><td>Skips back or forward 10 seconds. A badge shows which way, and adds up quick repeated clicks. Hidden controls stay hidden.</td></tr>
+<tr><td>Press and hold Left or Right with the scrub bar focused</td><td>Rewinds or fast-forwards, faster the longer you hold. Let go to jump there. Back cancels.</td></tr>
+<tr><td>Swipe on the touch surface with the scrub bar focused</td><td>Scrubs. A full-width swipe moves 10 percent of the title. The jump happens when you press Select or stop for about a second and a half.</td></tr>
+<tr><td>Select on the scrub bar</td><td>Pauses or resumes, or commits a scrub in progress.</td></tr>
+<tr><td>Up or Down click, or vertical swipe, during playback</td><td>Shows the bar.</td></tr>
+<tr><td>Up from the scrub bar</td><td>Goes to Audio &amp; Subtitles.</td></tr>
+<tr><td>Down from the scrub bar</td><td>Goes to the Info, Cast and Sync tabs.</td></tr>
 </tbody>
 </table>
 <p>The first time you open Search, a hint explains the Siri button. <strong>Got it</strong> (or Back) closes it. It returns once after two weeks if you have not tried voice search, and never once you have.</p>
@@ -383,7 +379,7 @@
 <div><dt>Intros</dt><dd>Chooses what happens at an intro: Skip Automatically, Show Button or Off. See <a href="#playing">Playing something</a>. <span class="fine">Default: Skip Automatically. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Credits</dt><dd>Chooses what happens when credits start: Play Next Automatically, Show Button or Off. See <a href="#playing">Playing something</a>. <span class="fine">Default: Play Next Automatically. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Still Watching Check</dt><dd>Pauses between episodes to check you are still there, after 2, 3 or 5 episodes. See <a href="#playing">Playing something</a>. <span class="fine">Default: After 3 Episodes. Syncs to your other Apple TVs.</span></dd></div>
-<div><dt>Subtitles When Skipping Back</dt><dd>With New Player Controls, a skip back turns subtitles on until playback reaches the point you skipped from, then turns them off again. Your subtitle setting is not changed. <span class="fine">Default: on. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Subtitles When Skipping Back</dt><dd>A skip back turns subtitles on until playback reaches the point you skipped from, then turns them off again. Your subtitle setting is not changed. <span class="fine">Default: on. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Forced Subtitles</dt><dd>With subtitles off, shows lines a film marks as forced, such as translations of foreign dialogue, in your subtitle language. It works on titles Reelhouse Engine plays, and shows only while Reelhouse Engine is on. <span class="fine">Default: on. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Reset Engine Memory</dt><dd>Reelhouse remembers files that did not play smoothly with Reelhouse Engine and uses standard playback for them. Reset to try them with the engine again. The row shows how many files are remembered, and appears only while Reelhouse Engine is on. <span class="fine">This Apple TV only. Not on the Apple TV HD.</span></dd></div>
 </dl>
@@ -393,8 +389,8 @@
 <div><dt>Video Quality</dt><dd>Auto picks the best quality your connection can stream without buffering. Maximum always plays the original file. You can also choose a fixed cap, from 20 Mbps 1080p down to 2 Mbps 720p. <span class="fine">Default: Auto on a new install; older installs keep Maximum. This Apple TV only.</span></dd></div>
 <div><dt>Connection Speed</dt><dd>Shows your measured connection speed. Select it to test again. Auto quality uses this measurement.</dd></div>
 <div><dt>Buffer</dt><dd>Chooses Automatic or Large buffering. Automatic buffers further ahead on its own when your connection is slow. Large always buffers about a minute ahead. <span class="fine">Default: Automatic. This Apple TV only.</span></dd></div>
-<div><dt>HDR Format</dt><dd>Chooses how titles with Dolby Vision play. <strong>Dolby Vision</strong> plays it when a title has it. <strong>HDR10+</strong> plays HDR10+ instead when a title has both; choose it only if your TV supports HDR10+. <strong>Dolby Vision Off</strong> plays the HDR10 or HDR10+ version. Shown while Reelhouse Engine and New Player Controls are on. <span class="fine">Default: Dolby Vision. This Apple TV only.</span></dd></div>
-<div><dt>Dolby Vision</dt><dd>Takes the place of HDR Format while Reelhouse Engine or New Player Controls is off, and on the Apple TV HD. Turn it off to play the HDR10 version of Dolby Vision titles. <span class="fine">Default: on. This Apple TV only.</span></dd></div>
+<div><dt>HDR Format</dt><dd>Chooses how titles with Dolby Vision play. <strong>Dolby Vision</strong> plays it when a title has it. <strong>HDR10+</strong> plays HDR10+ instead when a title has both; choose it only if your TV supports HDR10+. <strong>Dolby Vision Off</strong> plays the HDR10 or HDR10+ version. Shown while Reelhouse Engine is on. <span class="fine">Default: Dolby Vision. This Apple TV only.</span></dd></div>
+<div><dt>Dolby Vision</dt><dd>Takes the place of HDR Format while Reelhouse Engine is off, and on the Apple TV HD. Turn it off to play the HDR10 version of Dolby Vision titles. <span class="fine">Default: on. This Apple TV only.</span></dd></div>
 <div><dt>Audio Language</dt><dd>Plays this language automatically when a title has several audio tracks. Commentary tracks are never picked for you. Choose from the same ten languages as Trailer Language. <span class="fine">Default: English. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Audio Sync</dt><dd>Corrects lip sync. It shows the current offset and opens the Audio Sync page. See <a href="#troubleshooting">Troubleshooting</a>. <span class="fine">Default: 0 ms. This Apple TV only.</span></dd></div>
 <div><dt>Volume Levelling</dt><dd>Evens out loud and quiet episodes by turning louder ones down. See <a href="#player">Player controls</a>. <span class="fine">Default: off. Syncs to your other Apple TVs.</span></dd></div>
@@ -411,9 +407,8 @@
       <h3 id="settings-beta">Beta Features</h3>
 <p>Features that are still being finished. Try them early, because they may change before they become part of Reelhouse.</p>
 <dl class="setting">
-<div><dt>New Player Controls (beta)</dt><dd>Reelhouse's own playback controls. Turn it off to use the Apple system player. A change takes effect the next time something starts playing. See <a href="#player">Player controls</a>. <span class="fine">Default: on. This Apple TV only.</span></dd></div>
-<div><dt>Reelhouse Engine (beta)</dt><dd>Plays video with Reelhouse's own player, including some formats your server would otherwise convert, and waits for your projector or TV to finish changing modes. Needs New Player Controls. A change takes effect the next time something starts playing. See <a href="#display-wait">Wait for your projector or TV</a>. <span class="fine">Default: on. This Apple TV only. Not on the Apple TV HD.</span></dd></div>
-<div><dt>Multi Room Playback (beta)</dt><dd>Plays the same thing in another room. Turn it on for each Apple TV. While one is playing, the others show a <strong>Playing in Other Rooms</strong> row on Home. Pick a title there to join at the same spot and stay in step, including pauses and skips. Needs New Player Controls and the same Plex user on each Apple TV. Part of Reelhouse Pro, and unlocked during the TestFlight beta. See <a href="/privacy#multi-room">Privacy</a>. <span class="fine">Default: off. This Apple TV only.</span></dd></div>
+<div><dt>Reelhouse Engine (beta)</dt><dd>Plays video with Reelhouse's own player, including some formats your server would otherwise convert, and waits for your projector or TV to finish changing modes. A change takes effect the next time something starts playing. See <a href="#display-wait">Wait for your projector or TV</a>. <span class="fine">Default: on. This Apple TV only. Not on the Apple TV HD.</span></dd></div>
+<div><dt>Multi Room Playback (beta)</dt><dd>Plays the same thing in another room. Turn it on for each Apple TV. While one is playing, the others show a <strong>Playing in Other Rooms</strong> row on Home. Pick a title there to join at the same spot and stay in step, including pauses and skips. Needs the same Plex user on each Apple TV. Part of Reelhouse Pro, and unlocked during the TestFlight beta. See <a href="/privacy#multi-room">Privacy</a>. <span class="fine">Default: off. This Apple TV only.</span></dd></div>
 <div><dt>Room Name</dt><dd>Names this Apple TV for your other rooms, such as Living Room or Bedroom. It appears once Multi Room Playback is on. <span class="fine">This Apple TV only.</span></dd></div>
 </dl>
       <h3 id="settings-accounts">Accounts</h3>
@@ -461,7 +456,7 @@
 <details><summary>Voices don't match lips.</summary><p>Use <strong>Settings › Video &amp; Audio › Audio Sync</strong>: <strong>Calibrate…</strong>, or nudge <strong>Earlier</strong> or <strong>Later</strong>. Audio Sync does not apply to MP4, MOV and M4V files that play directly without Reelhouse Engine.</p><p>Over AirPlay speakers such as HomePod, sound can be slightly late with Reelhouse Engine on. Turn the engine off in <strong>Settings › Beta Features</strong>, or nudge <strong>Earlier</strong>.</p><p>Change it under <a href="#settings-video-audio">Video &amp; Audio</a>.</p></details>
 <details><summary>It says the video's file is missing.</summary><p>A missing file shows “This video's file is missing — Plex still lists it, but the file is no longer on the server.” with a <strong>Close</strong> button. If every copy of a title's file is missing, you get this message right away instead of a long spinner. Old deleted copies left in Plex after a Sonarr or Radarr upgrade are skipped, because Reelhouse checks which copies still exist.</p></details>
 <details><summary>I want the other copy, 4K or HD.</summary><p>On a show, press and hold <strong>Play</strong> and choose Play in 4K or Play in HD. For a movie, turn <strong>Prefer 4K When Available</strong> on or off.</p><p>Change it under <a href="#settings-playback">Playback</a>.</p></details>
-<details><summary>Subtitles are missing.</summary><p>Open the <strong>… More</strong> menu on the title's page and choose <strong>Find Subtitles…</strong>. With New Player Controls on (the default), open <strong>Audio &amp; Subtitles</strong> and check the list.</p><p>New Player Controls is under <a href="#settings-beta">Beta Features</a>.</p></details>
+<details><summary>Subtitles are missing.</summary><p>Open the <strong>… More</strong> menu on the title's page and choose <strong>Find Subtitles…</strong>. While it plays, open <strong>Audio &amp; Subtitles</strong> and check the list.</p></details>
 <details><summary>Subtitles are out of step.</summary><p>Use the Sync tab's <strong>Subtitles</strong> row. See <a href="#player">Player controls</a>.</p></details>
 <details><summary>Volume jumps between episodes.</summary><p>Turn on <strong>Volume Levelling</strong> in <strong>Settings › Video &amp; Audio</strong>, under Sound.</p><p>Change it under <a href="#settings-video-audio">Video &amp; Audio</a>.</p></details>
 <details><summary>I need to report a problem.</summary><p><strong>Send Feedback…</strong> in <strong>Settings › About &amp; Feedback</strong> sends your note and playback logs, which include recently played titles and your Plex username. With <strong>Share Playback Diagnostics</strong> on (the default), Reelhouse also sends technical details automatically when buffering or playback goes wrong. These automatic reports never include titles or account names and are deleted within 90 days. Quote your <strong>Diagnostics ID</strong> when you report a playback problem.</p><p>See <a href="#settings-about">About &amp; Feedback</a>, <a href="/privacy#feedback">Privacy: feedback</a> and <a href="/privacy#diagnostics">Privacy: diagnostics</a>.</p></details>
