@@ -1,0 +1,195 @@
+# LibASS.xcframework (styled ASS subtitles)
+
+libass with FreeType, HarfBuzz and FriBidi, plus the C shim in `shim/`, built as ONE dynamic framework per slice
+(install name `@rpath/LibASS.framework/LibASS`). tvOS only; the macOS slice is for the core tests. There is no iOS slice.
+
+Parts with terms of their own, and the Unicode data tables, are in `LICENSE-third-party.txt` and `NOTICE`.
+
+| Library | Version | Licence | Source |
+| --- | --- | --- | --- |
+| libass | **0.17.5** | ISC (`LICENSE-libass.txt`) | https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz |
+| FreeType | **2.15.0** | FreeType License (`LICENSE-FreeType.txt`) | https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz |
+| HarfBuzz | **15.2.0** | Old MIT (`LICENSE-HarfBuzz.txt`) | https://github.com/harfbuzz/harfbuzz/releases/download/15.2.0/harfbuzz-15.2.0.tar.xz |
+| FriBidi | **1.0.18** | LGPL-2.1-or-later (`LICENSE.LGPL-2.1`) | https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz |
+
+SHA-256 (the script checks each before unpacking and fails on a mismatch):
+
+```
+libass-0.17.5.tar.xz     2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc
+freetype-2.15.0.tar.xz   93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5
+harfbuzz-15.2.0.tar.xz   e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb
+fribidi-1.0.18.tar.xz    1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f
+```
+
+What was verified (2026-12-23): libass, HarfBuzz and FriBidi match the digests GitHub publishes for the release
+assets. FreeType matches the checksum Homebrew pins for freetype 2.15.0; its signature was not checked.
+
+## Options
+
+Each library is a static meson cross build (`--wrap-mode=nofallback --default-library=static --buildtype=release
+-Db_ndebug=true`) from the slice's clang (`-target`/`-isysroot`, `system = darwin`, `cpu_family = aarch64`):
+
+- freetype: `-Dbrotli=disabled -Dbzip2=disabled -Dharfbuzz=disabled -Dpng=disabled -Dzlib=disabled -Dmmap=enabled -Dhvf=enabled`
+- fribidi: `-Ddocs=false -Dbin=false -Dtests=false -Ddeprecated=false`
+- harfbuzz: `-Dauto_features=disabled -Draster=disabled -Dvector=disabled -Dgpu=disabled -Dsubset=disabled -Dtests=disabled -Dutilities=disabled`
+- libass: `-Dauto_features=disabled -Dcoretext=enabled -Dasm=enabled` (fonts come from CoreText; no fontconfig)
+
+### Trimmed FreeType modules
+
+Attached fonts are untrusted, so the script deletes these lines from FreeType's `modules.cfg` before building:
+`type1 cid pfr type42 winfonts pcf bdf` (old formats), `autofit`, `raster svg sdf`, `cache gzip lzw bzip2`.
+Left: `truetype cff hvf sfnt pshinter smooth psaux psnames`.
+
+### Removed FreeType options
+
+The script also deletes these defines from `include/freetype/config/ftoption.h`:
+
+| Define | What it compiled in |
+| --- | --- |
+| `FT_CONFIG_OPTION_MAC_FONTS` | the Mac resource-fork parser, which `FT_Open_Face` tried on any file no other driver took |
+| `FT_CONFIG_OPTION_INCREMENTAL` | glyph loading for PostScript interpreters |
+| `FT_CONFIG_OPTION_ENVIRONMENT_PROPERTIES` | driver settings read from an environment variable |
+| `FT_CONFIG_OPTION_SVG` | OpenType SVG glyphs (no SVG renderer is built) |
+| `TT_CONFIG_OPTION_COLOR_LAYERS` | COLR/CPAL colour glyphs (libass draws outlines only) |
+| `TT_CONFIG_OPTION_BDF` | the embedded `BDF ` table |
+
+Kept on purpose: embedded bitmaps (libass's shaper loads glyphs with `FT_LOAD_DEFAULT`), the TrueType bytecode
+interpreter (some CJK fonts need it), PostScript and SFNT names (libass matches fonts by them).
+
+The script fails if `FT_Raccess`, `IsMacResource` or `load_mac_face` symbols are in a framework.
+
+### The memory budget
+
+One line of `{\fscx100000\fscy100000}AB` makes libass ask for more than 10 GB, and a small font can make FreeType or
+HarfBuzz do the same. So all four libraries' allocations are counted, for all contexts together
+(`shim/LibASSBudget.c`): libass, FreeType and FriBidi against **256 MB** (`rs_set_memory_budget`), HarfBuzz against
+**64 MB** of its own on top. `rs_memory_used` is the sum. When a context asks for more, that whole context is given up:
+
+- **libass** does not check every allocation (failing them one by one gave heap overflows and crashes), so its
+  allocators never return NULL. They `longjmp` out to the `rs_*` call running on this thread.
+- **FreeType, HarfBuzz and FriBidi** do check. They get NULL and the context is marked failed; the next libass
+  allocation, or the end of the `rs_*` call, gives it up. Their allocators never jump: FreeType's can run inside a
+  callback of the system's libhvf.
+- That `rs_*` call closes the context's FreeType library, frees every block on the context's list and returns failure
+  (`rs_render`: -1). Every later call on the context does nothing and returns failure, `rs_failed` is 1, and `rs_close`
+  works. Other contexts are only affected through the shared totals. No picture is ever drawn with a line left out.
+
+How the libraries are hooked up:
+
+- `patches/libass-budget.patch`, applied to the unpacked libass source: `-fwrapv` (signed overflow from hostile
+  numbers is defined); `libass/ass_budget.h`, force-included, which renames `malloc`, `calloc`, `realloc`, `free`,
+  `strdup` and `strndup`; FreeType set up with our `FT_Memory`; and one fix, a double free in `get_reference_table` when
+  HarfBuzz has no memory for a blob.
+- HarfBuzz and FriBidi are unpatched: `-Dhb_malloc_impl=...` (also calloc, realloc, free) and `-Dfribidi_malloc=...`,
+  `-Dfribidi_free=...`. FreeType is unpatched too.
+
+HarfBuzz keeps some objects for the whole process. They can't be told from a context's own blocks, so none of its blocks
+are freed when a context is given up. And if there is no memory when one is first made, HarfBuzz keeps an empty one for
+good: later contexts would then draw some marks in the wrong place without reporting anything. So `rs_open` makes all
+that libass can reach once, outside any budget (`warm_harfbuzz`):
+
+- the default Unicode functions, the default language, the shaper list and the default font functions;
+- what HarfBuzz uses to find a glyph's size by drawing it, when FreeType refuses the glyph and a combining mark has to be
+  placed on it: the draw-extents and paint-extents functions, and for fonts with COLR or VARC tables the paint-extents
+  draw, paint-bounded and transforming-pen functions. A tiny built-in font reaches these.
+
+Not reached: the outline recording pen (synthetic bold or slant, which libass does itself), the C locale, and the lists
+of face loaders and font functions. A language tag that can't be stored is simply not stored. After a HarfBuzz update,
+list its process-wide objects again, the writable data: `nm -m libharfbuzz.a | c++filt | grep -E '\(__DATA,__(bss|data|common)\)'`.
+
+**That leak can reach 64 MB, until the app quits.** Usually it is about 50 KB a failed context; the worst input we have
+(`expand50`) leaves 41 MB the first time and about 63 MB after four. HarfBuzz's share is separate so that this never
+takes room from later pictures: our heaviest scene, 192 MB at 4K, still draws every frame after that. But every context
+needs a little of the share, 30 to 80 KB. Once less is left, every styled file reports failure until the app restarts
+(never a crash or a missing line). Playing our damaged files over and over got there after 185 plays.
+
+What a jump can skip, from reading libass's CoreText, font and file code:
+
+| Held across a libass allocation | After a give-up |
+| --- | --- |
+| `match_fonts`: the name (CFString), 3 font descriptors, their CFArray, the collection, the array of matches | leaked |
+| `get_font_file`, `get_name`, `get_fallback`: one CFString | leaked |
+| the CFCharacterSet of each system font found so far, and of the one being added | leaked (one reference each) |
+| FreeType faces: mapped system font files, libhvf's data | closed with the FreeType library |
+| iconv (`convert_unicode_to_mb`), files (`ass_read_file`) | nothing: no allocation while open, or never called |
+| locks | none: libass has none, and HarfBuzz locks only around its user-data lists, which libass doesn't use |
+
+libass code also runs under HarfBuzz's font callbacks, so a jump can cross HarfBuzz's frames. It builds without
+exceptions, holds no lock there, and publishes process-wide objects only when complete.
+
+Not counted: what CoreText and libhvf allocate themselves, the shim's own few hundred bytes a context, and FreeType's
+fallback for a system font file that can't be mapped.
+
+The shim also clips every image to the frame in 64-bit arithmetic, and draws nothing for a frame side outside
+1...8192.
+
+HarfBuzz's `solve_itp` (`src/hb-algs.hh`) is adapted from kurbo (MIT or Apache-2.0, Copyright (c) 2018 Raph Levien) and
+has no notice of its own. It serves only `hb_shape_justify`, which is never compiled: it sits inside
+`#ifdef HB_EXPERIMENTAL_API` in `src/hb-shape.cc`, which meson sets only with `experimental_api`, and the script doesn't
+pass that. So the notices don't name kurbo. After a HarfBuzz update check that `nm LibASS | grep -E 'justify|solve_itp'` still
+prints nothing for each slice; if it does print, add kurbo's MIT notice to `LICENSE-third-party.txt` and `NOTICE`.
+
+## Link
+
+`shim.o`, `budget.o` and the four static libraries, `-dead_strip`, with `-framework CoreText -framework CoreFoundation
+-framework CoreGraphics -lhvf -liconv -lm`. An exported-symbols list (`_rs_*`) keeps everything but the shim
+private; the script fails if anything else is exported (`nm -gU`).
+
+## Slices (all arm64)
+
+| Slice | Target | Binary |
+| --- | --- | --- |
+| tvos-arm64 | arm64-apple-tvos26.0 | 1,975,648 bytes |
+| tvos-arm64-simulator | arm64-apple-tvos26.0-simulator | 1,998,384 bytes |
+| macos-arm64 | arm64-apple-macos14.0 | 1,998,848 bytes |
+
+## Rebuilding
+
+`./scripts/build-libass.sh` from the repo root (about 50 s). Needs Homebrew `meson`, `ninja` and `pkg-config`.
+Scratch (tarballs, sources, per-slice builds, `build.log`) is `~/Library/Caches/reelhouse-libass`; a tarball
+already there is used instead of downloading.
+
+The shim is compiled into the framework, so changing it means rebuilding.
+
+## Hostile input run
+
+From the repo root:
+
+    ./scripts/ass-hostile-test.sh [SEED [SECONDS]]   # default seed 1, 60 s; about 2.5 minutes with the two builds
+    ./scripts/ass-hostile-test.sh --faults           # about 2 minutes, plus building
+    ./scripts/ass-hostile-test.sh --inputs           # about a minute, nearly all building
+
+Damaged fonts and scripts go through every shim entry point that takes untrusted input, 4 processes at a time
+(`HOSTILE_JOBS`, and `JOBS` for the compiler, lower that). The libraries are built from the same patched and trimmed
+sources (`build-libass.sh sanitize DIR` and `plain DIR`, scratch `~/Library/Caches/reelhouse-libass-hostile`).
+
+1. With Address and Undefined Behaviour Sanitizer: the fixed inputs of `scripts/ass-reference/make-hostile-inputs.py`,
+   then random cases. Some of those have a small budget, or one that runs out at a certain allocation.
+2. The same as shipped, with no case over **600 MB** (`MallocLargeCache=0`: macOS otherwise keeps freed large blocks in
+   the footprint across cases).
+
+Exit 0 means: no crash, no AddressSanitizer report, no UndefinedBehaviorSanitizer report from our code, no case over
+the memory cap; every context either drew or reported that it failed (a fixed input that draws must draw the same
+without a budget); an ordinary line draws as ever or reports failure as HarfBuzz's share runs out; after `rs_close`
+nothing is counted but HarfBuzz's remainder; and after each failed context a new one in the same process draws an
+ordinary line exactly as before. Listed but not failing: UBSan reports from the libraries (float-to-int conversions of
+huge values in libass; ARM saturates them) and cases over 8 s (the app treats a draw over 5 s as failed).
+
+- `--faults` lets the budget run out at the 1st, 2nd, 3rd ... allocation of each of the four libraries, in 16 fixed
+  scenes. The six large ones, and the one with system fonts, are sampled (`HOSTILE_SAMPLES=N`, default 24 points per
+  library). In three scenes each HarfBuzz allocation also fails in a new process, where a later context must then draw
+  the scene as ever; one has glyphs FreeType refuses, with combining marks. Run it after changing the patch, the budget or a library's version.
+- `SEED --cases N` runs a fixed set; `SEED --case K` replays one, and `HOSTILE_DUMP=dir` keeps its inputs.
+  `HOSTILE_REUSE=1` skips the rebuild.
+- `HOSTILE_ASM=disabled` builds libass without assembly, which the sanitizers can't see into.
+- The seed fonts are our test font with TrueType or CFF outlines plus small GSUB, GPOS and kern tables.
+
+## Shim notes
+
+- One `rs_ctx` belongs to one thread at a time. libass's log messages are dropped: they can carry font names and text.
+- `rs_blend` clips every bitmap to its region, so a buffer of the region's size is never written outside.
+- After a load, a colour transform change or a cache clear, the next `rs_render` reports `change = 2`.
+- `rs_clear_caches` replaces the renderer. libass has no call that empties its caches: lower limits only act at
+  the next render, and the font and metrics caches have no limit. Measured on macOS with 400 drawn events:
+  68.8 MB in use before, 3.7 MB after (changing the line position and back, which also flushes, left 7.7 MB). If
+  memory runs out while the new renderer is made, the context is failed.

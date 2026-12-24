@@ -1,6 +1,9 @@
 # Libav.xcframework (B54)
 
-Decoders-only, LGPL-only FFmpeg (TrueHD/MLP + DTS) plus the C shim in `shim/`, built as ONE
+LGPL-only FFmpeg (TrueHD/MLP, DTS and MP2 audio decoders; MPEG-4 Part 2, MPEG-1/2, MS-MPEG4v3, VP9, H.264 (interlaced files) and HEVC (12-bit files) video
+decoders; AV1 through the `libdav1d` wrapper around a private static dav1d build; the AVI, MOV/MP4, MPEG-TS and
+MPEG-PS demuxers; the mpeg4video, mpegvideo, mpegaudio, ac3, h264, hevc, aac, vp9 and av1 parsers; libavfilter with only the `bwdif`, `buffer` and
+`buffersink` filters, for the Engine's deinterlacing) plus the C shim in `shim/`, built as ONE
 dynamic framework per slice (install name `@rpath/Libav.framework/Libav`).
 
 - FFmpeg version: **7.1.2** (https://ffmpeg.org/releases/ffmpeg-7.1.2.tar.xz)
@@ -8,6 +11,11 @@ dynamic framework per slice (install name `@rpath/Libav.framework/Libav`).
   (gpg-verified 2026-10-01: `ffmpeg-7.1.2.tar.xz.asc` is a good signature from "FFmpeg release
   signing key <ffmpeg-devel@ffmpeg.org>", key `FCF986EA15E6E293A5644F10B4322F04D67658D8`, imported
   from https://ffmpeg.org/ffmpeg-devel.asc.)
+- dav1d version: **1.5.5** (https://downloads.videolan.org/pub/videolan/dav1d/1.5.5/dav1d-1.5.5.tar.xz),
+  BSD 2-Clause (`COPYING` in the tarball; reproduced in the repo's `NOTICE`).
+  SHA-256 `ca96b1d0ba3f01f55de7231d775892b64994ba061aaeeaaa4f662a390b3abf9e` (matches VideoLAN's
+  published `.sha256`). The script verifies it before unpacking and fails on a mismatch; it uses the
+  cached tarball in the work dir and only curls VideoLAN if that is absent.
 - Licence: LGPL-2.1-or-later (`LICENSE.LGPL-2.1`). `--disable-gpl --disable-nonfree`.
 
 ## Configure flags (`CONFIGURE_FLAGS` in `scripts/build-libav.sh`)
@@ -15,10 +23,29 @@ dynamic framework per slice (install name `@rpath/Libav.framework/Libav`).
 ```
 --disable-everything --disable-gpl --disable-nonfree --disable-autodetect
 --disable-programs --disable-doc --disable-network
---disable-avformat --disable-avdevice --disable-avfilter --disable-swresample --disable-swscale
+--disable-avdevice --enable-avfilter --enable-filter=bwdif,buffer,buffersink --disable-swresample --disable-swscale
 --disable-shared --enable-static --enable-pic
---enable-decoder=truehd,mlp,dca
+--enable-pthreads --enable-avformat --enable-demuxer=avi,mov,mpegts,mpegps,mpegvideo
+--enable-parser=mpeg4video,mpegvideo,mpegaudio,ac3,h264,hevc,aac,vp9,av1
+--enable-decoder=truehd,mlp,dca,mp2,mp2float,mpeg1video,aac,aac_latm,mpeg4,mpeg2video,msmpeg4v3,vp9,h264,hevc,libdav1d,pcm_s16le,pcm_s16be,pcm_s24le,pcm_s24be,pcm_s32le,pcm_s32be,pcm_u8,pcm_f32le,pcm_f32be,pcm_f64le,pcm_bluray,pcm_dvd,pcm_alaw,pcm_mulaw,adpcm_ima_wav,adpcm_ms,adpcm_ima_qt,vorbis,wmav1,wmav2,pgssub,dvdsub
+--enable-libdav1d --pkg-config-flags=--static
 ```
+`LIBAV_VIDEO_DECODERS` defaults to `mpeg4,mpeg2video,msmpeg4v3,vp9,h264,hevc` (no VC-1; `h264` is the software decoder for interlaced files, `hevc` for 12-bit 4:2:0 files; the `hevc` parser was already built); the `vp9` parser is added
+only when `vp9` is in that list. `LIBAV_DAV1D` (default `1`) adds the dav1d build, `--enable-libdav1d
+--pkg-config-flags=--static`, the `libdav1d` decoder, the `av1` parser and `libdav1d.a` on the link line.
+`LIBAV_DAV1D=0 LIBAV_VIDEO_DECODERS=mpeg4,mpeg2video,msmpeg4v3 ./scripts/build-libav.sh` builds the
+previous framework. The link line is `libavfilter.a libavformat.a libavcodec.a libavutil.a libdav1d.a -lm`; no
+`-lz/-lbz2/-liconv` were needed. FFmpeg's configure selects `vp9_superframe_split_bsf` (the VP9
+decoder's superframe splitter) on its own.
+
+### dav1d (per slice, before FFmpeg's configure)
+
+Meson cross build from the slice's clang (`-target`/`-isysroot`, `system = darwin`,
+`cpu_family = aarch64`), static: `--default-library=static --buildtype=release -Denable_tools=false
+-Denable_tests=false -Denable_asm=true --prefix=<slice>/dav1d`, then `ninja install`. FFmpeg finds it
+through `PKG_CONFIG_LIBDIR=<slice>/dav1d/lib/pkgconfig`. Needs Homebrew `meson`, `ninja`, `pkg-config`
+(the script puts `/opt/homebrew/bin` on `PATH`). arm64 NEON assembly is built for both dav1d (asm on) and
+FFmpeg's VP9 decoder (`vp9dsp_init_*_aarch64`, `vp9itxfm_*_neon`).
 Per slice: `--enable-cross-compile --target-os=darwin --arch=aarch64 --cc --sysroot` with
 `-target`/`-isysroot` extra cflags/ldflags. No extra flags were needed beyond the above.
 
@@ -26,11 +53,34 @@ Per slice: `--enable-cross-compile --target-os=darwin --arch=aarch64 --cc --sysr
 
 | Slice | Target | Size |
 | --- | --- | --- |
-| tvos-arm64 | arm64-apple-tvos26.0 | 1.4M |
-| tvos-arm64-simulator | arm64-apple-tvos26.0-simulator | 1.4M |
-| ios-arm64 | arm64-apple-ios26.0 | 1.4M |
-| ios-arm64-simulator | arm64-apple-ios26.0-simulator | 1.4M |
-| macos-arm64 | arm64-apple-macos14.0 | 1.4M |
+| tvos-arm64 | arm64-apple-tvos26.0 | 6.05 MiB (was 4.95 MiB; binary 5,181,944 -> 6,328,664 bytes) |
+| tvos-arm64-simulator | arm64-apple-tvos26.0-simulator | 6.14 MiB (was 5.04 MiB; binary 5,275,000 -> 6,430,824 bytes) |
+| ios-arm64 | arm64-apple-ios26.0 | 6.04 MiB (was 4.95 MiB; binary 5,181,208 -> 6,327,888 bytes) |
+| ios-arm64-simulator | arm64-apple-ios26.0-simulator | 6.14 MiB (was 5.04 MiB; binary 5,274,264 -> 6,430,040 bytes) |
+| macos-arm64 | arm64-apple-macos14.0 | 6.14 MiB (was 5.04 MiB; binary 5,272,856 -> 6,428,552 bytes) |
+
+Sizes are the whole `Libav.framework` (binary, headers, Info.plist) in MiB, after and before the `h264` decoder was
+added (interlaced H.264, 2026-12-12). The table's earlier 4.1M/4.2M values predated several decoder additions.
+
+PCM + ADPCM decoders (2026-12-13): the 17 decoders `pcm_s16le pcm_s16be pcm_s24le pcm_s24be pcm_s32le pcm_s32be pcm_u8 pcm_f32le pcm_f32be pcm_f64le pcm_bluray pcm_dvd pcm_alaw pcm_mulaw adpcm_ima_wav adpcm_ms adpcm_ima_qt` (all LGPL; `--disable-gpl` unchanged). Binary bytes before -> after: tvos 6328664 -> 6350432, tvos-sim 6430824 -> 6469336, ios 6327888 -> 6349648, ios-sim 6430040 -> 6468520, macos 6428552 -> 6467016. `nm -gU` shows only `_ls_*` on every slice; the framework reports `LGPL version 2.1 or later`.
+
+Vorbis + WMA decoders (2026-12-13): `vorbis wmav1 wmav2` (all LGPL; `--disable-gpl` unchanged). Binary bytes before -> after: tvos 6350432 -> 6457384, tvos-sim 6469336 -> 6593704, ios 6349648 -> 6456576, ios-sim 6468520 -> 6592904, macos 6467016 -> 6591320. `nm -gU` shows only `_ls_*` on every slice; the framework reports `LGPL version 2.1 or later`.
+
+10-bit 4:4:4 + 10-bit bwdif (shim only, 2026-12-13): binary sizes unchanged to the byte per slice (tvos 6328664, tvos-sim 6430824, ios 6327888, ios-sim 6430040, macos 6428552; section padding absorbs the few added instructions).
+
+bwdif drain before an unfilterable frame (shim only, 2026-12-13): rebuilt; binary sizes again unchanged to the byte per slice (same five figures). `--disable-gpl`, `FFMPEG_LICENSE "LGPL version 2.1 or later"` and `nm -gU` showing only `_ls_*` re-checked.
+
+Libav binary sizes (bytes), before and after libavfilter (bwdif deinterlacing): tvos 4163392 to 4306648,
+tvos-sim 4231224 to 4375784, ios 4162840 to 4306056, ios-sim 4230680 to 4375192,
+macos 4229640 to 4374056 (about +140 KB per slice).
+
+Libav binary sizes (bytes), before and after dav1d + VP9 (an earlier change): tvos 2203816 to 4163392,
+tvos-sim 2256072 to 4231224, ios 2203336 to 4162840, ios-sim 2255592 to 4230680,
+macos 2254696 to 4229640 (each slice's `Libav.framework` is now about 4.0-4.1M on disk).
+
+Earlier history, binary sizes (bytes), before (audio-only) to after (video + AVI): tvos 1415552 to 2203816,
+tvos-sim 1444504 to 2256072, ios 1415224 to 2203336, ios-sim 1444184 to 2255592,
+macos 1443592 to 2254696 (after the reader shim).
 
 ## Rebuilding
 
@@ -60,3 +110,141 @@ exception to the shift was needed.
   symbols pulled in by `-all_load`. Verified with `nm -gU` on the tvos-arm64 and macos-arm64
   slices: only `_ls_close/_ls_decode/_ls_open/_ls_reset/_ls_version`.
 - The source tarball is unchanged (same SHA-256 and gpg verification as above).
+
+### Video shim and exported-symbol check
+
+`ls_video_*` (open/send/receive/flush/close/available) decodes planar 4:2:0 video; packets are
+copied into padded `av_new_packet` buffers and the decoder runs with frame + slice threading.
+`nm -gU` on the tvos-arm64 slice lists only: `_ls_close _ls_decode _ls_open _ls_reset
+_ls_version _ls_video_available _ls_video_close _ls_video_flush _ls_video_open
+_ls_video_receive _ls_video_send`.
+
+### Container reader shim
+
+`ls_reader_*` (open/stream_count/stream/next/seek/close) reads AVI packets through a custom
+`AVIOContext` whose read and seek callbacks call the caller's `ls_read_fn(opaque, offset, buf, size)`
+(`AVSEEK_SIZE` answers from `total_size`). `ls_reader_open` checks the `RIFF....AVI ` signature
+itself (`LS_ERR_UNRECOGNISED`), then forces the `avi` demuxer. A failed read callback sets a sticky
+flag, reported as `LS_ERR_IO` by the next `ls_reader_next`/`ls_reader_seek` (the AVI demuxer
+swallows a failed read of the trailing index at open, so the flag is not cleared). Other
+failures are `LS_ERR_MALFORMED`. `av_log_set_level(AV_LOG_QUIET)` is set once per process (a `pthread_once` run by
+`ls_open`, `ls_video_open` and `ls_reader_open`, so before any decoder thread exists).
+`ls_reader_seek` retries without `AVSEEK_FLAG_BACKWARD` when the target precedes the first keyframe.
+`nm -gU` on every slice lists only: `_ls_close _ls_decode _ls_open _ls_reader_close
+_ls_reader_next _ls_reader_open _ls_reader_seek _ls_reader_stream _ls_reader_stream_count
+_ls_reset _ls_version _ls_video_available _ls_video_close _ls_video_flush _ls_video_open
+_ls_video_receive _ls_video_send`.
+
+### AV1, VP9, 10-bit and HDR metadata
+
+`LS_VCODEC_AV1 = 4` selects the decoder by name (`libdav1d`; FFmpeg's native `av1` decoder is
+hardware-only and is not built); `LS_VCODEC_VP9 = 5` uses FFmpeg's native decoder. The AV1 film-grain
+export flag is not set, so dav1d applies grain itself. `ls_video_receive` accepts `yuv420p`, `yuvj420p`
+and `yuv420p10le` (`bit_depth` 8 or 10; 10-bit planes are 16-bit little-endian samples in the low 10
+bits, `linesize` in bytes); `yuv444p10le` too (`chroma_444 = 1`, U and V full size); everything else, including 4:2:2, 8-bit 4:4:4 and 12-bit, is `LS_ERR_FORMAT`.
+`ls_frame` also carries the frame's mastering-display and content-light-level side data
+(`has_mastering`, `display_primaries[R,G,B][x,y]`, `white_point`, `max/min_luminance`, `has_light_level`,
+`max_cll`, `max_fall`) in HDR10 SEI units (0.00002 chromaticity, 0.0001 cd/m2); the primaries are in
+red, green, blue order, not the SEI's green, blue, red. `has_mastering` needs both primaries and
+luminance. Note AV1 stores min luminance as 18.14 fixed point, so a stream encoded with 0.0001 reads
+back as 1 (2/16384 = 0.000122, rounded). A raw Matroska `av1C` CodecPrivate is accepted as extradata
+unchanged (tested in `av1OpensFromAv1CExtradata`); no shim workaround was needed.
+`nm -gU` on every slice (the build script now fails if anything but `_ls_*` is exported) lists exactly:
+`_ls_close _ls_decode _ls_open _ls_reader_close _ls_reader_next _ls_reader_open _ls_reader_seek
+_ls_reader_stream _ls_reader_stream_count _ls_reset _ls_version _ls_video_available _ls_video_close
+_ls_video_flush _ls_video_open _ls_video_receive _ls_video_send`.
+
+### Deinterlacing (bwdif)
+
+`ls_video_deinterlace_available()` is 1 when the build has `bwdif`, `buffer` and `buffersink`;
+`ls_video_set_deinterlace(v, on)` (before the first send) turns it on for one decoder. With it on, frames
+pass straight through (`deinterlaced = 0`, no graph, no copy) until the first frame flagged
+`AV_FRAME_FLAG_INTERLACED`; from then on every 4:2:0 frame (`yuv420p` / `yuvj420p` / `yuv420p10le`) goes through
+`buffer` (frame size, format, sample aspect, `time_base = 1/1`) -> `bwdif=mode=send_field:parity=auto:deint=interlaced`
+-> `buffersink`, with `nb_threads` equal to the decoder's thread count. The graph is configured with no
+auto-inserted conversion (swscale is off, so a graph that needed one fails: `LS_ERR_DECODE`), and is rebuilt
+when width, height, pixel format or sample aspect changes: the old graph is sent end-of-stream and drained first
+(its pictures come out before any from the new graph), the changing frame being held meanwhile. Interlaced
+frames in any other format (4:4:4) pass straight through with `interlaced = 1`, `deinterlaced = 0`.
+send_field gives two pictures per coded frame: `pts` is the filter's pts divided by 2 (the filter halves
+the time base; floor division, so the caller's unit must make half a coded frame step at least 1: the engine
+sends nanoseconds), `LS_NOPTS` stays `LS_NOPTS`, `duration` is 0, `interlaced = 0`, `deinterlaced = 1`; colour
+tags, range, aspect and key flag come from the picture, the mastering / light-level fields are 0.
+`ls_video_receive` pulls from the sink first, then decodes one frame and pushes it; at decoder end it sends
+end-of-stream to the graph once, drains the sink, then returns `LS_EOF`. `ls_video_flush` frees the graph
+(bwdif has no flush) and keeps the "seen interlaced" state. `nm -gU` on every slice lists exactly the
+previous export list plus `_ls_video_deinterlace_available _ls_video_set_deinterlace`; the build script
+still fails if anything but `_ls_*` is exported (checked by `frameworkExportsOnlyShimSymbols`).
+bwdif output from FFmpeg 7.1.2 here is bit-identical to FFmpeg 9.0.2's on the interlaced fixtures
+(`video-mpeg2-interlaced-{tff,bff}.bwdif.framemd5`).
+
+### Containers: MOV/MP4, MPEG-TS, MPEG-PS (Engine containers plan, Task 1)
+
+FFmpeg 7.1.2 (unchanged tarball), shim API revised: `ls_reader_open(opaque, read, total_size, container, &err)`
+takes `LS_CONTAINER_AVI/MOV/MPEGTS/MPEGPS` (1..4). The shim checks the leading bytes per kind before forcing the
+matching demuxer (`avi`, `mov`, `mpegts`, `mpeg`), so a file of another kind is `LS_ERR_UNRECOGNISED`, not
+"malformed": AVI `RIFF....AVI `; MOV bytes 4..8 in `ftyp moov mdat free wide skip pnot`; MPEG-TS `0x47` at 0 and 188
+(or 4 and 196 for 192-byte packets); MPEG-PS `00 00 01 BA`. `ls_stream` gained colour tags (raw AVCOL_*, 2/2/2/0 when
+unspecified), `attached_pic`, the Dolby Vision record (FFmpeg parses dvcC/dvvC into a struct; the shim re-serialises the
+24 bytes `DolbyVisionConfig(record:)` reads), `start_time` and the `language` metadata tag, and `LS_STREAM_SUBTITLE`.
+`LS_CODEC_MP2` opens FFmpeg's fixed-point MP2 decoder (s16 output, bits = 16). Without zlib (`--disable-autodetect`) a
+compressed moov (`cmov`) cannot be read. `nm -gU` still shows only `_ls_*` symbols (`frameworkExportsOnlyShimSymbols`).
+Binary sizes per slice grew from about 4.1-4.2M to 4.7-4.8M on disk.
+
+### TS/PS fields and Plan 1 shim fixes (Engine TS/PS plan, Task 1)
+
+FFmpeg 7.1.2. Two configure additions, both found by the TS/PS fixtures: the `aac` and `aac_latm` decoders (FFmpeg's
+stream probe opens the decoder to learn AAC's sample rate and channels, so AAC in TS reported 0/0 without one; the
+engine never decodes with them) and the `mpegvideo` raw demuxer (the MPEG-PS demuxer classifies an unlabelled video
+stream by probing raw demuxers, so MPEG-1/2 video in PS or VOB had codec `none` without it). Frameworks grew to
+~5.0M per slice. Shim additions, all read-only metadata; the export list is unchanged (`_ls_*` only):
+- `ls_stream`: `rotation` (degrees clockwise 0/90/180/270 from `AV_PKT_DATA_DISPLAYMATRIX` via
+  `av_display_rotation_get`, which is counter-clockwise, so negated, rounded to 90 and normalised to 0..359),
+  `has_mastering` + `mastering[10]` (R, G, B x/y, white point x/y, max and min luminance, from the stream's coded side
+  data), `max_cll` / `max_fall`, and `program_id` (the id of the first `AVProgram` listing the stream, -1 if none).
+- `ls_packet`: `new_extradata` / `new_extradata_size` (`AV_PKT_DATA_NEW_EXTRADATA`, valid until the next `ls_reader_*`
+  call) and `discard` (`AV_PKT_FLAG_DISCARD`).
+- `LS_VCODEC_MPEG1 = 6` (`AV_CODEC_ID_MPEG1VIDEO`, decoded by the already-built `mpeg1video`).
+- `ls_reader_open` caps discovery for `LS_CONTAINER_MPEGTS` / `MPEGPS` at `probesize = 4 MiB` and
+  `max_analyze_duration = 5 s` before `avformat_find_stream_info`; MOV/AVI keep FFmpeg's defaults.
+- Dolby Vision bounds fix: the reader keeps `dovi_count` (`nb_streams` at open). `ls_reader_stream` reports
+  `has_dovi = 0` for any `index >= dovi_count`, because TS adds streams mid-file and the table is sized at open.
+
+### Byte-position seek (Engine TS/PS plan, Task 4)
+
+FFmpeg 7.1.2, configure flags unchanged; the second and last rebuild of the TS/PS plan. One shim addition, exported
+as `_ls_reader_seek_byte` (the export list stays `_ls_*` only):
+- `int ls_reader_seek_byte(ls_reader *r, int64_t pos)`: `avformat_seek_file(fmt, -1, INT64_MIN, pos, INT64_MAX,
+  AVSEEK_FLAG_BYTE)`, which reaches `seek_frame_byte` (flush, `avio_seek` to `pos` clamped to the data). The MPEG-TS
+  demuxer resyncs on the next sync byte and drops its half-read PES buffers when it sees the position jump. Used by
+  `LibavEngineSource`'s byte-proportion seek fallback. `LS_ERR_ARG` for `pos < 0`, `LS_ERR_IO` after a failed read.
+
+Confirmed in the 7.1.2 source while doing this: the MPEG-TS demuxer has no `read_seek`, so `av_seek_frame` runs the
+generic binary search over `mpegts_get_dts`, which returns the dts of *any* packet of the stream and indexes every
+packet it sees as `AVINDEX_KEYFRAME` (`/* FIXME keyframe? */`); `mpegps_read_dts` likewise returns any PES's dts.
+A backward seek therefore lands on the last packet at or before the target, usually not a key one. The key at or
+before the target is found on the Swift side (`LibavEngineSource.seekTransportStream`), not in the shim.
+Binary sizes (bytes): tvos 5181944, tvos-sim 5275000, ios 5181208, ios-sim 5274264, macos 5272856.
+
+### By-name open, U8 and DBL output (PCM/ADPCM plan, Task 1)
+
+- `ls_open_named(name, sample_rate, channels, block_align, bits_per_coded_sample, extradata, extradata_size)`: `avcodec_find_decoder_by_name`, sets sample rate, default channel layout, `block_align` and `bits_per_coded_sample` before `avcodec_open2` (the ADPCM decoders need them; `adpcm_ima_wav` reads the bit count), copies extradata into a zeroed buffer with `AV_INPUT_BUFFER_PADDING_SIZE`. NULL when the decoder is absent or fails to open. `ls_open` is unchanged.
+- `ls_stream` gained `block_align` and `bits_per_coded_sample` at the end of the struct (from `codecpar`).
+- `ls_decode` accepts `U8`/`U8P` (`(x - 128) << 8`, reported 16-bit) and `DBL`/`DBLP` (scaled by 2^23, rounded, clamped like float; reported 24-bit). a-law / mu-law decode to S16 in FFmpeg.
+
+### Bit rate on the by-name open (Vorbis/WMA plan, Task 1)
+
+- `ls_open_named(name, sample_rate, channels, block_align, bits_per_coded_sample, bit_rate, extradata, extradata_size)`: `bit_rate` (bits/s, 0 = unset) is set on the context before `avcodec_open2` when above 0. FFmpeg 7.1.2 `ff_wma_init` rejects `bit_rate <= 0`, but a fresh `AVCodecContext` defaults to 200000, so an unset value still opens WMA (with that default); callers should pass the real container bit rate because WMA derives its coefficient/noise parameters from it. wmav2 reads flags from 6 bytes of extradata, wmav1 from 4. Vorbis needs its header packets in extradata (NULL without).
+- `ls_stream` gained `bit_rate` (int64, from `codecpar->bit_rate`) at the end of the struct.
+
+### PGS and VobSub decoders (engine image subtitles plan, Task 1)
+
+- `pgssub` and `dvdsub` decoders added to `--enable-decoder`; FFmpeg 7.1.2, other configure flags unchanged.
+- New shim surface `ls_sub_*` (`ls_sub_open`, `ls_sub_decode`, `ls_sub_rect_at`, `ls_sub_flush`, `ls_sub_close`, `ls_sub_available`) over `avcodec_decode_subtitle2`. A rect's `data[0]` indices are exposed in place (valid until the next `ls_sub_*` call); the palette is converted from FFmpeg's `0xAARRGGBB` words to RGBA with R in the low byte. Rects with `w*h > 4096*2304` or a non-positive side are skipped, and `palette_count` is capped at 256.
+- dvdsub reads its palette from `palette:` in the idx extradata; without it FFmpeg guesses one. dvdsub converts the SPU's date ticks (100 ticks = 1137 ms); PGS carries no display window of its own.
+
+HEVC decoder (2026-12-15): `hevc` added to `LIBAV_VIDEO_DECODERS` (LGPL; `--disable-gpl --disable-nonfree` unchanged, no other flag). Binary bytes before -> after: tvos 6476800 -> 7340376, tvos-sim 6596792 -> 7533272, ios 6475984 -> 7339536, ios-sim 6595960 -> 7532424, macos 6594392 -> 7530808 (about +0.86 MB on device slices, +0.94 MB on simulator and Mac). `nm -gU` shows only `_ls_*` on every slice; the framework reports `LGPL version 2.1 or later`.
+
+### Discovery decoder whitelist
+
+`avformat_find_stream_info` opens a decoder for every stream it can and copies what the decoder learned (colour, pixel format, extradata, timestamps) into the stream. With `hevc` built, that would overwrite an MP4 `colr`-box PQ tag with the SPS's "unspecified" colour (seen on `engine-hevc-pq-colronly.mp4`), changing what the engine sees for 8-bit, 10-bit, HDR and Dolby Vision HEVC. `ls_reader_open` therefore sets `codec_whitelist` on the format context to every built decoder except `hevc` (built with `av_codec_iterate` and `av_codec_is_decoder`, the list is rebuilt for each reader and handed to its format context as an `av_strdup`-style copy; `avformat_free_context` frees it). Discovery never opens the HEVC decoder, so HEVC streams are reported exactly as before; `LibavHEVCDiscoveryTests` compares against `Fixtures/hevc-discovery-baseline.txt`, recorded before the decoder existed. The HEVC decoder itself is opened only through `ls_video_open`.

@@ -231,3 +231,6 @@ a:hover { text-decoration-thickness: 2px; }
   .shot-rotate:hover img + img { animation-play-state: paused; }
   @keyframes shot-swap { 0%, 47% { opacity: 0; } 50%, 97% { opacity: 1; } 100% { opacity: 0; } }
 }
+
+/* Long checksums and file names wrap on a phone */
+.page code { overflow-wrap: anywhere; }

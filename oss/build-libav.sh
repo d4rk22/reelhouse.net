@@ -1,11 +1,19 @@
 #!/usr/bin/env bash
 # B54: builds AirdateCore/Vendor/Libav.xcframework — a decoders-only, LGPL-only FFmpeg
-# (TrueHD/MLP + DTS) plus the LibavShim, as ONE dynamic framework per slice.
-# Reproducible: pinned tag + SHA-256. Run from the repo root. Takes ~10 min.
+# (TrueHD/MLP + DTS + MP2 audio; MPEG-4 Part 2, MPEG-1/2, MS-MPEG4v3, VP9, H.264 (interlaced files), HEVC (12-bit files) video; AV1 through a private dav1d build; AVI, MOV/MP4,
+# MPEG-TS and MPEG-PS demuxers;
+# libavfilter with only bwdif + buffer + buffersink, for the Engine's deinterlacing)
+# plus the LibavShim, as ONE dynamic framework per slice.
+# Reproducible: pinned tags + SHA-256. Run from the repo root. Takes ~10-20 min.
+# LIBAV_DAV1D=0 LIBAV_VIDEO_DECODERS=mpeg4,mpeg2video,msmpeg4v3 builds the pre-AV1/VP9 framework.
 set -euo pipefail
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 
 FFMPEG_VERSION="7.1.2"
+LIBAV_VIDEO_DECODERS="${LIBAV_VIDEO_DECODERS:-mpeg4,mpeg2video,msmpeg4v3,vp9,h264,hevc}"
+LIBAV_DAV1D="${LIBAV_DAV1D:-1}"
+DAV1D_VERSION="1.5.5"
+DAV1D_SHA256="ca96b1d0ba3f01f55de7231d775892b64994ba061aaeeaaa4f662a390b3abf9e"   # matches VideoLAN's published .sha256
 FFMPEG_SHA256="089bc60fb59d6aecc5d994ff530fd0dcb3ee39aa55867849a2bbc4e555f9c304"   # tarball gpg-verified 2026-10-01 (.asc good signature); see Vendor/Libav/BUILD.md
 ROOT="$(pwd)"
 WORK="$ROOT/build/libav"
@@ -27,12 +35,43 @@ if [ "$FFMPEG_SHA256" != "$ACTUAL" ]; then
 fi
 rm -rf "$WORK/src" && mkdir -p "$WORK/src" && tar -xf "$TARBALL" -C "$WORK/src" --strip-components 1
 
+if [ "$LIBAV_DAV1D" = 1 ]; then
+  # dav1d: cached tarball first, VideoLAN's URL only if missing. Untrusted: extracted into its own
+  # directory; only its meson build is ever run.
+  DTAR="$WORK/dav1d-$DAV1D_VERSION.tar.xz"
+  [ -f "$DTAR" ] || curl -fL "https://downloads.videolan.org/pub/videolan/dav1d/$DAV1D_VERSION/dav1d-$DAV1D_VERSION.tar.xz" -o "$DTAR"
+  DACTUAL="$(shasum -a 256 "$DTAR" | cut -d' ' -f1)"
+  if [ "$DAV1D_SHA256" != "$DACTUAL" ]; then
+    echo "dav1d SHA-256 mismatch: expected $DAV1D_SHA256, got $DACTUAL" >&2; exit 1
+  fi
+  rm -rf "$WORK/dav1d-src" && mkdir -p "$WORK/dav1d-src" && tar -xf "$DTAR" -C "$WORK/dav1d-src" --strip-components 1
+  export PATH="/opt/homebrew/bin:$PATH"   # meson, ninja, pkg-config (Homebrew)
+fi
+
+PARSERS=mpeg4video,mpegvideo,mpegaudio,ac3,h264,hevc,aac
+case ",$LIBAV_VIDEO_DECODERS," in *,vp9,*) PARSERS="$PARSERS,vp9" ;; esac
+DECODERS="truehd,mlp,dca,mp2,mp2float,mpeg1video,aac,aac_latm,${LIBAV_VIDEO_DECODERS}"
+# PCM + ADPCM (engine PCM/ADPCM plan, 2026-12-13)
+DECODERS="$DECODERS,pcm_s16le,pcm_s16be,pcm_s24le,pcm_s24be,pcm_s32le,pcm_s32be,pcm_u8,pcm_f32le,pcm_f32be,pcm_f64le,pcm_bluray,pcm_dvd,pcm_alaw,pcm_mulaw,adpcm_ima_wav,adpcm_ms,adpcm_ima_qt"
+# Vorbis + WMA (engine Vorbis/WMA plan, 2026-12-13)
+DECODERS="$DECODERS,vorbis,wmav1,wmav2"
+# PGS + VobSub image subtitles (engine image subtitles plan, 2026-12-13)
+DECODERS="$DECODERS,pgssub,dvdsub"
+DAV1D_FLAGS=()
+if [ "$LIBAV_DAV1D" = 1 ]; then
+  PARSERS="$PARSERS,av1"; DECODERS="$DECODERS,libdav1d"
+  DAV1D_FLAGS=(--enable-libdav1d --pkg-config-flags=--static)
+fi
+
 CONFIGURE_FLAGS=(
   --disable-everything --disable-gpl --disable-nonfree --disable-autodetect
   --disable-programs --disable-doc --disable-network
-  --disable-avformat --disable-avdevice --disable-avfilter --disable-swresample --disable-swscale
+  --disable-avdevice --enable-avfilter --enable-filter=bwdif,buffer,buffersink --disable-swresample --disable-swscale
   --disable-shared --enable-static --enable-pic
-  --enable-decoder=truehd,mlp,dca
+  --enable-pthreads --enable-avformat --enable-demuxer=avi,mov,mpegts,mpegps,mpegvideo
+  --enable-parser="$PARSERS"
+  --enable-decoder="$DECODERS"
+  ${DAV1D_FLAGS[@]+"${DAV1D_FLAGS[@]}"}
 )
 
 # name sdk clang-target minos-flag
@@ -50,6 +89,32 @@ for slice in "${SLICES[@]}"; do
   SYSROOT="$(xcrun --sdk "$SDK" --show-sdk-path)"
   CC="$(xcrun --sdk "$SDK" -f clang)"
   B="$WORK/$NAME"; rm -rf "$B"; mkdir -p "$B"
+  LINK_DAV1D=()
+  if [ "$LIBAV_DAV1D" = 1 ]; then
+    # dav1d for this slice: meson cross build, static, release, asm on, no tools or tests.
+    CROSS="$B/dav1d-cross.ini"
+    cat > "$CROSS" <<CROSS
+[binaries]
+c = '$CC'
+ar = '$(xcrun --sdk "$SDK" -f ar)'
+strip = '$(xcrun --sdk "$SDK" -f strip)'
+[built-in options]
+c_args = ['-target', '$TARGET', '-isysroot', '$SYSROOT']
+c_link_args = ['-target', '$TARGET', '-isysroot', '$SYSROOT']
+[host_machine]
+system = 'darwin'
+cpu_family = 'aarch64'
+cpu = 'aarch64'
+endian = 'little'
+CROSS
+    ( meson setup "$B/dav1d-build" "$WORK/dav1d-src" --cross-file "$CROSS" --default-library=static \
+        --buildtype=release -Denable_tools=false -Denable_tests=false -Denable_asm=true \
+        --prefix="$B/dav1d" \
+      && ninja -C "$B/dav1d-build" install ) > "$B/dav1d.log" 2>&1 \
+      || { echo "dav1d build failed for $NAME — see $B/dav1d.log" >&2; tail -40 "$B/dav1d.log" >&2; exit 1; }
+    export PKG_CONFIG_PATH="$B/dav1d/lib/pkgconfig" PKG_CONFIG_LIBDIR="$B/dav1d/lib/pkgconfig"
+    LINK_DAV1D=("$B/dav1d/lib/libdav1d.a")
+  fi
   ( cd "$B" && "$WORK/src/configure" "${CONFIGURE_FLAGS[@]}" \
       --prefix="$B/install" --enable-cross-compile --target-os=darwin --arch=aarch64 \
       --cc="$CC" --sysroot="$SYSROOT" \
@@ -71,8 +136,11 @@ for slice in "${SLICES[@]}"; do
   fi
   "$CC" -dynamiclib -target "$TARGET" -isysroot "$SYSROOT" \
         -install_name @rpath/Libav.framework/Libav -compatibility_version 1 -current_version 1 \
-        "$B/LibavShim.o" -Wl,-exported_symbols_list,"$EXPORTS" -Wl,-all_load "$B/install/lib/libavcodec.a" "$B/install/lib/libavutil.a" \
+        "$B/LibavShim.o" -Wl,-exported_symbols_list,"$EXPORTS" -Wl,-all_load "$B/install/lib/libavfilter.a" "$B/install/lib/libavformat.a" "$B/install/lib/libavcodec.a" "$B/install/lib/libavutil.a" ${LINK_DAV1D[@]+"${LINK_DAV1D[@]}"} \
         -lm -o "$BIN"
+  # Only the shim's C API may leave the framework.
+  LEAK="$(nm -gU "$BIN" | awk '{print $NF}' | grep -v '^_ls_' || true)"
+  if [ -n "$LEAK" ]; then echo "unexpected exported symbols in $NAME:" >&2; echo "$LEAK" >&2; exit 1; fi
   cp "$SHIM/LibavShim.h" "$HDR/"
   cp "$SHIM/module.modulemap" "$MOD/"
   case "$NAME" in

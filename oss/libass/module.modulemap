@@ -1,0 +1,4 @@
+framework module LibASS {
+  umbrella header "LibASSShim.h"
+  export *
+}

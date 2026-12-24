@@ -1,0 +1,96 @@
+diff -urN a/libass/ass_budget.h b/libass/ass_budget.h
+--- a/libass/ass_budget.h	1969-12-31 18:00:00
++++ b/libass/ass_budget.h	2026-12-23 10:46:06
+@@ -0,0 +1,28 @@
++/* Reelhouse: included ahead of every C file. The functions are in the shim's LibASSBudget.c: over the memory budget
++ * they leave libass altogether instead of returning NULL. Object-like macros, so that `free` handed to HarfBuzz as a
++ * destructor is ours too. */
++#ifndef ASS_BUDGET_H
++#define ASS_BUDGET_H
++#ifndef __ASSEMBLER__
++#include <stdlib.h>
++#include <string.h>
++
++void *ass_budget_malloc(size_t size);
++void *ass_budget_calloc(size_t count, size_t size);
++void *ass_budget_realloc(void *ptr, size_t size);
++void ass_budget_free(void *ptr);
++char *ass_budget_strdup(const char *str);
++char *ass_budget_strndup(const char *str, size_t size);
++
++struct FT_LibraryRec_;
++int ass_budget_freetype_init(struct FT_LibraryRec_ **library);
++void ass_budget_freetype_done(struct FT_LibraryRec_ *library);
++
++#define malloc ass_budget_malloc
++#define calloc ass_budget_calloc
++#define realloc ass_budget_realloc
++#define free ass_budget_free
++#define strdup ass_budget_strdup
++#define strndup ass_budget_strndup
++#endif
++#endif
+diff -urN a/libass/ass_render.c b/libass/ass_render.c
+--- a/libass/ass_render.c	2026-06-23 19:54:35
++++ b/libass/ass_render.c	2026-12-23 10:46:06
+@@ -109,7 +109,7 @@
+     ass_msg(library, MSGL_INFO, "libass API version: 0x%X", LIBASS_VERSION);
+     ass_msg(library, MSGL_INFO, "libass source: %s", CONFIG_SOURCEVERSION);
+ 
+-    error = FT_Init_FreeType(&ft);
++    error = ass_budget_freetype_init(&ft);
+     if (error) {
+         ass_msg(library, MSGL_FATAL, "%s failed", "FT_Init_FreeType");
+         goto fail;
+@@ -121,7 +121,7 @@
+ 
+     priv = calloc(1, sizeof(ASS_Renderer));
+     if (!priv) {
+-        FT_Done_FreeType(ft);
++        ass_budget_freetype_done(ft);
+         goto fail;
+     }
+ 
+@@ -190,7 +190,7 @@
+     if (render_priv->fontselect)
+         ass_fontselect_free(render_priv->fontselect);
+     if (render_priv->ftlibrary)
+-        FT_Done_FreeType(render_priv->ftlibrary);
++        ass_budget_freetype_done(render_priv->ftlibrary);
+     free(render_priv->eimg);
+ 
+     render_context_done(&render_priv->state);
+diff -urN a/libass/ass_shaper.c b/libass/ass_shaper.c
+--- a/libass/ass_shaper.c	2026-04-12 17:26:32
++++ b/libass/ass_shaper.c	2026-12-23 10:51:07
+@@ -291,11 +291,8 @@
+     return NULL;
+   }
+ 
+-  hb_blob_t *blob = hb_blob_create(buf, len, HB_MEMORY_MODE_WRITABLE, buf, free);
+-  if (len > 0 && hb_blob_is_immutable(blob))
+-      free(buf);
+-
+-  return blob;
++  // Reelhouse: if this fails, HarfBuzz has already called free(buf).
++  return hb_blob_create(buf, len, HB_MEMORY_MODE_WRITABLE, buf, free);
+ }
+ 
+ static hb_bool_t
+diff -urN a/meson.build b/meson.build
+--- a/meson.build	2026-06-23 19:47:26
++++ b/meson.build	2026-12-23 10:46:06
+@@ -58,6 +58,13 @@
+     language: 'c',
+ )
+ 
++# Reelhouse: fonts and scripts are untrusted. Signed overflow is defined, and every allocation in the library goes
++# through the shim's memory budget (LibASSBudget.c).
++add_project_arguments(
++    '-fwrapv', '-include' + meson.current_source_dir() / 'libass' / 'ass_budget.h',
++    language: 'c',
++)
++
+ # Configuration
+ 
+ str_check_functions = ['strdup', 'strndup']

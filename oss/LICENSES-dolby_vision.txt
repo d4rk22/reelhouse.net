@@ -1,0 +1,70 @@
+# Third-party licences: ReelhouseDovi (B32)
+
+`ReelhouseDovi.xcframework` statically links the Rust crates below. Where a crate is
+dual-licensed, Reelhouse elects the **MIT** licence. Licence expressions are copied from each
+crate's `Cargo.toml` (crates.io registry source, versions pinned by `Cargo.lock`).
+
+| Crate | Version | Licence expression (as published) | Elected | Author(s) per Cargo.toml |
+|---|---|---|---|---|
+| dolby_vision | 3.4.0 | MIT | MIT | quietvoid |
+| anyhow | 1.0.104 | MIT OR Apache-2.0 | MIT | David Tolnay |
+| bitvec | 1.1.1 | MIT | MIT | myrrlyn |
+| bitvec_helpers | 4.0.2 | MIT | MIT | quietvoid |
+| bitstream-io | 4.10.0 | MIT/Apache-2.0 | MIT | Brian Langenberger |
+| crc | 3.4.0 | MIT OR Apache-2.0 | MIT | Rui Hu; Akhil Velagapudi |
+| crc-catalog | 2.5.0 | MIT OR Apache-2.0 | MIT | Akhil Velagapudi |
+| funty | 2.0.0 | MIT | MIT | myrrlyn |
+| memchr | 2.8.3 | Unlicense OR MIT | MIT | Andrew Gallant; bluss |
+| no_std_io2 | 0.9.4 | Apache-2.0 OR MIT | MIT | (none listed) |
+| radium | 0.7.0 | MIT | MIT | Nika Layzell; myrrlyn |
+| tap | 1.0.1 | MIT | MIT | Elliott Linder; myrrlyn |
+| tinyvec | 1.13.3 | Zlib OR Apache-2.0 OR MIT | MIT | Lokathor |
+| wyz | 0.5.1 | MIT | MIT | myrrlyn |
+
+The wrapper crate `reelhouse_dovi` (this directory) is Reelhouse's own code.
+
+## Copyright notices
+
+Each crate's own copyright line(s), taken from its LICENSE file in the crates.io source. Where a
+crate's MIT licence file carries no copyright line (anyhow, tinyvec), the line below is built
+from the authors in its `Cargo.toml`. For tinyvec, whose only copyright line sits in its Zlib
+licence file, the MIT election is kept and the author is named from `Cargo.toml`.
+
+- dolby_vision 3.4.0: Copyright (c) 2026 quietvoid
+- anyhow 1.0.104: Copyright (c) David Tolnay
+- bitvec 1.1.1: Copyright (c) 2018 myrrlyn (Alexander Payne)
+- bitvec_helpers 4.0.2: Copyright (c) 2026 quietvoid
+- bitstream-io 4.10.0: Copyright (c) 2017 Brian Langenberger
+- crc 3.4.0: Copyright (c) 2017 crc-rs Developers
+- crc-catalog 2.5.0: Copyright (c) 2019 Akhil Velagapudi
+- funty 2.0.0: Copyright (c) 2020 myrrlyn (Alexander Payne)
+- memchr 2.8.3: Copyright (c) 2015 Andrew Gallant
+- no_std_io2 0.9.4: Copyright (c) 2020-2021 Brendan Molloy
+- radium 0.7.0: Copyright (c) 2019 kneecaw (Nika Layzell)
+- tap 1.0.1: Copyright (c) 2017 Elliot Linder
+- tinyvec 1.13.3: Copyright (c) Lokathor
+- wyz 0.5.1: Copyright (c) 2018 myrrlyn (Alexander Payne)
+
+## MIT licence
+
+MIT License
+
+The copyright notices above apply to the respective crates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

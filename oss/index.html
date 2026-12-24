@@ -33,29 +33,73 @@
 <section class="page">
   <div class="wrap">
     <h1>Open source licenses</h1>
-    <p class="updated">Last updated October 2, 2026</p>
-    <p class="lead">Reelhouse plays Dolby TrueHD and DTS soundtracks by decoding them on your Apple TV with FFmpeg, which is free software licensed under the GNU Lesser General Public License. This page gives you that licence, the exact source code we ship, and what you need to rebuild it.</p>
+    <p class="updated">Last updated December 24, 2026</p>
+    <p class="lead">Reelhouse uses the open source software below. FFmpeg and FriBidi are licensed under the GNU Lesser General Public License, so this page also gives you their source code, the files we build them with, and how to replace them.</p>
 
-    <h2>FFmpeg (libavcodec)</h2>
+    <h2>FFmpeg</h2>
     <ul>
-      <li><strong>What it does in Reelhouse:</strong> decodes Dolby TrueHD, DTS, DTS-HD Master Audio and DTS-HD High Resolution Audio. Nothing else from FFmpeg is included.</li>
+      <li><strong>What it does in Reelhouse:</strong> plays formats that Apple’s own player can’t.
+        <ul>
+          <li>Audio: Dolby TrueHD, DTS and DTS-HD, MP2, PCM, ADPCM, Vorbis and WMA.</li>
+          <li>Video: MPEG-1, MPEG-2, MPEG-4 Part 2, MS-MPEG4 v3, VP9, and some H.264 and HEVC files. AV1 is decoded by dav1d, below.</li>
+          <li>Picture subtitles: PGS and VobSub.</li>
+          <li>It also reads AVI, MP4, MOV, MPEG-TS and MPEG-PS files, and deinterlaces video.</li>
+        </ul>
+      </li>
       <li><strong>Version:</strong> FFmpeg 7.1.2, unmodified, from <a href="https://ffmpeg.org">ffmpeg.org</a>.</li>
       <li><strong>Licence:</strong> <a href="/oss/LICENSE.LGPL-2.1.txt">GNU Lesser General Public License, version 2.1 or later</a>. It is built with <code>--disable-gpl --disable-nonfree</code>, so no GPL or non-free code is included.</li>
-      <li><strong>Copyright:</strong> the FFmpeg developers. See the <code>CREDITS</code> and <code>LICENSE.md</code> files in the source tarball.</li>
+      <li><strong>Copyright:</strong> the FFmpeg developers. See the <code>CREDITS</code> and <code>LICENSE.md</code> files in the source archive.</li>
     </ul>
-
-    <h2>Source code</h2>
-    <p>These are the exact files used to build the copy of FFmpeg inside Reelhouse:</p>
+    <p>These are the files used to build the copy of FFmpeg inside Reelhouse:</p>
     <ul>
       <li><a href="/oss/ffmpeg-7.1.2.tar.xz">ffmpeg-7.1.2.tar.xz</a> (10.5 MB), the FFmpeg source as released. SHA-256 <code>089bc60fb59d6aecc5d994ff530fd0dcb3ee39aa55867849a2bbc4e555f9c304</code>.</li>
       <li><a href="/oss/ffmpeg-7.1.2.tar.xz.asc">ffmpeg-7.1.2.tar.xz.asc</a>, FFmpeg’s signature for that file (release signing key <code>FCF986EA15E6E293A5644F10B4322F04D67658D8</code>).</li>
-      <li><a href="/oss/build-libav.sh">build-libav.sh</a>, the script that configures and builds it. It enables only the <code>truehd</code>, <code>mlp</code> and <code>dca</code> decoders.</li>
+      <li><a href="/oss/build-libav.sh">build-libav.sh</a>, the script that configures and builds it.</li>
       <li><a href="/oss/LibavShim.c">LibavShim.c</a>, <a href="/oss/LibavShim.h">LibavShim.h</a> and <a href="/oss/module.modulemap">module.modulemap</a>, a small adapter compiled into the same library, licensed under the LGPL 2.1 or later like FFmpeg itself.</li>
       <li><a href="/oss/BUILD.md.txt">BUILD.md</a>, with the full configure flags and build notes.</li>
     </ul>
 
-    <h2>Replacing the library</h2>
-    <p>FFmpeg and the adapter are built as a separate dynamic library, <code>Libav.framework</code>, inside the app bundle (<code>Frameworks/Libav.framework</code>). The rest of Reelhouse talks to it only through the five functions declared in <code>LibavShim.h</code>. To use a modified version, change the source, run <code>build-libav.sh</code> on a Mac with Xcode, and replace <code>Libav.framework</code> in a copy of the app that you sign yourself. A replacement that keeps the same five functions works with Reelhouse unchanged.</p>
+    <h2>dav1d</h2>
+    <p>dav1d 1.5.5 decodes AV1 video. It is built, unmodified, into the same library as FFmpeg. <code>build-libav.sh</code> downloads its source from <a href="https://code.videolan.org/videolan/dav1d">VideoLAN</a> and checks it. Copyright © 2018-2025, VideoLAN and dav1d authors, under the <a href="/oss/LICENSE-dav1d.txt">BSD 2-Clause licence</a>.</p>
+
+    <h2>dolby_vision</h2>
+    <p>The <a href="https://github.com/quietvoid/dolby_vision">dolby_vision</a> library by quietvoid, version 3.4.0, converts Dolby Vision Profile 7 to Profile 8.1. It and the libraries it uses are under the <a href="/oss/LICENSES-dolby_vision.txt">MIT licence</a>.</p>
+
+    <h2>Styled subtitles: libass, FreeType, HarfBuzz and FriBidi</h2>
+    <p>These four libraries draw styled ASS and SSA subtitles on Apple TV. They are not in build 161 or earlier. They arrive in the first Apple TV build with the Styled Subtitles setting.</p>
+    <ul>
+      <li><strong>FriBidi 1.0.18</strong>, unmodified, under the <a href="/oss/libass/LICENSE.LGPL-2.1.txt">GNU Lesser General Public License, version 2.1 or later</a>. Copyright © 2004 Sharif FarsiWeb, Inc; © 2001, 2002, 2004, 2005 Behdad Esfahbod; © 1999, 2000, 2017, 2018, 2019 Dov Grobgeld.</li>
+      <li><strong>libass 0.17.5</strong>, with a patch of ours that limits its memory use, under the <a href="/oss/libass/LICENSE-libass.txt">ISC licence</a>.</li>
+      <li><strong>FreeType 2.15.0</strong>, with font formats and options we don’t need removed, under the <a href="/oss/libass/LICENSE-FreeType.txt">FreeType License</a>. Portions of this software are copyright © 2026 <a href="https://freetype.org">The FreeType Project</a>. All rights reserved.</li>
+      <li><strong>HarfBuzz 15.2.0</strong>, unmodified, under the <a href="/oss/libass/LICENSE-HarfBuzz.txt">Old MIT licence</a>.</li>
+      <li>Some parts of these libraries have <a href="/oss/libass/LICENSE-third-party.txt">terms of their own</a>.</li>
+    </ul>
+    <p>These are the files used to build them:</p>
+    <ul>
+      <li><a href="/oss/libass/fribidi-1.0.18.tar.xz">fribidi-1.0.18.tar.xz</a> (1.2 MB), the FriBidi source as released. SHA-256 <code>1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f</code>.</li>
+      <li><a href="/oss/libass/build-libass.sh">build-libass.sh</a>, the script that builds all four. It downloads each library’s source from its own project and checks it.</li>
+      <li><a href="/oss/libass/libass-budget.patch">libass-budget.patch</a>, our change to libass.</li>
+      <li><a href="/oss/libass/LibASSShim.c">LibASSShim.c</a>, <a href="/oss/libass/LibASSShim.h">LibASSShim.h</a>, <a href="/oss/libass/LibASSBudget.c">LibASSBudget.c</a>, <a href="/oss/libass/LibASSBudget.h">LibASSBudget.h</a> and <a href="/oss/libass/module.modulemap">module.modulemap</a>, a small adapter compiled into the same library.</li>
+      <li><a href="/oss/libass/BUILD.md.txt">BUILD.md</a>, with the build options and notes.</li>
+    </ul>
+
+    <h2>Replacing a library</h2>
+    <p>FFmpeg is in <code>Libav.framework</code> and FriBidi is in <code>LibASS.framework</code>. Both are separate dynamic libraries in the app’s <code>Frameworks</code> folder, and the rest of Reelhouse talks to them only through the functions declared in <code>LibavShim.h</code> and <code>LibASSShim.h</code>. To use a modified version:</p>
+    <ol>
+      <li>On a Mac with Xcode, install <code>meson</code>, <code>ninja</code> and <code>pkg-config</code> with Homebrew.</li>
+      <li>Make an empty folder and put the files in it like this:
+        <ul>
+          <li><code>scripts/</code>: both build scripts.</li>
+          <li><code>AirdateCore/Vendor/Libav/shim/</code>: the FFmpeg adapter’s three files.</li>
+          <li><code>AirdateCore/Vendor/LibASS/shim/</code>: the subtitle adapter’s five files.</li>
+          <li><code>AirdateCore/Vendor/LibASS/patches/</code>: <code>libass-budget.patch</code>.</li>
+        </ul>
+      </li>
+      <li>Change what you want to change. The scripts unpack each library’s source themselves, so add your own changes to the script after that step.</li>
+      <li>From that folder, run <code>bash scripts/build-libav.sh</code> or <code>bash scripts/build-libass.sh</code>.</li>
+      <li>Replace the framework in a copy of the app that you sign yourself.</li>
+    </ol>
+    <p>A replacement that keeps the same functions works with Reelhouse unchanged.</p>
     <p>If you’d like these files sent to you another way, write to <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20source%20code">support@emberstudios.dev</a>.</p>
 
     <h2>Other material</h2>
