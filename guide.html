@@ -84,7 +84,7 @@
 <p>A pill row above the grid holds <strong>Collections</strong> (only if the library has any), <strong>Recommended</strong> (when one library is selected), <strong>Sort</strong>, <strong>Unwatched</strong>, <strong>Genre</strong> (where supported), <strong>Decade</strong>, <strong>4K</strong> (where offered), <strong>HDR</strong> (movies only) and <strong>Clear</strong> (when a filter is on).</p>
 <ul>
 <li><strong>Sort</strong> options are Title, Date Added, Release Date, Rating and Last Watched. Each runs either direction: Title A–Z or Z–A, Date Added and Release Date Newest or Oldest First, Rating Highest or Lowest First, Last Watched Most or Least Recent. The pill reads like “Sort: Title A–Z” or “Sort: Rating ↓”.</li>
-<li><strong>Unwatched</strong>, <strong>4K</strong> and <strong>HDR</strong> are toggles that flip in place, so you can stack several filters. <strong>Clear</strong> appears when any filter is on.</li>
+<li><strong>Unwatched</strong>, <strong>4K</strong> and <strong>HDR</strong> are toggles that flip in place, so you can stack several filters. <strong>Clear</strong> appears when any filter is on. While one is on, the page shows how many titles match.</li>
 <li><strong>Genre</strong> and <strong>Decade</strong> open menus with an “Any” choice.</li>
 <li><strong>Recommended</strong> opens that library's Plex recommendations. One Back returns to the library.</li>
 <li>Sort and the filters hide while the Collections view is on.</li>
@@ -149,7 +149,7 @@
 <h3>Skip intros and credits</h3>
 <p>Set these in <strong>Settings › Playback</strong>. Per-show overrides (Auto-Skip on the season page) beat the global settings and sync between Apple TVs.</p>
 <ul>
-<li><strong>Intros</strong> set to <strong>Skip Automatically</strong> shows a 5-second “Skipping in” countdown with <strong>Skip Now</strong> and <strong>Watch Intro</strong> buttons.</li>
+<li><strong>Intros</strong> set to <strong>Skip Automatically</strong> shows a 5-second “Skipping in” countdown with <strong>Skip Now</strong> and <strong>Watch Intro</strong> buttons. The countdown waits while you are paused.</li>
 <li><strong>Intros</strong> set to <strong>Show Button</strong> shows a <strong>Skip Intro</strong> button, and you decide each time.</li>
 <li><strong>Intros</strong> set to <strong>Off</strong> plays intros in full.</li>
 <li><strong>Credits</strong> set to <strong>Play Next Automatically</strong> starts the next episode on its own when the credits roll.</li>
@@ -232,7 +232,7 @@
 <tr><td>SRT, inside the file or beside it</td><td>Shown by your Apple TV.</td><td>The same.</td></tr>
 <tr><td>WebVTT beside the file</td><td>Shown by your Apple TV.</td><td>The same.</td></tr>
 <tr><td>Text subtitles inside MP4 files</td><td>Your server adds them, so it converts the title while they are on.</td><td>Shown by your Apple TV.</td></tr>
-<tr><td>ASS, SSA</td><td>Shown by your Apple TV as plain text. Italics, bold, underline and position are kept. Fonts, colours and animated effects are not.</td><td>The same, except that lines sit at the top or bottom of the picture instead of an exact position.</td></tr>
+<tr><td>ASS, SSA</td><td>Shown by your Apple TV as plain text. Italics, bold, underline and position are kept. Fonts, colours and animated effects are not.</td><td>Shown by your Apple TV with the file's own fonts, colours, positions and animated effects. Turn this off with <strong>Styled Subtitles</strong> in <strong>Settings › Playback</strong>.</td></tr>
 <tr><td>PGS, VobSub (picture subtitles from Blu-ray and DVD)</td><td>Your server draws them into the picture, so it converts the video while they are on.</td><td>Shown by your Apple TV when they are inside the file. Your server still draws ones stored beside it.</td></tr>
 </tbody>
 </table>
@@ -251,7 +251,7 @@
 <p>The bar shows the logo or title and episode line top-left, an “Ends at” time top-right, the scrub bar with elapsed and remaining time, and the <strong>Info</strong>, <strong>Cast</strong> and <strong>Sync</strong> tabs underneath it. <strong>Skip Intro</strong> and one <strong>Audio &amp; Subtitles</strong> button sit just above the scrub bar.</p>
 <figure class="guide-shot"><img src="/assets/img/screen-player.jpg" width="1600" height="900" loading="lazy" alt="The player: the scrub bar with the Audio & Subtitles button above it and the Info, Cast and Sync tabs below, with the Info panel open."></figure>
 <p>The controls hide after 5 seconds without input while playing. They never hide while paused, while a tab is open or while the pop-up is open. Any Up or Down click or vertical swipe during playback shows the bar.</p>
-<p>Press Up from the scrub bar to reach <strong>Audio &amp; Subtitles</strong>. You never land on the <strong>Skip Intro</strong> button beside it, which is one Left away. On a title with chapters, keep going Left for the <a href="#chapters">chapter buttons</a>. Press Down from the scrub bar to land on the tab you used last (Info the first time). Focus on a tab opens that tab. Moving to the scrub bar, <strong>Skip Intro</strong> or <strong>Audio &amp; Subtitles</strong> folds it. The <a href="#playback-speed">speed button</a> is one Right from <strong>Audio &amp; Subtitles</strong>.</p>
+<p>Press Up from the scrub bar to reach <strong>Audio &amp; Subtitles</strong>. You never land on the <strong>Skip Intro</strong> button beside it, which is one Left away. On a title with chapters, keep going Left for the <a href="#chapters">chapter buttons</a>. Press Down from the scrub bar to land on the tab you used last (Info the first time). Focus on a tab opens that tab. Moving to the scrub bar, <strong>Skip Intro</strong> or <strong>Audio &amp; Subtitles</strong> folds it. The <a href="#playback-speed">speed button</a> is one Right from <strong>Audio &amp; Subtitles</strong>, and the <a href="#sleep-timer">sleep timer</a> is one more Right.</p>
 <h3>Pick audio and subtitles</h3>
 <p><strong>Audio &amp; Subtitles</strong> opens a pop-up. It lists every audio track under AUDIO, then SUBTITLES with <strong>Off</strong> first and one row per subtitle track. While Reelhouse Engine is playing, a SOUND section between them holds <a href="#sound-options">Enhance Dialogue and Reduce Loud Sounds</a>. A tick marks the current pick. Focus starts on the checked audio row. Picking a row applies it and closes the pop-up. Back closes it too.</p>
 <p>Subtitle tracks Plex does not list, for example a text track stored inside the video file, still appear as rows. The scrub bar and the elapsed and remaining times stay visible while the pop-up is open, but the scrub bar is not focusable then. Only the pop-up's rows take focus.</p>
@@ -261,8 +261,12 @@
 <p>While Reelhouse Engine is playing, <strong>Audio &amp; Subtitles</strong> has a SOUND section. <strong>Enhance Dialogue</strong> makes speech easier to hear. <strong>Reduce Loud Sounds</strong> turns loud scenes down and leaves quiet ones alone. You can use both together, and your choice is kept for this Apple TV.</p>
 <p>A Dolby Digital Plus Atmos track plays without its height channels while either is on. It always starts with both off, and turning one on lasts for that title only.</p>
 <h3 id="playback-speed">Change the playback speed</h3>
-<p>The button at the right end of the row above the scrub bar shows the speed. Select it to choose <strong>1x</strong>, <strong>1.25x</strong> or <strong>1.5x</strong>. Voices keep their normal pitch. The speed carries over to the next episode and returns to 1x when you leave the player.</p>
+<p>The button to the right of <strong>Audio &amp; Subtitles</strong> shows the speed. Select it to choose <strong>1x</strong>, <strong>1.25x</strong> or <strong>1.5x</strong>. Voices keep their normal pitch. The speed carries over to the next episode and returns to 1x when you leave the player.</p>
 <p>A speed that a video can't keep up with is greyed out. If playback falls behind, Reelhouse slows down one step and says so. In Multi Room Playback everyone watches at 1x.</p>
+<h3 id="sleep-timer">Set a sleep timer</h3>
+<p>The moon button at the right end of the row above the scrub bar sets a sleep timer. Choose <strong>End of This Episode</strong> (or <strong>End of This Film</strong>), <strong>15</strong>, <strong>30</strong> or <strong>45 minutes</strong>, or <strong>1 hour</strong>. The button then shows the time left. Choose <strong>Off</strong> to cancel it. Leaving the player turns it off too.</p>
+<p>One minute before a timed stop, a card offers <strong>15 More Minutes</strong> and <strong>Turn Off Timer</strong>. The sound fades over the last 20 seconds, then Reelhouse saves your place and leaves the player. Pausing doesn't stop the clock. If you are paused when the time runs out, the video stays paused and the timer turns off. With <strong>End of This Episode</strong>, the next episode doesn't start by itself.</p>
+<p>Reelhouse can't put your Apple TV to sleep. After the timer ends, the Apple TV sleeps by its own <strong>Settings › General › Sleep After</strong>. If that is <strong>Never</strong>, it stays on.</p>
 <h3>Read the Info tab</h3>
 <p>The Info tab shows a still or poster, title, summary, metadata line, badges, the playback route and bitrate, plus <strong>From Beginning</strong> and <strong>Go to Show</strong> (or <strong>Go to Movie</strong>) buttons. <strong>From Beginning</strong> restarts the title.</p>
 <h3>Open an actor from the Cast tab</h3>
@@ -272,7 +276,7 @@
 <p>The Sync tab's <strong>Subtitles</strong> row has <strong>−1 s</strong>, <strong>−0.1 s</strong>, the current value, <strong>+0.1 s</strong>, <strong>+1 s</strong> and <strong>Reset</strong> buttons. The tab stays open while you press them. A timing change is saved per file and syncs between Apple TVs.</p>
 <p>Timing only works for files that Reelhouse or your server converts for playback, and only with a subtitle on. Otherwise the tab says “Turn on subtitles to adjust timing” or “Not available on this route”.</p>
 <h3>Skip back and forward</h3>
-<p>With the scrub bar focused, click Left or Right to skip 10 seconds. A badge appears on the side you skipped towards. Click again quickly in the same direction and the badge adds the skips up, for example +10s, then +20s. If the controls are hidden when you click, they stay hidden and only the badge shows.</p>
+<p>With the scrub bar focused, click Left or Right to skip 10 seconds. To change how far a click goes, use <strong>Skip Forward</strong> and <strong>Skip Back</strong> in <strong>Settings › Playback</strong>. A badge appears on the side you skipped towards. Click again quickly in the same direction and the badge adds the skips up, for example +10s, then +20s. If the controls are hidden when you click, they stay hidden and only the badge shows.</p>
 <h3>Rewind and fast-forward</h3>
 <p>With the scrub bar focused, press and hold Left or Right. The position moves slowly at first and speeds up the longer you hold, and a badge shows how far you have gone. The picture keeps playing underneath until you let go, and then playback jumps there. Press Back while holding to cancel.</p>
 <h3>See previews while you scrub</h3>
@@ -312,7 +316,7 @@
 <tr><td>Right on an episode on the season page</td><td>Moves to its description. Select opens it full screen.</td></tr>
 <tr><td>Play/Pause on an episode on the season page</td><td>Plays it.</td></tr>
 <tr><td>Play/Pause during playback</td><td>Pauses or resumes. Pausing raises the bar. Resuming shows only a play icon.</td></tr>
-<tr><td>Click Left or Right with the scrub bar focused</td><td>Skips back or forward 10 seconds. A badge shows which way, and adds up quick repeated clicks. Hidden controls stay hidden.</td></tr>
+<tr><td>Click Left or Right with the scrub bar focused</td><td>Skips back or forward 10 seconds, or the length you chose in <strong>Settings › Playback</strong>. A badge shows which way, and adds up quick repeated clicks. Hidden controls stay hidden.</td></tr>
 <tr><td>Press and hold Left or Right with the scrub bar focused</td><td>Rewinds or fast-forwards, faster the longer you hold. Let go to jump there. Back cancels.</td></tr>
 <tr><td>Swipe on the touch surface with the scrub bar focused</td><td>Scrubs. A full-width swipe moves 10 percent of the title. The jump happens when you press Select or stop for about a second and a half.</td></tr>
 <tr><td>Select on the scrub bar</td><td>Pauses or resumes, or commits a scrub in progress.</td></tr>
@@ -379,8 +383,11 @@
 <div><dt>Intros</dt><dd>Chooses what happens at an intro: Skip Automatically, Show Button or Off. See <a href="#playing">Playing something</a>. <span class="fine">Default: Skip Automatically. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Credits</dt><dd>Chooses what happens when credits start: Play Next Automatically, Show Button or Off. See <a href="#playing">Playing something</a>. <span class="fine">Default: Play Next Automatically. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Still Watching Check</dt><dd>Pauses between episodes to check you are still there, after 2, 3 or 5 episodes. See <a href="#playing">Playing something</a>. <span class="fine">Default: After 3 Episodes. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Skip Forward</dt><dd>Sets how far a right click jumps during playback: 5, 10, 15, 30, 45 or 60 seconds. Siri and the iPhone remote use it too, unless you ask for a length. <span class="fine">Default: 10 seconds. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Skip Back</dt><dd>Sets how far a left click jumps, with the same choices. <span class="fine">Default: 10 seconds. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Subtitles When Skipping Back</dt><dd>A skip back turns subtitles on until playback reaches the point you skipped from, then turns them off again. Your subtitle setting is not changed. <span class="fine">Default: on. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Forced Subtitles</dt><dd>With subtitles off, shows lines a film marks as forced, such as translations of foreign dialogue, in your subtitle language. It works on titles Reelhouse Engine plays, and shows only while Reelhouse Engine is on. <span class="fine">Default: on. Syncs to your other Apple TVs.</span></dd></div>
+<div><dt>Styled Subtitles</dt><dd>Shows ASS and SSA subtitles with the file's own fonts, colours and effects. Off shows plain text in your Apple TV caption style. It works on titles Reelhouse Engine plays. <span class="fine">Default: on. Syncs to your other Apple TVs.</span></dd></div>
 <div><dt>Reset Engine Memory</dt><dd>Reelhouse remembers files that did not play smoothly with Reelhouse Engine and uses standard playback for them. Reset to try them with the engine again. The row shows how many files are remembered, and appears only while Reelhouse Engine is on. <span class="fine">This Apple TV only. Not on the Apple TV HD.</span></dd></div>
 </dl>
       <h3 id="settings-video-audio">Video &amp; Audio</h3>
@@ -440,7 +447,7 @@
 <p><strong>Connect Trakt…</strong> shows a code and a trakt.tv address to enter it at. The screen then says “Connected as @name”. Trakt records what you watch in Reelhouse in your Trakt history. Leave it off if your Plex server already syncs to Trakt, to avoid double plays.</p>
 <p>The Trakt link follows your Plex account. It is linked on every device signed in to that Plex account, and disconnecting disconnects them all. You can revoke access fully under Connected Apps in your Trakt settings. See also <a href="/privacy#trakt">Privacy</a>.</p>
 <h3>See what syncs</h3>
-<p>These sync between Apple TVs on one iCloud account: <strong>Intros</strong>, <strong>Credits</strong>, <strong>Still Watching Check</strong>, <strong>Continue Watching</strong>, <strong>Trailer Language</strong>, <strong>Audio Language</strong>, <strong>Combine Recently Added</strong>, <strong>Combine 4K Libraries</strong>, <strong>Show Ratings on Posters</strong>, <strong>Forced Subtitles</strong>, <strong>Show What's New After Updates</strong> and <strong>Share Playback Diagnostics</strong>. Also synced are per-show Auto-Skip overrides, per-file subtitle timing offsets, each library's sort and your favourite actors.</p>
+<p>These sync between Apple TVs on one iCloud account: <strong>Intros</strong>, <strong>Credits</strong>, <strong>Still Watching Check</strong>, <strong>Continue Watching</strong>, <strong>Trailer Language</strong>, <strong>Audio Language</strong>, <strong>Combine Recently Added</strong>, <strong>Combine 4K Libraries</strong>, <strong>Show Ratings on Posters</strong>, <strong>Skip Forward</strong>, <strong>Skip Back</strong>, <strong>Subtitles When Skipping Back</strong>, <strong>Forced Subtitles</strong>, <strong>Styled Subtitles</strong>, <strong>Show What's New After Updates</strong> and <strong>Share Playback Diagnostics</strong>. Also synced are per-show Auto-Skip overrides, per-file subtitle timing offsets, each library's sort and your favourite actors.</p>
 <p>The <strong>Share Playback Diagnostics</strong> switch follows your iCloud account, so turning it off on one Apple TV turns it off on the others. See <a href="/privacy#diagnostics">Privacy</a>.</p>
     </section>
     <section class="guide-section" id="top-shelf">
