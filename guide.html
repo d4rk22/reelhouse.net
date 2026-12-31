@@ -135,8 +135,8 @@
 <h3>Find more to watch</h3>
 <p>Show pages have a <strong>More Like This</strong> row between the top of the page and Cast. Movie pages have a rail titled <strong>Related</strong> instead.</p>
 <h3>Use the cast</h3>
-<p>Show and movie pages have a Cast row. Press and hold an actor's headshot to choose <strong>Add to Favorite Actors</strong> or <strong>Remove from Favorite Actors</strong>. Favourite actors sync between your Apple TVs through iCloud.</p>
-<p>An actor's page has a <strong>Favorite</strong> button (it reads <strong>Favorited</strong> when on), an <strong>In your library</strong> rail (newest first, with years) and a Filmography. Movies you own in the Filmography still open their library page. Movies you do not own open a trailer page with <strong>Play Trailer</strong> (in the app when Plex has it, otherwise the YouTube app), a plot summary, the top-billed cast and <strong>Add to watch list</strong>.</p>
+<p>Movie pages have a <strong>Cast &amp; Crew</strong> row, with directors first, and show pages have a Cast row. You can also open a director from their name at the top of a movie or show page. Press and hold a person to choose <strong>Add to Favorites</strong> or <strong>Remove from Favorites</strong>. Favourite people sync between your Apple TVs through iCloud.</p>
+<p>A person's page has a <strong>Favorite</strong> button (it reads <strong>Favorited</strong> when on), an <strong>In your library</strong> rail (newest first, with years) and a Filmography. For somebody who both acts and directs, a <strong>Directing</strong> / <strong>Acting</strong> switch picks which titles you see. Movies you own in the Filmography still open their library page. Movies you do not own open a trailer page with <strong>Play Trailer</strong> (in the app when Plex has it, otherwise the YouTube app), a plot summary, the top-billed cast and <strong>Add to watch list</strong>.</p>
     </section>
     <section class="guide-section" id="playing">
       <h2>Playing something</h2>
@@ -332,9 +332,11 @@
 <p>Three places to find something to watch.</p>
 <h3>Search your library</h3>
 <p>Search looks through your Plex server for movies, shows, seasons, episodes and people. It starts after two characters. You can also open it by short-pressing the Siri button; see <a href="#shortcuts">Remote shortcuts</a>.</p>
+<h3 id="not-on-your-server">Find titles that aren't on your server</h3>
+<p>Search also shows a <strong>Not on Your Server</strong> row: movies and shows Plex knows about that your server doesn't have. Press one for its details, cast and, when Plex has one, a trailer. Choose <strong>Add to Watchlist</strong> there, or press and hold the poster. The row is hidden for restricted Plex Home profiles.</p>
 <h3>Use the Watchlist</h3>
-<p>The Watchlist tab has an <strong>All</strong>, <strong>Movies</strong>, <strong>Shows</strong> and <strong>Actors</strong> filter and a <strong>Sort</strong> menu with Recently Added, Title and Release Year. Watchlist titles that are not in your library show as unowned tiles that you can remove from the watchlist. On an actor's Filmography, press and hold any poster to add it to your watch list.</p>
-<p><strong>Actors</strong> shows the actors you favourite and then every title they are in, under “In your library” and “More from your actors”, newest first. With no favourites, it tells you to open an actor's page and choose <strong>Favorite</strong>.</p>
+<p>The Watchlist tab has an <strong>All</strong>, <strong>Movies</strong>, <strong>Shows</strong> and <strong>People</strong> filter and a <strong>Sort</strong> menu with Recently Added, Title and Release Year. Watchlist titles that are not in your library show as unowned tiles that you can remove from the watchlist. On an actor's Filmography, press and hold any poster to add it to your watch list.</p>
+<p><strong>People</strong> shows the actors and directors you favourite and then their titles, under “In your library” and “More from your favorites”, newest first. With no favourites, it tells you to open a person's page and choose <strong>Favorite</strong>.</p>
 <h3>Browse trailers</h3>
 <p>The Trailers tab has an <strong>In Theaters</strong> row and a <strong>Coming Soon</strong> grid of upcoming films. In Theaters covers films released in the last 28 days. Coming Soon covers films releasing in the next 120 days.</p>
 <p>A trailer page has <strong>Play Trailer</strong>, add to or remove from watch list, and, when relevant, <strong>Find Tickets</strong>. Find Tickets appears from 30 days before release through the In Theaters window. It shows a QR code and says “Scan with your phone to see showtimes near you.”</p>
@@ -423,6 +425,7 @@
 <dl class="setting">
 <div><dt>Switch User…</dt><dd>Switches to another person in your Plex Home. It shows only when you are signed in to a Plex Home.</dd></div>
 <div><dt>Switch Server…</dt><dd>Lists the Plex servers your account can reach and your Jellyfin servers. <strong>Add a Jellyfin Server…</strong> is here too. See <a href="#jellyfin">Jellyfin (Beta)</a>.</dd></div>
+<div><dt>Server Message</dt><dd>Shows only if you own the Plex server. Posts a message about maintenance or downtime. See <a href="#server-message">Post a server message</a>.</dd></div>
 <div><dt>Signed in as</dt><dd>Your user on each Jellyfin server you added.</dd></div>
 <div><dt>Sign Out of Jellyfin</dt><dd>Signs this Apple TV out of that Jellyfin server. With more than one, the row names the server. It asks you to confirm first.</dd></div>
 <div><dt>Sign Out of Plex</dt><dd>Signs this Apple TV out of Plex. Your settings stay on this device. It asks you to confirm first.</dd></div>
@@ -445,11 +448,26 @@
 <p>Who is signed in, what Trakt does, and which settings follow you between Apple TVs.</p>
 <h3>Switch user or server</h3>
 <p><strong>Settings › Accounts › Switch User…</strong> opens “Who's watching?” so you can pick another person in your Plex Home. <strong>Switch Server…</strong> opens “Choose a Server” and marks the current one.</p>
+<h3 id="server-message">Post a server message</h3>
+<p>If you own a Plex server, you can tell the people who use it about maintenance or downtime in <strong>Settings › Accounts › Server Message</strong>. Everyone who uses Reelhouse with your server sees it on Home, in their own time zone. It doesn't send a notification. Anyone who knows your server's ID could read it, so leave out anything private.</p>
+<dl class="setting">
+<div><dt>Type</dt><dd>Maintenance, Outage or Notice.</dd></div>
+<div><dt>Message</dt><dd>Pick a ready-made message or type your own.</dd></div>
+<div><dt>Starts</dt><dd>When the message begins to apply.</dd></div>
+<div><dt>Expected Back</dt><dd>When people can watch again. The message goes away by itself then. It can last up to 14 days.</dd></div>
+<div><dt>Show on Home</dt><dd>How long before the start it appears: Right Away, or 1 day, 3 days or 1 week before.</dd></div>
+<div><dt>Post Message</dt><dd>Shows it to everyone. It can take a minute or so.</dd></div>
+<div><dt>Cancel</dt><dd>Gives up the draft, or goes back to the posted message without changing it.</dd></div>
+<div><dt>Add 30 Minutes</dt><dd>Moves Expected Back when the work runs long.</dd></div>
+<div><dt>Edit Message…</dt><dd>Changes the words or the times, then you post it again.</dd></div>
+<div><dt>Remove Message</dt><dd>Takes it away for everyone.</dd></div>
+</dl>
+<p>When your Plex server can't be reached, the screen shows the owner's message if there is one. It keeps checking and opens Home by itself when the server is back.</p>
 <h3>Connect Trakt</h3>
 <p><strong>Connect Trakt…</strong> shows a code and a trakt.tv address to enter it at. The screen then says “Connected as @name”. Trakt records what you watch in Reelhouse in your Trakt history. Leave it off if your Plex server already syncs to Trakt, to avoid double plays.</p>
 <p>The Trakt link follows your Plex account. It is linked on every device signed in to that Plex account, and disconnecting disconnects them all. You can revoke access fully under Connected Apps in your Trakt settings. See also <a href="/privacy#trakt">Privacy</a>.</p>
 <h3>See what syncs</h3>
-<p>These sync between Apple TVs on one iCloud account: <strong>Intros</strong>, <strong>Credits</strong>, <strong>Still Watching Check</strong>, <strong>Continue Watching</strong>, <strong>Trailer Language</strong>, <strong>Audio Language</strong>, <strong>Combine Recently Added</strong>, <strong>Combine 4K Libraries</strong>, <strong>Show Ratings on Posters</strong>, <strong>Skip Forward</strong>, <strong>Skip Back</strong>, <strong>Subtitles When Skipping Back</strong>, <strong>Forced Subtitles</strong>, <strong>Styled Subtitles</strong>, <strong>Show What's New After Updates</strong> and <strong>Share Playback Diagnostics</strong>. Also synced are per-show Auto-Skip overrides, per-file subtitle timing offsets, each library's sort and your favourite actors.</p>
+<p>These sync between Apple TVs on one iCloud account: <strong>Intros</strong>, <strong>Credits</strong>, <strong>Still Watching Check</strong>, <strong>Continue Watching</strong>, <strong>Trailer Language</strong>, <strong>Audio Language</strong>, <strong>Combine Recently Added</strong>, <strong>Combine 4K Libraries</strong>, <strong>Show Ratings on Posters</strong>, <strong>Skip Forward</strong>, <strong>Skip Back</strong>, <strong>Subtitles When Skipping Back</strong>, <strong>Forced Subtitles</strong>, <strong>Styled Subtitles</strong>, <strong>Show What's New After Updates</strong> and <strong>Share Playback Diagnostics</strong>. Also synced are per-show Auto-Skip overrides, per-file subtitle timing offsets, each library's sort, your favourite people and your Jellyfin Watchlist.</p>
 <p>The <strong>Share Playback Diagnostics</strong> switch follows your iCloud account, so turning it off on one Apple TV turns it off on the others. See <a href="/privacy#diagnostics">Privacy</a>.</p>
     </section>
     <section class="guide-section" id="jellyfin">
