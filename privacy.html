@@ -33,8 +33,8 @@
 <section class="page">
   <div class="wrap">
     <h1>Privacy</h1>
-    <p class="updated">Last updated December 25, 2026</p>
-    <p class="lead">Reelhouse plays your own Plex library. It has no ads, no advertising or cross-app tracking and no third-party SDKs, and you don’t create an account with us. This page lists every place the app sends information, what goes there, and how long it’s kept.</p>
+    <p class="updated">Last updated December 31, 2026</p>
+    <p class="lead">Reelhouse plays your own Plex or Jellyfin library. It has no ads, no advertising or cross-app tracking and no third-party SDKs, and you don’t create an account with us. This page lists every place the app sends information, what goes there, and how long it’s kept.</p>
     <p>Reelhouse is made by Ember Studios, LLC (“we”). Questions about this policy go to <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20privacy">support@emberstudios.dev</a>.</p>
 
     <h2>Plex</h2>
@@ -47,11 +47,22 @@
     </ul>
     <p>Plex’s handling of your account is covered by the <a href="https://www.plex.tv/about/privacy-legal/">Plex privacy policy</a>. Reelhouse is not affiliated with Plex, Inc.</p>
 
+    <h2 id="jellyfin">Jellyfin (Beta, Apple TV)</h2>
+    <p>You can also connect Reelhouse on Apple TV to a Jellyfin server.</p>
+    <ul>
+      <li><strong>Sign-in</strong> goes straight from your Apple TV to the server you enter. With Quick Connect, Reelhouse never sees your password. If you type your password, it is sent to your server once and never stored. The access token your server returns, your user name, and your server’s name and address are kept in your Apple TV’s Keychain and removed when you sign out.</li>
+      <li><strong>Connection:</strong> Reelhouse uses a protected (https) connection when your server offers one. On your own network it may use a plain one, as your server is set up.</li>
+      <li><strong>Your server:</strong> browsing, searches, playback, watch progress and watched marks go to your server and not to us. Your server sees a random ID made for Jellyfin on your Apple TV, the app’s name and version, and the device type.</li>
+      <li><strong>Watchlist:</strong> Jellyfin has none, so Reelhouse keeps yours on your Apple TV and in your iCloud account: each title’s name, year, release date, public IDs (TMDB, IMDb or TheTVDB), your server’s ID for it, and where its picture is on your server. A title you remove leaves only its IDs, its kind and the dates, so that your other Apple TVs remove it too. The list is stored under a one-way hash of your account, without your user name or server address. It stays when you sign out, so it is there when you sign in again.</li>
+      <li><strong>Automatic playback diagnostics</strong> are not sent for Jellyfin plays.</li>
+    </ul>
+    <p>Reelhouse is not affiliated with the Jellyfin project.</p>
+
     <h2>Air dates, cast and movie details</h2>
     <p>Air dates, upcoming episodes, cast pages and upcoming movies come from <a href="https://thetvdb.com">TheTVDB</a>, through a small service we run on Cloudflare so the app doesn’t carry TheTVDB’s key.</p>
     <ul>
-      <li>The app sends TheTVDB or IMDb IDs of shows and movies in your library. For a show that has no such ID, it sends the show’s title and year as a search. It also sends cast members’ names to find their pages, and your device’s country and language to list upcoming movies.</li>
-      <li>No account, token, device ID or Plex information is sent with these requests.</li>
+      <li>The app sends TheTVDB or IMDb IDs of shows and movies in your Plex or Jellyfin library. For a show that has no such ID, it sends the show’s title and year as a search. It also sends cast members’ names to find their pages, and your device’s country and language to list upcoming movies.</li>
+      <li>No account, token, server address, device ID or other Plex or Jellyfin information is sent with these requests.</li>
       <li>Our service keeps TheTVDB’s answers, including the search text that produced them, in a shared cache so repeat lookups are fast. Cache entries are not linked to you or your device, and expire about 30 days after they were last used.</li>
       <li>Your IP address is used to rate-limit requests and is not stored with the cache.</li>
       <li id="request-logs">Every request to our Cloudflare service (air dates and cast, Send Feedback, playback diagnostics, shared loudness, Trakt and Multi Room Playback) is logged for up to 7 days so we can troubleshoot. A log entry holds the requested address, your IP address and the approximate location Cloudflare derives from it, your device’s connection details, and the response. Sign-in headers are removed: Plex tokens and Trakt and Multi Room sessions never appear in these logs, and neither do the room names and device IDs Multi Room Playback sends. Cloudflare’s own handling is covered by <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s policy</a>.</li>
@@ -67,6 +78,7 @@
       <li>your playback settings and your last measured connection speed;</li>
       <li>recent playback logs, which include the titles of recently played episodes and movies, Plex item IDs, and playback errors. Plex tokens are removed from the logs before they’re sent.</li>
     </ul>
+    <p>From a Jellyfin server, the part about your account and server says only that it is Jellyfin and whether it is local or remote, and leaves out your user name and the server’s name. The address of every Jellyfin server you saved is removed from the logs, also in a report sent from Plex. The logs hold Jellyfin item IDs but no Jellyfin titles. They can still hold titles from earlier Plex plays.</p>
     <p>Reports are stored in our private Cloudflare storage and deleted automatically after 30 days. The app shows a six-character code when a report is sent. If you wrote a message, a summary goes into our private issue tracker on GitHub so we can work on it: your message, your Plex username and profile name, device, app version, settings, and the titles of your last few plays. Those summaries are kept until we delete them. To have a report or summary deleted, email us with its code.</p>
 
     <h2 id="diagnostics">Playback diagnostics</h2>
@@ -105,7 +117,7 @@
     </ul>
 
     <h2>iCloud</h2>
-    <p>If you’re signed in to iCloud, your preferences and favourite actors sync between your devices through Apple’s iCloud. That covers intro and credits skipping and per-show skip settings (stored against Plex’s show IDs, not titles); subtitle, audio and trailer languages; your Continue Watching choice; library and display options such as Combine 4K Libraries and ratings on posters; and the Volume Levelling, Share Loudness Measurements and Share Playback Diagnostics switches. Favourite actors are stored by name, with their TheTVDB and Plex IDs so they can be matched in your library. This data is stored by Apple in your iCloud account; we can’t see it.</p>
+    <p>If you’re signed in to iCloud, your preferences and favourite actors sync between your devices through Apple’s iCloud. That covers intro and credits skipping and per-show skip settings (stored against Plex’s show IDs, or Jellyfin’s server and show IDs, not titles); subtitle, audio and trailer languages; your Continue Watching choice; library and display options such as Combine 4K Libraries and ratings on posters; and the Volume Levelling, Share Loudness Measurements and Share Playback Diagnostics switches. Favourite actors are stored by name, with their TheTVDB and Plex IDs so they can be matched in your library. A Jellyfin Watchlist is kept there too (see <a href="#jellyfin">Jellyfin</a>). This data is stored by Apple in your iCloud account; we can’t see it.</p>
 
     <h2>Links that leave the app</h2>
     <ul>
@@ -128,7 +140,7 @@
       <li>Turn off Share Playback Diagnostics in Settings › About &amp; Feedback to stop automatic playback reports.</li>
       <li>Leave Share Loudness Measurements off to keep everything about loudness on your device.</li>
       <li>Leave Multi Room Playback off, or turn it off in Settings › Beta, so nothing about what this Apple TV plays is shared with your other rooms.</li>
-      <li>Sign out in Settings › Accounts to remove your Plex token from the device.</li>
+      <li>Sign out in Settings › Accounts to remove your Plex or Jellyfin token from the device.</li>
       <li>Disconnect Trakt in Settings › Accounts to delete the Trakt connection we keep and revoke Reelhouse’s access. You can also remove Reelhouse under Connected Apps in your Trakt settings.</li>
       <li>Email <a href="mailto:support@emberstudios.dev?subject=Reelhouse%20privacy">support@emberstudios.dev</a> to ask about, or delete, anything we hold.</li>
     </ul>
@@ -141,7 +153,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div class="brandline"><img src="/assets/img/reelhouse-symbol.svg" alt="" width="40" height="40"><small>Reelhouse is made by <a href="https://emberstudios.dev">Ember Studios</a>. Not affiliated with Plex, Inc.</small></div>
+    <div class="brandline"><img src="/assets/img/reelhouse-symbol.svg" alt="" width="40" height="40"><small>Reelhouse is made by <a href="https://emberstudios.dev">Ember Studios</a>. Not affiliated with Plex, Inc. or the Jellyfin project.</small></div>
     <nav aria-label="Footer"><a href="/guide">Guide</a><a href="/changelog">Changelog</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/oss">Licenses</a><a href="https://x.com/EmberStudiosHQ">Follow on X</a></nav>
     <small>&copy; 2026 Ember Studios, LLC</small>
   </div>
