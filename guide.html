@@ -34,7 +34,7 @@
   <div class="wrap">
     <h1>Guide</h1>
     <p class="lead">Where things are and what every setting does. New here? <a href="/support">Support</a> covers getting the beta.</p>
-    <nav class="toc" aria-label="Contents"><ul><li><a href="#home">Home</a></li><li><a href="#library">Library</a></li><li><a href="#pages">Movie and show pages</a></li><li><a href="#playing">Playing something</a></li><li><a href="#formats">Supported formats</a></li><li><a href="#player">Player controls</a></li><li><a href="#shortcuts">Remote shortcuts</a></li><li><a href="#discover">Search, Watchlist and Trailers</a></li><li><a href="#settings">Settings</a></li><li><a href="#accounts">Accounts, Trakt and iCloud</a></li><li><a href="#top-shelf">Apple TV Home Screen</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></nav>
+    <nav class="toc" aria-label="Contents"><ul><li><a href="#home">Home</a></li><li><a href="#library">Library</a></li><li><a href="#pages">Movie and show pages</a></li><li><a href="#playing">Playing something</a></li><li><a href="#formats">Supported formats</a></li><li><a href="#player">Player controls</a></li><li><a href="#shortcuts">Remote shortcuts</a></li><li><a href="#discover">Search, Watchlist and Trailers</a></li><li><a href="#settings">Settings</a></li><li><a href="#accounts">Accounts, Trakt and iCloud</a></li><li><a href="#jellyfin">Jellyfin (Beta)</a></li><li><a href="#top-shelf">Apple TV Home Screen</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></nav>
     <div class="guide-body">
     <section class="guide-section" id="home">
       <h2>Home</h2>
@@ -419,11 +419,13 @@
 <div><dt>Room Name</dt><dd>Names this Apple TV for your other rooms, such as Living Room or Bedroom. It appears once Multi Room Playback is on. <span class="fine">This Apple TV only.</span></dd></div>
 </dl>
       <h3 id="settings-accounts">Accounts</h3>
-<p>Your Plex user and server, and your Trakt connection.</p>
+<p>Your Plex user, your servers, and your Trakt connection.</p>
 <dl class="setting">
 <div><dt>Switch User…</dt><dd>Switches to another person in your Plex Home. It shows only when you are signed in to a Plex Home.</dd></div>
-<div><dt>Switch Server…</dt><dd>Switches to another Plex server your account can reach. It shows only when more than one server is available.</dd></div>
-<div><dt>Sign Out</dt><dd>Signs this Apple TV out of Plex. Your settings stay on this device. It asks you to confirm first.</dd></div>
+<div><dt>Switch Server…</dt><dd>Lists the Plex servers your account can reach and your Jellyfin servers. <strong>Add a Jellyfin Server…</strong> is here too. See <a href="#jellyfin">Jellyfin (Beta)</a>.</dd></div>
+<div><dt>Signed in as</dt><dd>Your user on each Jellyfin server you added.</dd></div>
+<div><dt>Sign Out of Jellyfin</dt><dd>Signs this Apple TV out of that Jellyfin server. With more than one, the row names the server. It asks you to confirm first.</dd></div>
+<div><dt>Sign Out of Plex</dt><dd>Signs this Apple TV out of Plex. Your settings stay on this device. It asks you to confirm first.</dd></div>
 <div><dt>Trakt</dt><dd>Shows the status: Not connected, Connecting, Connected as your Trakt username, or sign-in expired.</dd></div>
 <div><dt>Connect Trakt… / Reconnect…</dt><dd>Shows a code and QR code to enter at trakt.tv. The row reads Reconnect… when your Trakt sign-in has expired. See <a href="#accounts">Accounts, Trakt and iCloud</a>.</dd></div>
 <div><dt>Disconnect Trakt</dt><dd>Asks you to confirm, then disconnects Trakt on every device signed in to this Plex account.</dd></div>
@@ -450,6 +452,19 @@
 <p>These sync between Apple TVs on one iCloud account: <strong>Intros</strong>, <strong>Credits</strong>, <strong>Still Watching Check</strong>, <strong>Continue Watching</strong>, <strong>Trailer Language</strong>, <strong>Audio Language</strong>, <strong>Combine Recently Added</strong>, <strong>Combine 4K Libraries</strong>, <strong>Show Ratings on Posters</strong>, <strong>Skip Forward</strong>, <strong>Skip Back</strong>, <strong>Subtitles When Skipping Back</strong>, <strong>Forced Subtitles</strong>, <strong>Styled Subtitles</strong>, <strong>Show What's New After Updates</strong> and <strong>Share Playback Diagnostics</strong>. Also synced are per-show Auto-Skip overrides, per-file subtitle timing offsets, each library's sort and your favourite actors.</p>
 <p>The <strong>Share Playback Diagnostics</strong> switch follows your iCloud account, so turning it off on one Apple TV turns it off on the others. See <a href="/privacy#diagnostics">Privacy</a>.</p>
     </section>
+    <section class="guide-section" id="jellyfin">
+      <h2>Jellyfin (Beta)</h2>
+<p>Reelhouse on Apple TV can also play from a Jellyfin server.</p>
+<h3>Add your server</h3>
+<p>Open <strong>Settings › Accounts › Switch Server…</strong> and choose <strong>Add a Jellyfin Server…</strong>. New to Reelhouse? Choose Jellyfin on the first screen. Enter your server's address, such as <code>192.168.1.20:8096</code>. Outside your home network it must start with <code>https</code>. Your server needs Jellyfin 12 or later.</p>
+<h3>Sign in</h3>
+<p>Approve the Quick Connect code in Jellyfin on your phone or computer, or choose to sign in with your password.</p>
+<h3>Switch between Plex and Jellyfin</h3>
+<p>Reelhouse shows one server at a time. <strong>Switch Server…</strong> lists both, and you stay signed in to each.</p>
+<h3>What's different from Plex</h3>
+<p>Next Up has a row of its own on Home. Remove from Continue Watching also forgets your place, because Jellyfin can't hide a title. Skip Intro appears when your server has intro markers, or when the file has a chapter clearly named as the intro. Your server isn't asked to convert files.</p>
+<p>See also <a href="/privacy#jellyfin">Privacy</a>.</p>
+    </section>
     <section class="guide-section" id="top-shelf">
       <h2>Apple TV Home Screen</h2>
 <p>Reelhouse adds a Top Shelf to the Apple TV Home Screen. It shows a <strong>Continue Watching</strong> section of your recent Continue Watching titles. The titles use portrait posters with a playback-progress bar. The list updates when Continue Watching changes. With no recent snapshot, the Top Shelf falls back to the static Reelhouse brand image.</p>
@@ -462,6 +477,8 @@
 <details><summary>It says “Playback failed”.</summary><p>A failed play shows “Playback failed” with <strong>Retry</strong> and <strong>Close</strong>. If it keeps happening, send a report: see <a href="#settings-about">About &amp; Feedback</a>.</p></details>
 <details><summary>Voices don't match lips.</summary><p>Use <strong>Settings › Video &amp; Audio › Audio Sync</strong>: <strong>Calibrate…</strong>, or nudge <strong>Earlier</strong> or <strong>Later</strong>. Audio Sync does not apply to MP4, MOV and M4V files that play directly without Reelhouse Engine.</p><p>Over AirPlay speakers such as HomePod, sound can be slightly late with Reelhouse Engine on. Turn the engine off in <strong>Settings › Beta Features</strong>, or nudge <strong>Earlier</strong>.</p><p>Change it under <a href="#settings-video-audio">Video &amp; Audio</a>.</p></details>
 <details><summary>It says the video's file is missing.</summary><p>A missing file shows “This video's file is missing — Plex still lists it, but the file is no longer on the server.” with a <strong>Close</strong> button. If every copy of a title's file is missing, you get this message right away instead of a long spinner. Old deleted copies left in Plex after a Sonarr or Radarr upgrade are skipped, because Reelhouse checks which copies still exist.</p></details>
+<details><summary>Jellyfin says “That address needs https”.</summary><p>Apple TV only allows an unprotected connection on your own network. From anywhere else, use an address that starts with <code>https</code>.</p></details>
+<details><summary>Jellyfin says “Can't open this file”.</summary><p>Your server is on, but it can't send the file. The file may be missing or damaged, or its disk may be offline. Check it on the server, then choose Try Again.</p></details>
 <details><summary>I want the other copy, 4K or HD.</summary><p>On a show, press and hold <strong>Play</strong> and choose Play in 4K or Play in HD. For a movie, turn <strong>Prefer 4K When Available</strong> on or off.</p><p>Change it under <a href="#settings-playback">Playback</a>.</p></details>
 <details><summary>Subtitles are missing.</summary><p>Open the <strong>… More</strong> menu on the title's page and choose <strong>Find Subtitles…</strong>. While it plays, open <strong>Audio &amp; Subtitles</strong> and check the list.</p></details>
 <details><summary>Subtitles are out of step.</summary><p>Use the Sync tab's <strong>Subtitles</strong> row. See <a href="#player">Player controls</a>.</p></details>
@@ -475,7 +492,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div class="brandline"><img src="/assets/img/reelhouse-symbol.svg" alt="" width="40" height="40"><small>Reelhouse is made by <a href="https://emberstudios.dev">Ember Studios</a>. Not affiliated with Plex, Inc.</small></div>
+    <div class="brandline"><img src="/assets/img/reelhouse-symbol.svg" alt="" width="40" height="40"><small>Reelhouse is made by <a href="https://emberstudios.dev">Ember Studios</a>. Not affiliated with Plex, Inc. or the Jellyfin project.</small></div>
     <nav aria-label="Footer"><a href="/guide">Guide</a><a href="/changelog">Changelog</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/oss">Licenses</a><a href="https://x.com/EmberStudiosHQ">Follow on X</a></nav>
     <small>&copy; 2026 Ember Studios, LLC</small>
   </div>
