@@ -41,9 +41,9 @@
     <p>Reelhouse talks to Plex to sign you in and play your library.</p>
     <ul>
       <li><strong>Sign-in</strong> happens on Plex’s own link page (plex.tv/link). Reelhouse never sees your Plex password. The access token Plex returns is stored in your device’s Keychain and removed when you sign out.</li>
-      <li><strong>Your server:</strong> browsing, playback, watch progress, subtitles and connection tests go to your Plex Media Server, directly or through Plex’s relay when you’re away from home. Searches you type in Reelhouse go to your server.</li>
+      <li><strong>Your server:</strong> browsing, playback, watch progress, subtitles and connection tests go to your Plex Media Server, directly or through Plex’s relay when you’re away from home. Searches you type in Reelhouse go to your server and, to show titles your server doesn’t have, to Plex’s catalogue.</li>
       <li><strong>Plex’s services:</strong> your server list, Home users and Watchlist come from plex.tv and Plex’s discover service. Trailers are found by searching Plex’s catalogue for upcoming movie titles, then streamed from Plex’s video servers.</li>
-      <li>Plex identifies the app by a random ID created when you install Reelhouse, plus the app name, version and device type. We never store your Plex token; the only time it reaches us is when a device connects to Trakt or to Multi Room Playback (see <a href="#trakt">Trakt</a> and <a href="#multi-room">Multi Room Playback</a>).</li>
+      <li>Plex identifies the app by a random ID created when you install Reelhouse, plus the app name, version and device type. We never store your Plex token; it reaches us only when a device connects to Trakt or to Multi Room Playback, or when a server’s owner posts or removes a server message (see <a href="#trakt">Trakt</a>, <a href="#multi-room">Multi Room Playback</a> and <a href="#server-messages">Server messages</a>).</li>
     </ul>
     <p>Plex’s handling of your account is covered by the <a href="https://www.plex.tv/about/privacy-legal/">Plex privacy policy</a>. Reelhouse is not affiliated with Plex, Inc.</p>
 
@@ -65,7 +65,7 @@
       <li>No account, token, server address, device ID or other Plex or Jellyfin information is sent with these requests.</li>
       <li>Our service keeps TheTVDB’s answers, including the search text that produced them, in a shared cache so repeat lookups are fast. Cache entries are not linked to you or your device, and expire about 30 days after they were last used.</li>
       <li>Your IP address is used to rate-limit requests and is not stored with the cache.</li>
-      <li id="request-logs">Every request to our Cloudflare service (air dates and cast, Send Feedback, playback diagnostics, shared loudness, Trakt and Multi Room Playback) is logged for up to 7 days so we can troubleshoot. A log entry holds the requested address, your IP address and the approximate location Cloudflare derives from it, your device’s connection details, and the response. Sign-in headers are removed: Plex tokens and Trakt and Multi Room sessions never appear in these logs, and neither do the room names and device IDs Multi Room Playback sends. Cloudflare’s own handling is covered by <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s policy</a>.</li>
+      <li id="request-logs">Every request to our Cloudflare service (air dates and cast, Send Feedback, playback diagnostics, shared loudness, server messages, Trakt and Multi Room Playback) is logged for up to 7 days so we can troubleshoot. A log entry holds the requested address, your IP address and the approximate location Cloudflare derives from it, your device’s connection details, and the response. Sign-in headers are removed: Plex tokens and Trakt and Multi Room sessions never appear in these logs, and neither do the room names and device IDs Multi Room Playback sends. Cloudflare’s own handling is covered by <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s policy</a>.</li>
       <li>Posters and logos from TheTVDB load directly from TheTVDB’s image servers.</li>
     </ul>
 
@@ -84,7 +84,7 @@
     <h2 id="diagnostics">Playback diagnostics</h2>
     <p>So that buffering and failed plays can be fixed without anyone having to report them, Reelhouse sends technical details about playback to our Cloudflare service. This is on by default; turn it off any time with <strong>Settings › About &amp; Feedback › Share Playback Diagnostics</strong>. The choice syncs to your other devices through iCloud.</p>
     <ul>
-      <li><strong>After every play</strong>, a short summary: when it started and ended, how long it took to start, any stalls, dropped frames and player error codes, how it was played (directly or converted, and whether a conversion re-encoded the video), whether Reelhouse Pro was active, your measured connection speed, the average and slowest download speed during the play and when it was slowest, the least video Reelhouse had downloaded ahead, and whether you were at home or away, the playback settings that affect this, your device model, system version and Reelhouse version, and the file’s technical profile (container, codecs, resolution, HDR type, bitrate, size, duration, and the audio and subtitle formats chosen).</li>
+      <li><strong>After every play</strong>, a short summary: when it started and ended, how long it took to start, how long the wait was between two episodes, any stalls, dropped frames and player error codes, how it was played (directly or converted, and whether a conversion re-encoded the video), whether Reelhouse Pro was active, your measured connection speed, the average and slowest download speed during the play and when it was slowest, the least video Reelhouse had downloaded ahead, and whether you were at home or away, the playback settings that affect this, your device model, system version and Reelhouse version, and the file’s technical profile (container, codecs, resolution, HDR type, bitrate, size, duration, and the audio and subtitle formats chosen).</li>
       <li><strong>After a play that went wrong</strong> (it never started, stalled badly or failed), the playback log for that play as well, with titles and file names removed.</li>
       <li><strong>Never sent:</strong> titles, file names, your Plex username or profile name, your server’s name or address, or your Plex token.</li>
       <li><strong>How reports are tied together:</strong> each carries a random ID created when you install Reelhouse, your Plex account’s numeric ID, your server’s ID, and Plex’s internal ID for the item. Our service replaces the account and server IDs with one-way keyed hashes before anything is stored, so a stored report doesn’t name you or your server. We use the hashes to tell that reports come from the same person or server, and to find a tester’s reports when they ask us for help.</li>
@@ -114,6 +114,15 @@
       <li><strong>Your Plex token:</strong> when a device first connects (or after its session expires), it sends your Plex token once so our service can ask plex.tv which Plex user you are. The token is used for that one check and is never stored or logged.</li>
       <li><strong>How long:</strong> what a device is playing is deleted when it stops playing, or, if it drops off without stopping, the next time one of your devices looks for rooms. A device session stops working after 90 days unused. Email us to have the rest deleted.</li>
       <li>Your IP address is used to rate-limit requests. Requests are logged like the rest of our service (see <a href="#request-logs">request logs</a>); room names, device IDs and sessions are removed from those logs.</li>
+    </ul>
+
+    <h2 id="server-messages">Server messages</h2>
+    <p>The owner of a Plex server can post a short message about maintenance or downtime. It is kept by our Cloudflare service, so that people can read it while the server is down.</p>
+    <ul>
+      <li><strong>If you use a Plex server,</strong> Reelhouse asks our service whether there is a message for it. It sends only a one-way hash of your server’s ID, and no account, name or address.</li>
+      <li><strong>If you post a message,</strong> our service keeps the message, its times and that hash until the message ends or you remove it. Anyone who knows your server’s ID could read it, so don’t put anything private in it.</li>
+      <li><strong>Your Plex token:</strong> each time you post, change or remove a message, the app sends your Plex token so our service can ask plex.tv whether you own the server. It is used for that one check and is never stored or logged.</li>
+      <li>Your IP address is used to rate-limit requests. Requests are logged like the rest of our service (see <a href="#request-logs">request logs</a>).</li>
     </ul>
 
     <h2>iCloud</h2>
